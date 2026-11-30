@@ -52,8 +52,9 @@ function MatchSticker() {
       </span>
 
       <div className="sticker rotate-2 bg-lavender p-5 shadow-brut-lg transition-transform duration-300 hover:rotate-0 sm:p-6">
-        <p className="eyebrow flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full border border-ink bg-lime" />
+        {/* Right padding keeps the label clear of the "AI matched" badge */}
+        <p className="eyebrow flex items-center gap-2 pr-20 sm:pr-16">
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full border border-ink bg-lime" />
           Current mood: placement season
         </p>
 
