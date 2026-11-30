@@ -44,12 +44,12 @@ export default function ForumList() {
     <div className="mx-auto max-w-4xl px-4 py-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold sm:text-3xl">Forum</h1>
+          <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Forum</h1>
           <p className="mt-1 text-sm">Ask questions and share advice with students and alumni.</p>
         </div>
         <Link
           to="/forum/new"
-          className="inline-flex items-center rounded-lg bg-orange px-5 py-2.5 text-sm font-semibold text-navy hover:bg-orange/90"
+          className="inline-flex items-center rounded-xl border-2 border-ink bg-marigold px-5 py-2.5 text-sm font-bold text-ink shadow-brut-sm press"
         >
           + New post
         </Link>
@@ -73,8 +73,8 @@ export default function ForumList() {
               role="tab"
               aria-selected={category === t.value}
               onClick={() => setParam("category", t.value)}
-              className={`whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
-                category === t.value ? "bg-navy text-white" : "bg-white text-navy hover:bg-gray-100"
+              className={`whitespace-nowrap rounded-full border-2 border-ink px-4 py-1.5 text-sm font-bold transition-all ${
+                category === t.value ? "bg-ink text-white" : "bg-card text-ink shadow-brut-sm hover:-translate-y-0.5 hover:bg-lime"
               }`}
             >
               {t.label}
@@ -100,10 +100,10 @@ export default function ForumList() {
                 <li key={post.id}>
                   <Link
                     to={`/forum/${post.id}`}
-                    className="block rounded-xl border border-gray-100 bg-card p-5 shadow-sm transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-orange/50"
+                    className="sticker block bg-card p-5 press"
                   >
                     <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="rounded-full bg-orange/15 px-2.5 py-0.5 font-semibold text-orange-dark">
+                      <span className="rounded-full border-2 border-ink bg-lime px-2.5 py-0.5 font-bold text-ink">
                         {categoryLabel(post.category)}
                       </span>
                       <span>
@@ -113,7 +113,7 @@ export default function ForumList() {
                     </div>
                     <h2 className="mt-2 text-lg font-bold">{post.title}</h2>
                     <p className="mt-1 line-clamp-2 text-sm">{post.body}</p>
-                    <p className="mt-2 text-xs font-semibold text-navy">
+                    <p className="mt-2 text-xs font-semibold text-ink">
                       {post.comment_count} {Number(post.comment_count) === 1 ? "comment" : "comments"}
                     </p>
                   </Link>

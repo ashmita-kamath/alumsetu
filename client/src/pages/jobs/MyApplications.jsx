@@ -15,10 +15,10 @@ export default function MyApplications() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      <Link to="/jobs" className="text-sm font-semibold text-orange-dark hover:underline">
+      <Link to="/jobs" className="text-sm font-semibold text-brand-dark hover:underline">
         ← All jobs
       </Link>
-      <h1 className="mt-4 text-2xl font-bold sm:text-3xl">My applications</h1>
+      <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight sm:text-5xl">My applications</h1>
 
       {error ? (
         <Alert className="mt-6">{error.message}</Alert>
@@ -30,7 +30,7 @@ export default function MyApplications() {
             <li key={a.id}>
               <Card className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <Link to={`/jobs/${a.job.id}`} className="font-heading text-lg font-bold text-navy hover:text-orange-dark">
+                  <Link to={`/jobs/${a.job.id}`} className="font-heading text-lg font-bold text-ink hover:text-brand-dark">
                     {a.job.title}
                   </Link>
                   <p className="text-sm">

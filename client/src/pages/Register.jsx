@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { fieldErrors } from "../services/api";
@@ -31,9 +31,11 @@ export default function Register() {
   const { register } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
+  // /register?role=alumni (from the home page) starts with Alumnus picked
+  const [params] = useSearchParams();
 
   const [form, setForm] = useState({
-    role: "student",
+    role: params.get("role") === "alumni" ? "alumni" : "student",
     full_name: "",
     email: "",
     password: "",
@@ -84,8 +86,11 @@ export default function Register() {
 
   return (
     <div className="mx-auto max-w-lg px-4 py-12 sm:py-16">
-      <h1 className="text-center text-2xl font-bold sm:text-3xl">Create your account</h1>
-      <p className="mt-2 text-center text-sm">Join the alumni network of Rajasthan&apos;s technical colleges.</p>
+      <p className="eyebrow text-center">Free for students and alumni</p>
+      <h1 className="mt-3 text-center font-display text-4xl font-extrabold sm:text-5xl">
+        Create your <span className="text-brand">account</span>
+      </h1>
+      <p className="mt-3 text-center">Join the alumni network of Rajasthan&apos;s technical colleges.</p>
 
       <Card className="mt-8">
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
@@ -93,15 +98,15 @@ export default function Register() {
 
           {/* Role choice: two big radio cards */}
           <fieldset>
-            <legend className="mb-2 text-sm font-semibold text-navy">I am joining as</legend>
+            <legend className="mb-2 text-sm font-bold text-ink">I am joining as</legend>
             <div className="grid gap-3 sm:grid-cols-2">
               {ROLES.map((r) => (
                 <label
                   key={r.value}
-                  className={`cursor-pointer rounded-lg border-2 p-4 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-orange/50 ${
+                  className={`cursor-pointer rounded-2xl border-2 border-ink p-4 transition-all has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-brand ${
                     form.role === r.value
-                      ? "border-orange bg-orange/10"
-                      : "border-gray-200 hover:border-gray-300"
+                      ? "translate-x-[-2px] translate-y-[-2px] bg-lime shadow-brut"
+                      : "bg-card hover:bg-lavender"
                   }`}
                 >
                   <input
@@ -112,8 +117,8 @@ export default function Register() {
                     onChange={handleChange}
                     className="sr-only"
                   />
-                  <span className="block font-semibold text-navy">{r.title}</span>
-                  <span className="mt-1 block text-xs">{r.text}</span>
+                  <span className="flex items-center justify-between font-display text-lg font-bold text-ink">{r.title}{form.role === r.value && <span aria-hidden="true">✓</span>}</span>
+                  <span className="mt-1 block text-sm">{r.text}</span>
                 </label>
               ))}
             </div>
@@ -166,7 +171,7 @@ export default function Register() {
             </Alert>
           )}
 
-          <Button type="submit" disabled={submitting} className="w-full">
+          <Button type="submit" disabled={submitting} className="w-full py-3 text-base">
             {submitting ? "Creating account…" : "Create account"}
           </Button>
         </form>
@@ -174,7 +179,7 @@ export default function Register() {
 
       <p className="mt-6 text-center text-sm">
         Already have an account?{" "}
-        <Link to="/login" className="font-semibold text-orange-dark hover:underline">
+        <Link to="/login" className="font-bold text-brand-dark underline underline-offset-4">
           Log in
         </Link>
       </p>

@@ -8,20 +8,34 @@ import { Badge, Card } from "../ui";
  * The verified badge uses an icon + the word "Verified", so it does
  * not rely on colour alone.
  */
+// Each person gets the same pastel every time, picked from their name
+const AVATAR_COLOURS = ["bg-pink", "bg-lime", "bg-sky", "bg-peach", "bg-lavender", "bg-mint", "bg-marigold"];
+function avatarColour(name = "") {
+  let hash = 0;
+  for (const ch of name) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  return AVATAR_COLOURS[hash % AVATAR_COLOURS.length];
+}
+
 export default function AlumniCard({ alumnus, children }) {
   const role = [alumnus.job_title, alumnus.current_company].filter(Boolean).join(" at ");
 
   return (
-    <Card className="flex h-full flex-col gap-3">
+    <Card className="group flex h-full flex-col gap-3 transition-transform duration-200 hover:-translate-y-1 hover:shadow-brut-lg">
       <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
+        <span
+          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-ink font-display text-lg font-extrabold text-ink transition-transform group-hover:-rotate-6 ${avatarColour(alumnus.full_name)}`}
+          aria-hidden="true"
+        >
+          {alumnus.full_name.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}
+        </span>
+        <div className="min-w-0 flex-1">
           <Link
             to={`/alumni/${alumnus.user_id}`}
-            className="font-heading text-lg font-bold text-navy hover:text-orange-dark"
+            className="font-display text-lg font-bold leading-tight text-ink underline-offset-4 hover:text-brand-dark hover:underline"
           >
             {alumnus.full_name}
           </Link>
-          {role && <p className="truncate text-sm font-semibold text-navy/80">{role}</p>}
+          {role && <p className="line-clamp-2 text-sm font-semibold text-ink/80">{role}</p>}
         </div>
         {alumnus.is_verified && <Badge variant="verified">Verified</Badge>}
       </div>

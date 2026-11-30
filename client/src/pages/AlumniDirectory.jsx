@@ -90,7 +90,7 @@ export default function AlumniDirectory() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="text-2xl font-bold sm:text-3xl">Alumni directory</h1>
+      <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Alumni directory</h1>
       <p className="mt-1 text-sm">Find alumni by name, company, college, branch or skill.</p>
 
       {/* Search + sort row */}
@@ -125,7 +125,7 @@ export default function AlumniDirectory() {
 
       {/* Filter panel */}
       <div
-        className={`mt-4 grid gap-3 rounded-xl border border-gray-100 bg-card p-4 sm:grid-cols-2 lg:grid-cols-4 ${
+        className={`mt-4 grid gap-3 sticker bg-card p-4 sm:grid-cols-2 lg:grid-cols-4 ${
           showFilters ? "grid" : "hidden md:grid"
         }`}
       >
@@ -166,19 +166,19 @@ export default function AlumniDirectory() {
           onChange={(e) => setFilter("skill_id", e.target.value)}
         />
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 sm:col-span-2 lg:col-span-4">
-          <label className="flex items-center gap-2 text-sm font-semibold text-navy">
+          <label className="flex items-center gap-2 text-sm font-semibold text-ink">
             <input
               type="checkbox"
-              className="h-4 w-4 accent-orange"
+              className="h-4 w-4 accent-marigold"
               checked={filters.verified}
               onChange={(e) => setFilter("verified", e.target.checked ? "true" : "")}
             />
             Verified only
           </label>
-          <label className="flex items-center gap-2 text-sm font-semibold text-navy">
+          <label className="flex items-center gap-2 text-sm font-semibold text-ink">
             <input
               type="checkbox"
-              className="h-4 w-4 accent-orange"
+              className="h-4 w-4 accent-marigold"
               checked={filters.mentoring}
               onChange={(e) => setFilter("mentoring", e.target.checked ? "true" : "")}
             />

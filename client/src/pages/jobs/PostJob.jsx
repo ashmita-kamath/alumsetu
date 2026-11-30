@@ -56,10 +56,10 @@ export default function PostJob() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10">
-      <Link to="/jobs" className="text-sm font-semibold text-orange-dark hover:underline">
+      <Link to="/jobs" className="text-sm font-semibold text-brand-dark hover:underline">
         ← Back to jobs
       </Link>
-      <h1 className="mt-4 text-2xl font-bold sm:text-3xl">Post a job</h1>
+      <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight sm:text-5xl">Post a job</h1>
 
       {!canPost ? (
         <Alert variant="info" className="mt-6">

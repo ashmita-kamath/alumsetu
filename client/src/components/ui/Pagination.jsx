@@ -36,7 +36,7 @@ export default function Pagination({ page, limit, total, onPageChange }) {
       <button
         onClick={() => onPageChange(page - 1)}
         disabled={page <= 1}
-        className="rounded-lg px-3 py-2 text-sm font-medium text-navy hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed"
+        className="rounded-xl border-2 border-ink bg-card px-3 py-1.5 text-sm font-bold text-ink shadow-brut-sm press disabled:pointer-events-none disabled:opacity-40"
       >
         Previous
       </button>
@@ -51,8 +51,8 @@ export default function Pagination({ page, limit, total, onPageChange }) {
             key={p}
             onClick={() => onPageChange(p)}
             aria-current={p === page ? "page" : undefined}
-            className={`rounded-lg px-3 py-2 text-sm font-medium ${
-              p === page ? "bg-navy text-white" : "text-navy hover:bg-gray-100"
+            className={`min-w-9 rounded-xl border-2 px-3 py-1.5 text-sm font-bold ${
+              p === page ? "border-ink bg-ink text-white" : "border-transparent text-ink hover:border-ink hover:bg-lime"
             }`}
           >
             {p}
@@ -63,7 +63,7 @@ export default function Pagination({ page, limit, total, onPageChange }) {
       <button
         onClick={() => onPageChange(page + 1)}
         disabled={page >= totalPages}
-        className="rounded-lg px-3 py-2 text-sm font-medium text-navy hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed"
+        className="rounded-xl border-2 border-ink bg-card px-3 py-1.5 text-sm font-bold text-ink shadow-brut-sm press disabled:pointer-events-none disabled:opacity-40"
       >
         Next
       </button>

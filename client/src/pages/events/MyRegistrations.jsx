@@ -18,10 +18,10 @@ export default function MyRegistrations() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <Link to="/events" className="text-sm font-semibold text-orange-dark hover:underline">
+      <Link to="/events" className="text-sm font-semibold text-brand-dark hover:underline">
         ← All events
       </Link>
-      <h1 className="mt-4 text-2xl font-bold sm:text-3xl">My registrations</h1>
+      <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight sm:text-5xl">My registrations</h1>
 
       {error ? (
         <Alert className="mt-6">{error.message}</Alert>
