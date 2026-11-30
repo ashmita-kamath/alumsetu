@@ -11,15 +11,15 @@ AlumSetu is a web platform where current students connect with verified alumni f
 
 | | Link |
 |---|---|
-| Website | *(Vercel link, added once deployed)* |
-| API | https://alumsetu-api.onrender.com/api · [health check](https://alumsetu-api.onrender.com/api/health) |
+| Website | https://alumsetu.vercel.app |
+| API | [Health check](https://alumsetu-api.onrender.com/api/health) · base URL `https://alumsetu-api.onrender.com/api` (every endpoint is listed in [`docs/API.md`](docs/API.md)) |
 
 Demo accounts (student, verified alumni, admin) are listed in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md); the password is shared with evaluators on request.
 The API runs on Render's free plan, so the first request after a quiet period takes about a minute.
 
 Check the live server end to end (from `server/`):
 ```
-API_URL=https://alumsetu-api.onrender.com/api DEMO_PASSWORD='...' npm run smoke-test
+API_URL=https://alumsetu-api.onrender.com/api SITE_URL=https://alumsetu.vercel.app DEMO_PASSWORD='...' npm run smoke-test
 ```
 
 ---
@@ -140,7 +140,7 @@ Database: open the Neon SQL editor and run, in order: `database/schema.sql`, `da
 
 Check the connection with `npm run db:check` inside `server/`.
 
-Run the automated tests with `npm test` inside `server/` (118 tests). The integration tests need `DATABASE_URL` in `server/.env`; they create temporary users with `@test.alumsetu.dev` emails and delete everything they create when they finish.
+Run the automated tests with `npm test` inside `server/` (134 tests). The integration tests need `DATABASE_URL` in `server/.env`; they create temporary users with `@test.alumsetu.dev` emails and delete everything they create when they finish.
 
 Protected endpoints need `Authorization: Bearer <token>` from `POST /api/auth/login`. For quick local testing you can instead send `X-Dev-User-Id: <user uuid>`; this is ignored when `NODE_ENV` is `production`. Create the first admin with `npm run create-admin` inside `server/`.
 
@@ -159,7 +159,7 @@ Protected endpoints need `Authorization: Bearer <token>` from `POST /api/auth/lo
 - [x] Directory, mentorship, AI matching
 - [x] Forum, events, jobs, admin panel
 - [x] API deployed on Render, database on Neon, private uploads on Cloudinary (smoke test: 17/17)
-- [ ] Website on Vercel
+- [x] Website on Vercel: https://alumsetu.vercel.app
 - [ ] **Stage 2 (26 Nov – 4 Dec):** integration, presentation
 
 ## Credits and Attribution

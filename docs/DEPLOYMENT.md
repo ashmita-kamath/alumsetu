@@ -2,8 +2,8 @@
 
 | Part | Host | Address |
 |---|---|---|
-| Website (React) | Vercel | add the Vercel link here |
-| API (Express) | Render (free, Singapore) | https://alumsetu-api.onrender.com/api |
+| Website (React) | Vercel | https://alumsetu.vercel.app |
+| API (Express) | Render (free, Singapore) | `https://alumsetu-api.onrender.com/api` (check: [`/api/health`](https://alumsetu-api.onrender.com/api/health)) |
 | Database (PostgreSQL) | Neon | private |
 | File uploads | Cloudinary | private |
 
@@ -46,7 +46,7 @@ privately within the team.
 ## Smoke test
 After every deploy, run the automated smoke test from `server/` on a laptop:
 ```
-API_URL=https://alumsetu-api.onrender.com/api SITE_URL=https://<vercel-link> DEMO_PASSWORD='...' npm run smoke-test
+API_URL=https://alumsetu-api.onrender.com/api SITE_URL=https://alumsetu.vercel.app DEMO_PASSWORD='...' npm run smoke-test
 ```
 It runs the 6 flows from the roadmap against the live server with the demo accounts and then
 deletes what it created (anything titled `[smoke]`):
