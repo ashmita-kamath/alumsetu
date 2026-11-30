@@ -49,9 +49,9 @@ export default function Users() {
       <Link to="/dashboard" className="text-sm font-semibold text-brand-dark hover:underline">
         ← Admin dashboard
       </Link>
-      <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight sm:text-5xl">Users</h1>
+      <h1 className="mt-4 font-display text-4xl font-bold leading-tight sm:text-5xl">Users</h1>
 
-      <div className="mt-6 grid gap-3 sticker bg-card p-4 sm:grid-cols-3">
+      <div className="mt-6 grid gap-3 panel bg-card p-4 sm:grid-cols-3">
         <Input id="user-search" type="search" label="Search" placeholder="Name or email" value={searchText} onChange={(e) => setSearchText(e.target.value)} />
         <Select
           id="user-role"

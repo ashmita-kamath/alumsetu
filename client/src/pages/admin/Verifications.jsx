@@ -50,7 +50,7 @@ export default function Verifications() {
       <Link to="/dashboard" className="text-sm font-semibold text-brand-dark hover:underline">
         ← Admin dashboard
       </Link>
-      <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight sm:text-5xl">Alumni verification</h1>
+      <h1 className="mt-4 font-display text-4xl font-bold leading-tight sm:text-5xl">Alumni verification</h1>
       <p className="mt-1 text-sm">Check each alumnus&apos;s proof against their profile before approving.</p>
 
       <div className="mt-6">
@@ -82,7 +82,7 @@ export default function Verifications() {
                     </div>
 
                     {/* What the alumnus claims, to compare with the document */}
-                    <dl className="mt-4 grid gap-x-6 gap-y-2 rounded-xl border-2 border-ink/20 bg-paper p-4 text-sm sm:grid-cols-2">
+                    <dl className="mt-4 grid gap-x-6 gap-y-2 rounded-xl border-[1.5px] border-line/20 bg-paper p-4 text-sm sm:grid-cols-2">
                       <Claim label="College" value={v.profile.institution} />
                       <Claim label="Branch, year" value={v.profile.branch && `${v.profile.branch}, ${v.profile.graduation_year}`} />
                       <Claim label="Company" value={v.profile.current_company} />

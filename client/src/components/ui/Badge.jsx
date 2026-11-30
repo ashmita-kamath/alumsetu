@@ -9,8 +9,8 @@
  */
 export default function Badge({ children, variant = "default", className = "" }) {
   const variants = {
-    default: "border-ink/15 bg-lavender/70 text-ink",
-    verified: "border-green-800/30 bg-mint text-green-900",
+    default: "border-line bg-dusk/70 text-ink",
+    verified: "border-green-800/30 bg-sage text-green-900",
   };
 
   return (

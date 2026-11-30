@@ -8,9 +8,9 @@
  */
 export default function EmptyState({ title, message }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-[1.25rem] border-2 border-dashed border-ink/40 bg-card/70 px-6 py-14 text-center">
+    <div className="flex flex-col items-center justify-center rounded-[1.25rem] border-2 border-dashed border-line bg-card/70 px-6 py-14 text-center">
       <svg
-        className="mb-4 h-16 w-16 -rotate-6 rounded-2xl border-2 border-ink bg-lavender p-3 text-brand-dark shadow-brut-sm"
+        className="mb-4 h-16 w-16 -rotate-6 rounded-2xl border-[1.5px] border-line bg-dusk p-3 text-brand-dark"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"

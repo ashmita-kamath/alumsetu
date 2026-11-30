@@ -90,7 +90,7 @@ export default function AlumniDirectory() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Alumni directory</h1>
+      <h1 className="font-display text-4xl font-bold leading-tight sm:text-5xl">Alumni directory</h1>
       <p className="mt-1 text-sm">Find alumni by name, company, college, branch or skill.</p>
 
       {/* Search + sort row */}
@@ -125,7 +125,7 @@ export default function AlumniDirectory() {
 
       {/* Filter panel */}
       <div
-        className={`mt-4 grid gap-3 sticker bg-card p-4 sm:grid-cols-2 lg:grid-cols-4 ${
+        className={`mt-4 grid gap-3 panel bg-card p-4 sm:grid-cols-2 lg:grid-cols-4 ${
           showFilters ? "grid" : "hidden md:grid"
         }`}
       >

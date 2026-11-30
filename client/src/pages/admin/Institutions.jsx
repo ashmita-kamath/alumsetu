@@ -62,7 +62,7 @@ export default function Institutions() {
       <Link to="/dashboard" className="text-sm font-semibold text-brand-dark hover:underline">
         ← Admin dashboard
       </Link>
-      <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight sm:text-5xl">Colleges</h1>
+      <h1 className="mt-4 font-display text-4xl font-bold leading-tight sm:text-5xl">Colleges</h1>
       <p className="mt-1 text-sm">Students and alumni pick their college from this list.</p>
 
       <Card className="mt-6">
@@ -90,7 +90,7 @@ export default function Institutions() {
       ) : loading ? (
         <PageLoader />
       ) : (
-        <ul className="mt-4 divide-y divide-ink/15 sticker bg-card">
+        <ul className="mt-4 divide-y divide-ink/15 panel bg-card">
           {shown.map((i) => (
             <li key={i.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
               <span className="font-semibold text-ink">{i.name}</span>

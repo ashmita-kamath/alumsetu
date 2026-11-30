@@ -23,10 +23,10 @@ export default function SuggestedMentors({ renderAction }) {
   return (
     <section className="mt-14" aria-labelledby="suggested-mentors">
       <p className="eyebrow flex items-center gap-2">
-        <span className="rounded-full border-2 border-ink bg-pink px-2 py-0.5 !tracking-normal">AI</span>
+        <span className="rounded-full border-[1.5px] border-line bg-clay px-2 py-0.5 !tracking-normal">AI</span>
         Picked for you
       </p>
-      <h2 id="suggested-mentors" className="mt-2 font-display text-3xl font-extrabold">
+      <h2 id="suggested-mentors" className="mt-2 font-display text-3xl font-bold">
         Suggested mentors
       </h2>
       <p className="mt-1">Matched on your skills, career goal and branch.</p>
@@ -66,13 +66,13 @@ function MatchDetails({ match }) {
   const percent = Math.round(match.score * 100);
 
   return (
-    <div className="rounded-xl border-2 border-ink bg-paper p-3">
+    <div className="rounded-xl border-[1.5px] border-line bg-paper p-3">
       <div className="flex items-center justify-between text-sm">
         <span className="font-bold text-ink">Match score</span>
-        <span className="font-display text-lg font-extrabold text-brand-dark">{percent}%</span>
+        <span className="font-display text-lg font-bold text-brand-dark">{percent}%</span>
       </div>
       <div
-        className="mt-1 h-3 overflow-hidden rounded-full border-2 border-ink bg-card"
+        className="mt-1 h-3 overflow-hidden rounded-full border-[1.5px] border-line bg-card"
         role="progressbar"
         aria-valuenow={percent}
         aria-valuemin={0}

@@ -60,12 +60,12 @@ export default function JobDetail() {
 
       <Card className="mt-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full border-2 border-ink bg-lime px-2.5 py-0.5 text-xs font-bold text-ink">
+          <span className="rounded-full border-[1.5px] border-line bg-sun px-2.5 py-0.5 text-xs font-bold text-ink">
             {jobTypeLabel(job.type)}
           </span>
           {!job.is_open && <Badge>Closed</Badge>}
         </div>
-        <h1 className="mt-3 font-display text-4xl font-extrabold leading-tight sm:text-5xl">{job.title}</h1>
+        <h1 className="mt-3 font-display text-4xl font-bold leading-tight sm:text-5xl">{job.title}</h1>
         <p className="mt-1 font-semibold text-ink">
           {job.company}
           {job.location && <span className="font-normal"> · {job.location}</span>}
@@ -76,10 +76,10 @@ export default function JobDetail() {
         </p>
 
         {job.description && (
-          <p className="mt-6 whitespace-pre-line border-t-2 border-dashed border-ink/25 pt-6 text-ink/90">{job.description}</p>
+          <p className="mt-6 whitespace-pre-line border-t border-dashed border-line pt-6 text-ink/90">{job.description}</p>
         )}
 
-        <div className="mt-6 flex flex-col gap-3 border-t-2 border-dashed border-ink/25 pt-6 sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col gap-3 border-t border-dashed border-line pt-6 sm:flex-row sm:items-center">
           {user.role === "student" &&
             (has_applied ? (
               <p className="text-sm font-semibold text-green-800">

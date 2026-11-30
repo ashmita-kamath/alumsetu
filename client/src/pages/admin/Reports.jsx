@@ -45,7 +45,7 @@ export default function Reports() {
       <Link to="/dashboard" className="text-sm font-semibold text-brand-dark hover:underline">
         ← Admin dashboard
       </Link>
-      <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight sm:text-5xl">Reported content</h1>
+      <h1 className="mt-4 font-display text-4xl font-bold leading-tight sm:text-5xl">Reported content</h1>
       <p className="mt-1 text-sm">Hiding a post or comment removes it for everyone except admins.</p>
 
       <div className="mt-6">
@@ -77,7 +77,7 @@ export default function Reports() {
                     <p className="mt-2 text-sm font-semibold text-ink">Reason: {r.reason}</p>
 
                     {/* The reported content itself */}
-                    <blockquote className="mt-3 rounded-xl border-2 border-l-8 border-ink bg-paper p-4">
+                    <blockquote className="mt-3 rounded-xl border-2 border-l-8 border-line bg-paper p-4">
                       {r.target.title && <p className="font-semibold text-ink">{r.target.title}</p>}
                       <p className="mt-1 line-clamp-6 whitespace-pre-line text-sm text-ink/90">{r.target.body}</p>
                       <p className="mt-2 text-xs">

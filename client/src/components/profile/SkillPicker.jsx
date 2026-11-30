@@ -108,13 +108,13 @@ export default function SkillPicker({ value, onChange, label = "Skills" }) {
           {value.map((s) => (
             <li
               key={s.id}
-              className="inline-flex items-center gap-1 rounded-full border-2 border-ink bg-lavender px-3 py-1 text-xs font-bold text-ink"
+              className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-line bg-dusk px-3 py-1 text-xs font-bold text-ink"
             >
               {s.name}
               <button
                 type="button"
                 onClick={() => removeSkill(s.id)}
-                className="ml-1 rounded-full px-1 hover:bg-pink"
+                className="ml-1 rounded-full px-1 hover:bg-clay"
                 aria-label={`Remove ${s.name}`}
               >
                 ×
@@ -133,11 +133,11 @@ export default function SkillPicker({ value, onChange, label = "Skills" }) {
           onKeyDown={handleKeyDown}
           placeholder="Type a skill, e.g. Python"
           autoComplete="off"
-          className="w-full rounded-xl border-2 border-ink bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-body/50 focus:shadow-brut-sm focus:outline-none"
+          className="w-full rounded-xl border-[1.5px] border-line-strong bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-body/50 focus:border-brand focus:outline-none"
         />
 
         {search && (visible.length > 0 || !exactMatch) && (
-          <ul className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-xl border-2 border-ink bg-card py-1 shadow-brut">
+          <ul className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-xl border-[1.5px] border-line bg-card py-1 shadow-soft">
             {visible.map((s) => (
               <li key={s.id}>
                 <button

@@ -22,8 +22,8 @@ export default function Input({
       )}
       <input
         id={id}
-        className={`w-full rounded-xl border-2 bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-body/50 transition-shadow focus:shadow-brut-sm focus:outline-none ${
-          error ? "border-red-600" : "border-ink"
+        className={`w-full rounded-xl border-[1.5px] bg-card px-3.5 py-2.5 text-ink placeholder:text-body/50 transition-colors focus:border-brand focus:outline-none ${
+          error ? "border-red-600" : "border-line-strong"
         }`}
         {...rest}
       />

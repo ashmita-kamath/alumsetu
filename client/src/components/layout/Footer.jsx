@@ -12,12 +12,12 @@ export default function Footer() {
   const linkClass = "font-semibold text-ink underline-offset-4 hover:text-brand-dark hover:underline";
 
   return (
-    <footer className="mt-12 border-t-2 border-ink bg-card">
+    <footer className="mt-12 border-t border-line bg-card">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <Logo />
           <p className="mt-2 text-sm text-body">
-            Built for Rajasthan&apos;s technical colleges. Students and alumni, one bridge.
+            पूर्व छात्र · छात्र · एक सेतु. Built for Rajasthan&apos;s technical colleges.
           </p>
         </div>
 
@@ -38,6 +38,7 @@ export default function Footer() {
           <p className="text-xs text-body/80">&copy; {new Date().getFullYear()} AlumSetu · SIH 2024 · Technical Education Department, Govt. of Rajasthan</p>
         </div>
       </div>
+      <div className="print-strip-clay" aria-hidden="true" />
     </footer>
   );
 }

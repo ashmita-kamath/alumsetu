@@ -59,7 +59,7 @@ export default function PostJob() {
       <Link to="/jobs" className="text-sm font-semibold text-brand-dark hover:underline">
         ← Back to jobs
       </Link>
-      <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight sm:text-5xl">Post a job</h1>
+      <h1 className="mt-4 font-display text-4xl font-bold leading-tight sm:text-5xl">Post a job</h1>
 
       {!canPost ? (
         <Alert variant="info" className="mt-6">

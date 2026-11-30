@@ -83,7 +83,7 @@ export default function ReportModal({ target, open, onClose }) {
               maxLength={150}
               value={details}
               onChange={(e) => setDetails(e.target.value)}
-              className="w-full rounded-xl border-2 border-ink bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-body/50 focus:shadow-brut-sm focus:outline-none"
+              className="w-full rounded-xl border-[1.5px] border-line-strong bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-body/50 focus:border-brand focus:outline-none"
             />
           </div>
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">

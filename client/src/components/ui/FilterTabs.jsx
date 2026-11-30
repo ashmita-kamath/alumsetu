@@ -17,8 +17,8 @@ export default function FilterTabs({ tabs, value, onChange, label }) {
             role="tab"
             aria-selected={value === t.value}
             onClick={() => onChange(t.value)}
-            className={`whitespace-nowrap rounded-full border-2 border-ink px-4 py-1.5 text-sm font-bold transition-all ${
-              value === t.value ? "bg-ink text-white" : "bg-card text-ink shadow-brut-sm hover:-translate-y-0.5 hover:bg-lime"
+            className={`whitespace-nowrap rounded-full border-[1.5px] border-line px-4 py-1.5 text-sm font-bold transition-all ${
+              value === t.value ? "bg-indigo text-white" : "bg-card text-ink hover:-translate-y-0.5 hover:bg-sun"
             }`}
           >
             {t.label}

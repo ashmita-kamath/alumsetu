@@ -21,7 +21,7 @@ export function seatsText(count, capacity) {
 }
 
 // Card colour for each event type
-const TYPE_BG = { meetup: "bg-pink", webinar: "bg-lavender", panel: "bg-sky", career_session: "bg-lime" };
+const TYPE_BG = { meetup: "bg-clay", webinar: "bg-dusk", panel: "bg-sky", career_session: "bg-sun" };
 
 /** One event in a list. The whole card opens the event. */
 export default function EventCard({ event, extra }) {
@@ -29,16 +29,16 @@ export default function EventCard({ event, extra }) {
 
   return (
     <Card className="relative flex h-full flex-col gap-2 overflow-hidden !p-0 press">
-      <div className={`flex items-center justify-between gap-2 border-b-2 border-ink px-5 py-3 ${TYPE_BG[event.type] || "bg-lavender"}`}>
+      <div className={`flex items-center justify-between gap-2 border-b border-line px-5 py-3 ${TYPE_BG[event.type] || "bg-dusk"}`}>
         <span className="eyebrow !text-[0.7rem]">{eventTypeLabel(event.type)}</span>
-        <span className="rounded-full border-2 border-ink bg-card px-2.5 py-0.5 text-xs font-bold text-ink">
+        <span className="rounded-full border-[1.5px] border-line bg-card px-2.5 py-0.5 text-xs font-bold text-ink">
           {event.mode === "online" ? "Online" : "In person"}
         </span>
       </div>
 
       <div className="flex flex-1 gap-4 px-5 pb-5 pt-2">
-        <div className="mt-1 flex h-16 w-14 shrink-0 flex-col items-center justify-center rounded-xl border-2 border-ink bg-card shadow-brut-sm" aria-hidden="true">
-          <span className="font-display text-2xl font-extrabold leading-none text-ink">{new Date(event.start_time).getDate()}</span>
+        <div className="mt-1 flex h-16 w-14 shrink-0 flex-col items-center justify-center rounded-xl border-[1.5px] border-line bg-card" aria-hidden="true">
+          <span className="font-display text-2xl font-bold leading-none text-ink">{new Date(event.start_time).getDate()}</span>
           <span className="text-[0.65rem] font-bold uppercase tracking-wider text-brand-dark">
             {new Date(event.start_time).toLocaleString("en-IN", { month: "short" })}
           </span>
