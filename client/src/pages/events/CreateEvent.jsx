@@ -76,10 +76,10 @@ export default function CreateEvent() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10">
-      <Link to="/events" className="text-sm font-semibold text-orange-dark hover:underline">
+      <Link to="/events" className="text-sm font-semibold text-brand-dark hover:underline">
         ← Back to events
       </Link>
-      <h1 className="mt-4 text-2xl font-bold sm:text-3xl">Create an event</h1>
+      <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight sm:text-5xl">Create an event</h1>
 
       {isUnverifiedAlumnus || !canPost ? (
         <Alert variant="info" className="mt-6">

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import useApi from "../../hooks/useApi";
 import { Alert, Badge } from "../../components/ui";
-import DashboardTile from "./DashboardTile";
+import DashboardTile, { DashboardHero } from "./DashboardTile";
 import VerificationCard from "../../components/verification/VerificationCard";
 
 /**
@@ -19,11 +19,17 @@ export default function AlumniDashboard() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-bold sm:text-3xl">Hi, {user.full_name.split(" ")[0]}</h1>
-        {profile?.is_verified && <Badge variant="verified">Verified Alumni</Badge>}
-      </div>
-      <p className="mt-1 text-sm">Thank you for giving back to your college community.</p>
+      <DashboardHero
+        eyebrow="Alumni dashboard"
+        title={<>Hi, {user.full_name.split(" ")[0]} <span aria-hidden="true">👋</span></>}
+        text="Thank you for giving back to your college community."
+        bg="bg-mint"
+      >
+        {profile?.is_verified && <Badge variant="verified" className="border-2 !border-ink bg-card px-3 py-1 text-sm">Verified Alumni</Badge>}
+        <Link to="/jobs/new" className="inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-marigold px-5 py-2.5 font-bold text-ink shadow-brut-sm press">
+          Share a job <span aria-hidden="true">↗</span>
+        </Link>
+      </DashboardHero>
 
       {data && !profile && (
         <Alert variant="info" className="mt-6">

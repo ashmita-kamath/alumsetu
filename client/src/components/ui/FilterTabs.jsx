@@ -9,7 +9,7 @@
 export default function FilterTabs({ tabs, value, onChange, label }) {
   return (
     <div className="-mx-4 overflow-x-auto px-4" role="tablist" aria-label={label}>
-      <div className="flex gap-2">
+      <div className="flex gap-2 pt-0.5 pb-1.5">
         {tabs.map((t) => (
           <button
             key={t.value}
@@ -17,8 +17,8 @@ export default function FilterTabs({ tabs, value, onChange, label }) {
             role="tab"
             aria-selected={value === t.value}
             onClick={() => onChange(t.value)}
-            className={`whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
-              value === t.value ? "bg-navy text-white" : "bg-white text-navy hover:bg-gray-100"
+            className={`whitespace-nowrap rounded-full border-2 border-ink px-4 py-1.5 text-sm font-bold transition-all ${
+              value === t.value ? "bg-ink text-white" : "bg-card text-ink shadow-brut-sm hover:-translate-y-0.5 hover:bg-lime"
             }`}
           >
             {t.label}

@@ -64,8 +64,8 @@ export default function RequestList({ actionsFor, emptyTitle, emptyMessage, pers
               role="tab"
               aria-selected={tab === t}
               onClick={() => setTab(t)}
-              className={`whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-semibold capitalize transition-colors ${
-                tab === t ? "bg-navy text-white" : "bg-white text-navy hover:bg-gray-100"
+              className={`whitespace-nowrap rounded-full border-2 border-ink px-4 py-1.5 text-sm font-bold capitalize transition-all ${
+                tab === t ? "bg-ink text-white" : "bg-card text-ink shadow-brut-sm hover:-translate-y-0.5 hover:bg-lime"
               }`}
             >
               {t}
@@ -99,19 +99,19 @@ export default function RequestList({ actionsFor, emptyTitle, emptyMessage, pers
                         {personLabel === "Mentor" ? (
                           <Link
                             to={`/alumni/${r.other_user?.id}`}
-                            className="font-heading text-lg font-bold text-navy hover:text-orange-dark"
+                            className="font-heading text-lg font-bold text-ink hover:text-brand-dark"
                           >
                             {r.other_user?.full_name}
                           </Link>
                         ) : (
-                          <p className="font-heading text-lg font-bold text-navy">{r.other_user?.full_name}</p>
+                          <p className="font-heading text-lg font-bold text-ink">{r.other_user?.full_name}</p>
                         )}
                       </div>
                       <StatusBadge status={r.status} />
                     </div>
 
                     {r.message && (
-                      <p className="mt-3 whitespace-pre-line rounded-lg bg-cream p-3 text-sm">{r.message}</p>
+                      <p className="mt-3 whitespace-pre-line rounded-xl border-2 border-ink/20 bg-paper p-3 text-sm">{r.message}</p>
                     )}
 
                     <div className="mt-3 flex flex-wrap items-center justify-between gap-3">

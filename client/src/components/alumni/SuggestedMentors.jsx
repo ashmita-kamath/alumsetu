@@ -21,11 +21,15 @@ export default function SuggestedMentors({ renderAction }) {
   const { data: matches, loading, error } = useApi("/matches?limit=5");
 
   return (
-    <section className="mt-10" aria-labelledby="suggested-mentors">
-      <h2 id="suggested-mentors" className="text-xl font-bold">
+    <section className="mt-14" aria-labelledby="suggested-mentors">
+      <p className="eyebrow flex items-center gap-2">
+        <span className="rounded-full border-2 border-ink bg-pink px-2 py-0.5 !tracking-normal">AI</span>
+        Picked for you
+      </p>
+      <h2 id="suggested-mentors" className="mt-2 font-display text-3xl font-extrabold">
         Suggested mentors
       </h2>
-      <p className="mt-1 text-sm">Picked for you based on your skills, career goal and branch.</p>
+      <p className="mt-1">Matched on your skills, career goal and branch.</p>
 
       <div className="mt-4">
         {loading ? (
@@ -62,25 +66,25 @@ function MatchDetails({ match }) {
   const percent = Math.round(match.score * 100);
 
   return (
-    <div className="border-t border-gray-100 pt-3">
+    <div className="rounded-xl border-2 border-ink bg-paper p-3">
       <div className="flex items-center justify-between text-sm">
-        <span className="font-semibold text-navy">Match score</span>
-        <span className="font-bold text-orange-dark">{percent}%</span>
+        <span className="font-bold text-ink">Match score</span>
+        <span className="font-display text-lg font-extrabold text-brand-dark">{percent}%</span>
       </div>
       <div
-        className="mt-1 h-2 overflow-hidden rounded-full bg-gray-100"
+        className="mt-1 h-3 overflow-hidden rounded-full border-2 border-ink bg-card"
         role="progressbar"
         aria-valuenow={percent}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-label="Match score"
       >
-        <div className="h-full rounded-full bg-orange" style={{ width: `${percent}%` }} />
+        <div className="h-full rounded-r-full bg-brand transition-[width] duration-700" style={{ width: `${percent}%` }} />
       </div>
       <ul className="mt-3 flex flex-col gap-1 text-sm">
         {match.reasons.map((r) => (
           <li key={r} className="flex gap-2">
-            <span className="text-green-700" aria-hidden="true">
+            <span className="font-bold text-green-700" aria-hidden="true">
               ✓
             </span>
             {r}

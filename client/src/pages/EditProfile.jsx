@@ -170,7 +170,7 @@ export default function EditProfile() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="text-2xl font-bold sm:text-3xl">Your profile</h1>
+      <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Your profile</h1>
       <p className="mt-1 text-sm">
         {isStudent
           ? "Your skills and career goal are used to suggest mentors."
@@ -258,13 +258,13 @@ export default function EditProfile() {
                   <p className="mt-1 text-xs">Only admins of the department can see it.</p>
                 </div>
               </div>
-              <label className="flex items-center gap-2 text-sm font-semibold text-navy">
+              <label className="flex items-center gap-2 text-sm font-semibold text-ink">
                 <input
                   type="checkbox"
                   name="available_for_mentoring"
                   checked={form.available_for_mentoring}
                   onChange={handleChange}
-                  className="h-4 w-4 accent-orange"
+                  className="h-4 w-4 accent-marigold"
                 />
                 I&apos;m available to mentor students
               </label>

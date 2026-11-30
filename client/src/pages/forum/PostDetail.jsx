@@ -34,7 +34,7 @@ export default function PostDetail() {
     return (
       <div className="mx-auto max-w-3xl px-4 py-12">
         <Alert>{error.status === 404 ? "This post does not exist or was removed." : error.message}</Alert>
-        <Link to="/forum" className="mt-4 inline-block text-sm font-semibold text-orange-dark hover:underline">
+        <Link to="/forum" className="mt-4 inline-block text-sm font-semibold text-brand-dark hover:underline">
           ← Back to forum
         </Link>
       </div>
@@ -85,7 +85,7 @@ export default function PostDetail() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      <Link to="/forum" className="text-sm font-semibold text-orange-dark hover:underline">
+      <Link to="/forum" className="text-sm font-semibold text-brand-dark hover:underline">
         ← Back to forum
       </Link>
 
@@ -93,12 +93,12 @@ export default function PostDetail() {
 
       {/* The post */}
       <Card className="mt-4">
-        <span className="rounded-full bg-orange/15 px-2.5 py-0.5 text-xs font-semibold text-orange-dark">
+        <span className="rounded-full border-2 border-ink bg-lime px-2.5 py-0.5 text-xs font-bold text-ink">
           {categoryLabel(post.category)}
         </span>
-        <h1 className="mt-3 text-2xl font-bold">{post.title}</h1>
+        <h1 className="mt-3 font-display text-3xl font-extrabold leading-tight sm:text-4xl">{post.title}</h1>
         <Byline author={post.author} createdAt={post.created_at} />
-        <p className="mt-4 whitespace-pre-line text-navy/90">{post.body}</p>
+        <p className="mt-4 whitespace-pre-line text-ink/90">{post.body}</p>
 
         <ItemActions
           canDelete={canDelete(post.author?.id)}
@@ -116,9 +116,9 @@ export default function PostDetail() {
 
         <ul className="mt-4 flex flex-col gap-3">
           {comments.map((c) => (
-            <li key={c.id} className="rounded-xl border border-gray-100 bg-card p-4">
+            <li key={c.id} className="sticker bg-card p-4">
               <Byline author={c.author} createdAt={c.created_at} />
-              <p className="mt-2 whitespace-pre-line text-sm text-navy/90">{c.body}</p>
+              <p className="mt-2 whitespace-pre-line text-sm text-ink/90">{c.body}</p>
               <ItemActions
                 canDelete={canDelete(c.author?.id)}
                 canReport={user.id !== c.author?.id}
@@ -152,7 +152,7 @@ export default function PostDetail() {
 function Byline({ author, createdAt }) {
   return (
     <p className="mt-1 text-xs">
-      <span className="font-semibold text-navy">{author?.full_name}</span>
+      <span className="font-semibold text-ink">{author?.full_name}</span>
       {author?.role === "alumni" && " · Alumni"}
       {author?.role === "admin" && " · Admin"} · {timeAgo(createdAt)}
     </p>
@@ -164,7 +164,7 @@ function ItemActions({ canDelete, canReport, onDelete, onReport }) {
   return (
     <div className="mt-3 flex gap-4 text-xs font-semibold">
       {canReport && (
-        <button type="button" onClick={onReport} className="text-body hover:text-orange-dark hover:underline">
+        <button type="button" onClick={onReport} className="text-body hover:text-brand-dark hover:underline">
           Report
         </button>
       )}

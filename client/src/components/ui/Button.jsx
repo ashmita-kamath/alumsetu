@@ -1,9 +1,10 @@
 /**
- * Reusable button with three visual variants.
+ * Reusable button with four visual variants.
  *
- * variant="primary"   → orange background, dark text (high contrast)
- * variant="secondary" → navy outline, navy text
- * variant="ghost"     → no background, dark-orange text (used for links / low emphasis)
+ * variant="primary"   → marigold, ink outline and shadow (main action)
+ * variant="secondary" → light card, ink outline and shadow
+ * variant="accent"    → violet with white text (one standout action per page)
+ * variant="ghost"     → no background, violet text (links / low emphasis)
  *
  * All sizes are the same so the UI stays consistent; the parent
  * controls width via className (e.g. "w-full").
@@ -17,12 +18,15 @@ export default function Button({
   ...rest
 }) {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-orange/50 disabled:opacity-50 disabled:cursor-not-allowed";
+    "inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none";
 
+  // Outlined variants get the sticker shadow and the lift/press effect
+  const outlined = "border-2 border-ink shadow-brut-sm press";
   const variants = {
-    primary: "bg-orange text-navy hover:bg-orange/90",
-    secondary: "border border-navy text-navy hover:bg-navy hover:text-white",
-    ghost: "text-orange-dark hover:underline",
+    primary: `${outlined} bg-marigold text-ink`,
+    secondary: `${outlined} bg-card text-ink hover:bg-lavender`,
+    accent: `${outlined} bg-brand text-white`,
+    ghost: "text-brand-dark underline-offset-4 hover:underline",
   };
 
   return (

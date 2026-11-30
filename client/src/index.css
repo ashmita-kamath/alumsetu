@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
+/*
+ * AlumSetu theme: bold "sticker" style.
+ * Thick dark outlines, solid offset shadows, pastel surfaces and chunky type.
+ * Every colour and shadow lives here, so the whole site changes from one file.
+ */
 @theme {
-  --color-navy: #1F2A44;
-  --color-cream: #F7F5F0;
-  --color-card: #FFFDF9;
-  --color-orange: #E08A3C;
-  --color-orange-dark: #A84F14;
-  --color-body: #4A5568;
+  /* Text and outlines */
+  --color-ink: #1d1a2f;
+  --color-body: #4a4560;
 
-  --font-heading: "Domine", serif;
-  --font-body: "Nunito Sans", sans-serif;
+  /* Surfaces */
+  --color-paper: #fff8ec;
+  --color-card: #fffdf8;
+
+  /* Brand */
+  --color-brand: #6b47f5; /* violet: headline highlights, active states */
+  --color-brand-dark: #4a2bc8; /* violet text and links (readable on paper) */
+  --color-marigold: #ffc247; /* main buttons, with ink text */
+
+  /* Pastel card colours */
+  --color-lime: #d9f76a;
+  --color-pink: #ffb8de;
+  --color-lavender: #e6deff;
+  --color-mint: #c9f0d8;
+  --color-peach: #ffd3b5;
+  --color-sky: #c4e4ff;
+
+  /* Solid "sticker" shadows */
+  --shadow-brut-sm: 2px 2px 0 0 var(--color-ink);
+  --shadow-brut: 4px 4px 0 0 var(--color-ink);
+  --shadow-brut-lg: 6px 6px 0 0 var(--color-ink);
+
+  --font-display: "Bricolage Grotesque", "DM Sans", sans-serif;
+  --font-heading: "Bricolage Grotesque", "DM Sans", sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-pop-in: pop-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+    50% { transform: translateY(-8px) rotate(var(--tilt, 0deg)); }
+  }
+  /* Movement only, no fade: content stays readable even if animations are paused */
+  @keyframes pop-in {
+    from { transform: translateY(10px) scale(0.97); }
+    to { transform: none; }
+  }
 }
 
 @layer base {
   body {
     font-family: var(--font-body);
     color: var(--color-body);
-    background-color: var(--color-cream);
+    background-color: var(--color-paper);
+    /* Faint dot grid, like graph paper */
+    background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 9%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
-    color: var(--color-navy);
+    color: var(--color-ink);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* An outlined card with a solid shadow */
+  .sticker {
+    border: 2px solid var(--color-ink);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-brut);
+  }
+
+  /* Cards and buttons that lift on hover and press in on click */
+  .press {
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+  .press:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-brut-lg);
+  }
+  .press:active {
+    transform: translate(3px, 3px);
+    box-shadow: var(--shadow-brut-sm);
+  }
+
+  /* Small all-caps label above headings */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+
+  /* Hand-drawn style underline under a word */
+  .scribble {
+    background-image: linear-gradient(transparent 78%, var(--color-pink) 78%, var(--color-pink) 92%, transparent 92%);
+  }
+}
+
+/* People who turn off motion in their system settings get a still page */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .press:hover, .press:active {
+    transform: none;
   }
 }

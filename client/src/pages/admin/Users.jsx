@@ -46,12 +46,12 @@ export default function Users() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <Link to="/dashboard" className="text-sm font-semibold text-orange-dark hover:underline">
+      <Link to="/dashboard" className="text-sm font-semibold text-brand-dark hover:underline">
         ← Admin dashboard
       </Link>
-      <h1 className="mt-4 text-2xl font-bold sm:text-3xl">Users</h1>
+      <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight sm:text-5xl">Users</h1>
 
-      <div className="mt-6 grid gap-3 rounded-xl border border-gray-100 bg-card p-4 sm:grid-cols-3">
+      <div className="mt-6 grid gap-3 sticker bg-card p-4 sm:grid-cols-3">
         <Input id="user-search" type="search" label="Search" placeholder="Name or email" value={searchText} onChange={(e) => setSearchText(e.target.value)} />
         <Select
           id="user-role"
@@ -98,7 +98,7 @@ export default function Users() {
                     <Card className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <p className="font-semibold text-navy">{u.full_name}</p>
+                          <p className="font-semibold text-ink">{u.full_name}</p>
                           <Badge className="capitalize">{u.role}</Badge>
                           {u.is_verified && <Badge variant="verified">Verified</Badge>}
                           {u.status === "suspended" && (

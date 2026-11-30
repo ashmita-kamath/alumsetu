@@ -1,5 +1,6 @@
 /**
- * A simple white card with rounded corners and a soft shadow.
+ * A card with a thick ink outline and a solid offset shadow ("sticker" style).
+ * Add className="press" when the whole card is clickable, so it lifts on hover.
  *
  * Used everywhere: feature blocks on the landing page,
  * alumni cards in the directory, dashboard panels, etc.
@@ -9,7 +10,7 @@
 export default function Card({ children, className = "", ...rest }) {
   return (
     <div
-      className={`rounded-xl bg-card shadow-sm border border-gray-100 p-6 ${className}`}
+      className={`sticker bg-card p-6 ${className}`}
       {...rest}
     >
       {children}

@@ -24,7 +24,7 @@ export default function RequestMentorshipButton({ alumnus, className = "" }) {
     return (
       <p className={`text-sm font-semibold text-green-800 ${className}`}>
         ✓ Request sent.{" "}
-        <Link to="/mentorship/requests" className="text-orange-dark underline">
+        <Link to="/mentorship/requests" className="text-brand-dark underline">
           View my requests
         </Link>
       </p>

@@ -99,7 +99,7 @@ export default function SkillPicker({ value, onChange, label = "Skills" }) {
 
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={inputId} className="text-sm font-semibold text-navy">
+      <label htmlFor={inputId} className="text-sm font-semibold text-ink">
         {label}
       </label>
 
@@ -108,13 +108,13 @@ export default function SkillPicker({ value, onChange, label = "Skills" }) {
           {value.map((s) => (
             <li
               key={s.id}
-              className="inline-flex items-center gap-1 rounded-full bg-navy px-3 py-1 text-xs font-semibold text-white"
+              className="inline-flex items-center gap-1 rounded-full border-2 border-ink bg-lavender px-3 py-1 text-xs font-bold text-ink"
             >
               {s.name}
               <button
                 type="button"
                 onClick={() => removeSkill(s.id)}
-                className="ml-1 rounded-full px-1 hover:bg-white/20"
+                className="ml-1 rounded-full px-1 hover:bg-pink"
                 aria-label={`Remove ${s.name}`}
               >
                 ×
@@ -133,17 +133,17 @@ export default function SkillPicker({ value, onChange, label = "Skills" }) {
           onKeyDown={handleKeyDown}
           placeholder="Type a skill, e.g. Python"
           autoComplete="off"
-          className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-navy placeholder:text-body/50 focus:outline-none focus:ring-2 focus:ring-orange/50"
+          className="w-full rounded-xl border-2 border-ink bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-body/50 focus:shadow-brut-sm focus:outline-none"
         />
 
         {search && (visible.length > 0 || !exactMatch) && (
-          <ul className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-lg border border-gray-200 bg-white py-1 shadow-lg">
+          <ul className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-xl border-2 border-ink bg-card py-1 shadow-brut">
             {visible.map((s) => (
               <li key={s.id}>
                 <button
                   type="button"
                   onClick={() => addSkill(s)}
-                  className="block w-full px-3 py-2 text-left text-sm text-navy hover:bg-cream"
+                  className="block w-full px-3 py-2 text-left text-sm text-ink hover:bg-paper"
                 >
                   {s.name}
                 </button>
@@ -155,7 +155,7 @@ export default function SkillPicker({ value, onChange, label = "Skills" }) {
                   type="button"
                   onClick={createSkill}
                   disabled={adding}
-                  className="block w-full px-3 py-2 text-left text-sm font-semibold text-orange-dark hover:bg-cream disabled:opacity-50"
+                  className="block w-full px-3 py-2 text-left text-sm font-semibold text-brand-dark hover:bg-paper disabled:opacity-50"
                 >
                   {adding ? "Adding…" : `+ Add "${search}"`}
                 </button>

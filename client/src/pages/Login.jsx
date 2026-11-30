@@ -57,8 +57,11 @@ export default function Login() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-12 sm:py-16">
-      <h1 className="text-center text-2xl font-bold sm:text-3xl">Welcome back</h1>
-      <p className="mt-2 text-center text-sm">Log in to your AlumSetu account.</p>
+      <p className="eyebrow text-center">Good to see you</p>
+      <h1 className="mt-3 text-center font-display text-4xl font-extrabold sm:text-5xl">
+        Welcome <span className="text-brand">back.</span>
+      </h1>
+      <p className="mt-3 text-center">Log in to your AlumSetu account.</p>
 
       <Card className="mt-8">
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
@@ -85,7 +88,7 @@ export default function Login() {
             error={errors.password}
           />
 
-          <Button type="submit" disabled={submitting} className="w-full">
+          <Button type="submit" disabled={submitting} className="w-full py-3 text-base">
             {submitting ? "Logging in…" : "Log in"}
           </Button>
         </form>
@@ -93,7 +96,7 @@ export default function Login() {
 
       <p className="mt-6 text-center text-sm">
         Don&apos;t have an account?{" "}
-        <Link to="/register" className="font-semibold text-orange-dark hover:underline">
+        <Link to="/register" className="font-bold text-brand-dark underline underline-offset-4">
           Register
         </Link>
       </p>
