@@ -13,7 +13,7 @@ export default function Spinner({ size = "md", className = "" }) {
 
   return (
     <svg
-      className={`animate-spin text-navy ${sizes[size]} ${className}`}
+      className={`animate-spin text-brand ${sizes[size]} ${className}`}
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
       viewBox="0 0 24 24"

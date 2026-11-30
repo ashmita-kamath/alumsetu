@@ -9,13 +9,13 @@
  */
 export default function Badge({ children, variant = "default", className = "" }) {
   const variants = {
-    default: "bg-gray-100 text-navy",
-    verified: "bg-green-100 text-green-800",
+    default: "border-ink/15 bg-lavender/70 text-ink",
+    verified: "border-green-800/30 bg-mint text-green-900",
   };
 
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${variants[variant]} ${className}`}
+      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${variants[variant]} ${className}`}
     >
       {variant === "verified" && (
         <svg

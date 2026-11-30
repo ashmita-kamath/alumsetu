@@ -42,10 +42,10 @@ export default function Reports() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <Link to="/dashboard" className="text-sm font-semibold text-orange-dark hover:underline">
+      <Link to="/dashboard" className="text-sm font-semibold text-brand-dark hover:underline">
         ← Admin dashboard
       </Link>
-      <h1 className="mt-4 text-2xl font-bold sm:text-3xl">Reported content</h1>
+      <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight sm:text-5xl">Reported content</h1>
       <p className="mt-1 text-sm">Hiding a post or comment removes it for everyone except admins.</p>
 
       <div className="mt-6">
@@ -74,15 +74,15 @@ export default function Reports() {
                         by {r.reporter.full_name} · {formatDateTime(r.created_at)}
                       </span>
                     </div>
-                    <p className="mt-2 text-sm font-semibold text-navy">Reason: {r.reason}</p>
+                    <p className="mt-2 text-sm font-semibold text-ink">Reason: {r.reason}</p>
 
                     {/* The reported content itself */}
-                    <blockquote className="mt-3 rounded-lg border-l-4 border-gray-300 bg-cream p-4">
-                      {r.target.title && <p className="font-semibold text-navy">{r.target.title}</p>}
-                      <p className="mt-1 line-clamp-6 whitespace-pre-line text-sm text-navy/90">{r.target.body}</p>
+                    <blockquote className="mt-3 rounded-xl border-2 border-l-8 border-ink bg-paper p-4">
+                      {r.target.title && <p className="font-semibold text-ink">{r.target.title}</p>}
+                      <p className="mt-1 line-clamp-6 whitespace-pre-line text-sm text-ink/90">{r.target.body}</p>
                       <p className="mt-2 text-xs">
                         Written by {r.target.author?.full_name} ·{" "}
-                        <Link to={`/forum/${r.target.post_id}`} className="font-semibold text-orange-dark hover:underline">
+                        <Link to={`/forum/${r.target.post_id}`} className="font-semibold text-brand-dark hover:underline">
                           Open {r.target.type === "post" ? "post" : "the post it's on"}
                         </Link>
                       </p>

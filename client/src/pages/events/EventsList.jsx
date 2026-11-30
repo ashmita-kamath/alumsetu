@@ -36,17 +36,17 @@ export default function EventsList() {
     <div className="mx-auto max-w-6xl px-4 py-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold sm:text-3xl">Events</h1>
+          <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Events</h1>
           <p className="mt-1 text-sm">Meetups, webinars and career sessions hosted by alumni.</p>
         </div>
         <div className="flex flex-wrap gap-3">
           {user.role !== "admin" && (
-            <Link to="/events/my" className="inline-flex items-center rounded-lg border border-navy px-5 py-2.5 text-sm font-semibold text-navy hover:bg-navy hover:text-white">
+            <Link to="/events/my" className="inline-flex items-center rounded-xl border-2 border-ink bg-card px-5 py-2.5 text-sm font-bold text-ink shadow-brut-sm press">
               My registrations
             </Link>
           )}
           {canPost && (
-            <Link to="/events/new" className="inline-flex items-center rounded-lg bg-orange px-5 py-2.5 text-sm font-semibold text-navy hover:bg-orange/90">
+            <Link to="/events/new" className="inline-flex items-center rounded-xl border-2 border-ink bg-marigold px-5 py-2.5 text-sm font-bold text-ink shadow-brut-sm press">
               + Create event
             </Link>
           )}

@@ -11,15 +11,15 @@ export default function Alert({ children, variant = "error", className = "" }) {
   if (!children) return null;
 
   const variants = {
-    error: "border-red-200 bg-red-50 text-red-800",
-    success: "border-green-200 bg-green-50 text-green-800",
-    info: "border-navy/20 bg-navy/5 text-navy",
+    error: "bg-[#ffe1e1] text-red-900",
+    success: "bg-mint text-green-900",
+    info: "bg-lavender text-ink",
   };
 
   return (
     <div
       role={variant === "error" ? "alert" : "status"}
-      className={`rounded-lg border px-4 py-3 text-sm ${variants[variant]} ${className}`}
+      className={`rounded-xl border-2 border-ink px-4 py-3 text-sm font-medium shadow-brut-sm ${variants[variant]} ${className}`}
     >
       {children}
     </div>

@@ -55,12 +55,12 @@ export default function AlumniDatabase() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <Link to="/dashboard" className="text-sm font-semibold text-orange-dark hover:underline">
+      <Link to="/dashboard" className="text-sm font-semibold text-brand-dark hover:underline">
         ← Admin dashboard
       </Link>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold sm:text-3xl">Alumni database</h1>
+          <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Alumni database</h1>
           <p className="mt-1 text-sm">Contact details, batch, employment and skills of every registered alumnus.</p>
         </div>
         <Button onClick={download} disabled={downloading || !data?.total}>
@@ -70,7 +70,7 @@ export default function AlumniDatabase() {
       <Alert className="mt-4">{downloadError}</Alert>
 
       {/* Filters */}
-      <div className="mt-6 grid gap-3 rounded-xl border border-gray-100 bg-card p-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 grid gap-3 sticker bg-card p-4 sm:grid-cols-2 lg:grid-cols-3">
         <Input id="alumni-search" type="search" label="Search" placeholder="Name, email or company" value={text.search} onChange={typeText("search")} />
         <Select id="alumni-college" label="College" options={collegeOptions} value={filters.institution_id} onChange={(e) => setFilter("institution_id", e.target.value)} />
         <Input id="alumni-branch" label="Branch" placeholder="e.g. CSE" value={text.branch} onChange={typeText("branch")} />
@@ -114,8 +114,8 @@ export default function AlumniDatabase() {
                   type="button"
                   onClick={() => setFilter("employment_status", active ? "" : s.value)}
                   aria-pressed={active}
-                  className={`rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
-                    active ? "border-navy bg-navy text-white" : "border-gray-200 bg-card text-navy hover:border-navy"
+                  className={`rounded-full border-2 border-ink px-3 py-1 text-xs font-bold transition-all ${
+                    active ? "bg-ink text-white" : "bg-card text-ink shadow-brut-sm hover:-translate-y-0.5 hover:bg-lime"
                   }`}
                 >
                   {s.label}: {data.by_employment[s.value]}
@@ -139,9 +139,9 @@ export default function AlumniDatabase() {
               {data.total} {data.total === 1 ? "alumnus" : "alumni"}
             </p>
             {/* Wide table scrolls inside its box on small screens, never the whole page */}
-            <div className="overflow-x-auto rounded-xl border border-gray-100 bg-card">
+            <div className="overflow-x-auto sticker bg-card">
               <table className="w-full min-w-[56rem] text-left text-sm">
-                <thead className="border-b border-gray-100 text-xs uppercase tracking-wide text-body/70">
+                <thead className="border-b-2 border-ink text-xs uppercase tracking-wide text-body/70">
                   <tr>
                     <th scope="col" className="px-4 py-3">Name and contact</th>
                     <th scope="col" className="px-4 py-3">College and batch</th>
@@ -149,12 +149,12 @@ export default function AlumniDatabase() {
                     <th scope="col" className="px-4 py-3">Skills</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100 align-top">
+                <tbody className="divide-y divide-ink/15 align-top">
                   {data.items.map((a) => (
                     <tr key={a.user_id}>
                       <td className="px-4 py-3">
                         <div className="flex flex-wrap items-center gap-2">
-                          <Link to={`/alumni/${a.user_id}`} className="font-semibold text-navy hover:underline">
+                          <Link to={`/alumni/${a.user_id}`} className="font-semibold text-ink hover:underline">
                             {a.full_name}
                           </Link>
                           {a.is_verified && <Badge variant="verified">Verified</Badge>}
@@ -172,13 +172,13 @@ export default function AlumniDatabase() {
                         )}
                       </td>
                       <td className="px-4 py-3">
-                        <p className="text-navy">{a.institution}</p>
+                        <p className="text-ink">{a.institution}</p>
                         <p className="text-xs">
                           {a.branch} · {a.graduation_year}
                         </p>
                       </td>
                       <td className="px-4 py-3">
-                        <p className="text-navy">{employmentLabel(a.employment_status) || "Not filled in"}</p>
+                        <p className="text-ink">{employmentLabel(a.employment_status) || "Not filled in"}</p>
                         {(a.job_title || a.current_company) && (
                           <p className="text-xs">{[a.job_title, a.current_company].filter(Boolean).join(" at ")}</p>
                         )}

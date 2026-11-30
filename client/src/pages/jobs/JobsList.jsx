@@ -61,24 +61,24 @@ export default function JobsList() {
     <div className="mx-auto max-w-6xl px-4 py-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold sm:text-3xl">Jobs and referrals</h1>
+          <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Jobs and referrals</h1>
           <p className="mt-1 text-sm">Openings shared by verified alumni.</p>
         </div>
         <div className="flex flex-wrap gap-3">
           {user.role === "student" && (
-            <Link to="/applications" className="inline-flex items-center rounded-lg border border-navy px-5 py-2.5 text-sm font-semibold text-navy hover:bg-navy hover:text-white">
+            <Link to="/applications" className="inline-flex items-center rounded-xl border-2 border-ink bg-card px-5 py-2.5 text-sm font-bold text-ink shadow-brut-sm press">
               My applications
             </Link>
           )}
           {canPost && (
-            <Link to="/jobs/new" className="inline-flex items-center rounded-lg bg-orange px-5 py-2.5 text-sm font-semibold text-navy hover:bg-orange/90">
+            <Link to="/jobs/new" className="inline-flex items-center rounded-xl border-2 border-ink bg-marigold px-5 py-2.5 text-sm font-bold text-ink shadow-brut-sm press">
               + Post a job
             </Link>
           )}
         </div>
       </div>
 
-      <div className="mt-6 grid gap-3 rounded-xl border border-gray-100 bg-card p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-6 grid gap-3 sticker bg-card p-4 sm:grid-cols-2 lg:grid-cols-4">
         <Input id="job-search" type="search" label="Search" placeholder="Title or company" value={searchText} onChange={(e) => setSearchText(e.target.value)} />
         <Input id="job-location" label="Location" placeholder="e.g. Bengaluru" value={locationText} onChange={(e) => setLocationText(e.target.value)} />
         <Select
@@ -88,10 +88,10 @@ export default function JobsList() {
           value={type}
           onChange={(e) => setParam("type", e.target.value)}
         />
-        <label className="flex items-center gap-2 self-end pb-2 text-sm font-semibold text-navy">
+        <label className="flex items-center gap-2 self-end pb-2 text-sm font-semibold text-ink">
           <input
             type="checkbox"
-            className="h-4 w-4 accent-orange"
+            className="h-4 w-4 accent-marigold"
             checked={includeClosed}
             onChange={(e) => setParam("include_closed", e.target.checked ? "true" : "")}
           />

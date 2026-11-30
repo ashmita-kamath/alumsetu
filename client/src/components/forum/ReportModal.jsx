@@ -58,23 +58,23 @@ export default function ReportModal({ target, open, onClose }) {
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <Alert>{error}</Alert>
           <fieldset className="flex flex-col gap-2">
-            <legend className="mb-1 text-sm font-semibold text-navy">What&apos;s wrong with it?</legend>
+            <legend className="mb-1 text-sm font-semibold text-ink">What&apos;s wrong with it?</legend>
             {REASONS.map((r) => (
-              <label key={r} className="flex items-center gap-2 text-sm text-navy">
+              <label key={r} className="flex items-center gap-2 text-sm text-ink">
                 <input
                   type="radio"
                   name="reason"
                   value={r}
                   checked={reason === r}
                   onChange={() => setReason(r)}
-                  className="h-4 w-4 accent-orange"
+                  className="h-4 w-4 accent-marigold"
                 />
                 {r}
               </label>
             ))}
           </fieldset>
           <div className="flex flex-col gap-1">
-            <label htmlFor="report-details" className="text-sm font-semibold text-navy">
+            <label htmlFor="report-details" className="text-sm font-semibold text-ink">
               More details {reason !== "Other" && <span className="font-normal">(optional)</span>}
             </label>
             <input
@@ -83,7 +83,7 @@ export default function ReportModal({ target, open, onClose }) {
               maxLength={150}
               value={details}
               onChange={(e) => setDetails(e.target.value)}
-              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-orange/50"
+              className="w-full rounded-xl border-2 border-ink bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-body/50 focus:shadow-brut-sm focus:outline-none"
             />
           </div>
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">

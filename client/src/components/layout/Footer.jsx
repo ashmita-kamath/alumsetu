@@ -1,40 +1,42 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import Logo from "./Logo";
 
 /**
- * Simple footer with copyright and a few links.
+ * Footer with the logo, a one-line tagline and a few links.
  * Sticks to the bottom because MainLayout uses min-h-screen + flex.
  * Login/Register links are only shown to visitors who are logged out.
  */
 export default function Footer() {
   const { user } = useAuth();
+  const linkClass = "font-semibold text-ink underline-offset-4 hover:text-brand-dark hover:underline";
 
   return (
-    <footer className="border-t border-gray-200 bg-white">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-6 text-sm text-body sm:flex-row sm:justify-between">
-        <p>&copy; {new Date().getFullYear()} AlumSetu. All rights reserved.</p>
+    <footer className="mt-12 border-t-2 border-ink bg-card">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <Logo />
+          <p className="mt-2 text-sm text-body">
+            Built for Rajasthan&apos;s technical colleges. Students and alumni, one bridge.
+          </p>
+        </div>
 
-        <nav className="flex gap-4">
-          {user ? (
-            <>
-              <Link to="/alumni" className="hover:text-orange-dark">
-                Alumni Directory
-              </Link>
-              <Link to="/forum" className="hover:text-orange-dark">
-                Forum
-              </Link>
-            </>
-          ) : (
-            <>
-              <Link to="/login" className="hover:text-orange-dark">
-                Login
-              </Link>
-              <Link to="/register" className="hover:text-orange-dark">
-                Register
-              </Link>
-            </>
-          )}
-        </nav>
+        <div className="flex flex-col gap-2 text-sm sm:items-end">
+          <nav className="flex gap-5">
+            {user ? (
+              <>
+                <Link to="/alumni" className={linkClass}>Alumni directory</Link>
+                <Link to="/forum" className={linkClass}>Forum</Link>
+              </>
+            ) : (
+              <>
+                <Link to="/login" className={linkClass}>Log in</Link>
+                <Link to="/register" className={linkClass}>Register</Link>
+              </>
+            )}
+          </nav>
+          <p className="text-xs text-body/80">&copy; {new Date().getFullYear()} AlumSetu · SIH 2024 · Technical Education Department, Govt. of Rajasthan</p>
+        </div>
       </div>
     </footer>
   );

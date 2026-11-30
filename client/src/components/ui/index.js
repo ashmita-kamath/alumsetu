@@ -11,3 +11,4 @@ export { default as Modal } from "./Modal";
 export { default as Alert } from "./Alert";
 export { default as PageLoader } from "./PageLoader";
 export { default as FilterTabs } from "./FilterTabs";
+export { default as Reveal } from "./Reveal";

@@ -29,7 +29,7 @@ export default function JobDetail() {
     return (
       <div className="mx-auto max-w-3xl px-4 py-12">
         <Alert>{error.status === 404 ? "This job does not exist or was removed." : error.message}</Alert>
-        <Link to="/jobs" className="mt-4 inline-block text-sm font-semibold text-orange-dark hover:underline">
+        <Link to="/jobs" className="mt-4 inline-block text-sm font-semibold text-brand-dark hover:underline">
           ← Back to jobs
         </Link>
       </div>
@@ -52,7 +52,7 @@ export default function JobDetail() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      <Link to="/jobs" className="text-sm font-semibold text-orange-dark hover:underline">
+      <Link to="/jobs" className="text-sm font-semibold text-brand-dark hover:underline">
         ← Back to jobs
       </Link>
 
@@ -60,13 +60,13 @@ export default function JobDetail() {
 
       <Card className="mt-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-orange/15 px-2.5 py-0.5 text-xs font-semibold text-orange-dark">
+          <span className="rounded-full border-2 border-ink bg-lime px-2.5 py-0.5 text-xs font-bold text-ink">
             {jobTypeLabel(job.type)}
           </span>
           {!job.is_open && <Badge>Closed</Badge>}
         </div>
-        <h1 className="mt-3 text-2xl font-bold sm:text-3xl">{job.title}</h1>
-        <p className="mt-1 font-semibold text-navy">
+        <h1 className="mt-3 font-display text-4xl font-extrabold leading-tight sm:text-5xl">{job.title}</h1>
+        <p className="mt-1 font-semibold text-ink">
           {job.company}
           {job.location && <span className="font-normal"> · {job.location}</span>}
         </p>
@@ -76,15 +76,15 @@ export default function JobDetail() {
         </p>
 
         {job.description && (
-          <p className="mt-6 whitespace-pre-line border-t border-gray-100 pt-6 text-navy/90">{job.description}</p>
+          <p className="mt-6 whitespace-pre-line border-t-2 border-dashed border-ink/25 pt-6 text-ink/90">{job.description}</p>
         )}
 
-        <div className="mt-6 flex flex-col gap-3 border-t border-gray-100 pt-6 sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col gap-3 border-t-2 border-dashed border-ink/25 pt-6 sm:flex-row sm:items-center">
           {user.role === "student" &&
             (has_applied ? (
               <p className="text-sm font-semibold text-green-800">
                 ✓ You applied.{" "}
-                <Link to="/applications" className="text-orange-dark underline">
+                <Link to="/applications" className="text-brand-dark underline">
                   Track it in My applications
                 </Link>
               </p>
@@ -155,22 +155,22 @@ function Applicants({ jobId }) {
       ) : data.length === 0 ? (
         <p className="mt-2 text-sm">No applications yet.</p>
       ) : (
-        <ul className="mt-3 divide-y divide-gray-100">
+        <ul className="mt-3 divide-y divide-ink/15">
           {data.map((a) => (
             <li key={a.id} className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="font-semibold text-navy">{a.student.full_name}</p>
+                  <p className="font-semibold text-ink">{a.student.full_name}</p>
                   <StatusPill status={a.status} />
                 </div>
                 <p className="mt-1 text-sm">
-                  <a href={`mailto:${a.student.email}`} className="text-orange-dark hover:underline">
+                  <a href={`mailto:${a.student.email}`} className="text-brand-dark hover:underline">
                     {a.student.email}
                   </a>
                   {" · "}Applied {formatDate(a.applied_at)}
                 </p>
                 {/^https?:\/\//i.test(a.resume_url || "") && (
-                  <a href={a.resume_url} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-orange-dark hover:underline">
+                  <a href={a.resume_url} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-brand-dark hover:underline">
                     View resume ↗
                   </a>
                 )}

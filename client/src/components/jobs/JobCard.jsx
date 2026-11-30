@@ -15,35 +15,42 @@ export const jobTypeLabel = (value) => JOB_TYPES.find((t) => t.value === value)?
 
 /** Colours for an application's status (always shown with the word too). */
 export const STATUS_STYLES = {
-  applied: "bg-navy/10 text-navy",
-  shortlisted: "bg-yellow-100 text-yellow-900",
-  selected: "bg-green-100 text-green-800",
-  rejected: "bg-red-100 text-red-800",
+  applied: "bg-lavender text-ink",
+  shortlisted: "bg-marigold text-ink",
+  selected: "bg-mint text-green-900",
+  rejected: "bg-red-100 text-red-900",
 };
 
 export function StatusPill({ status }) {
   return (
-    <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${STATUS_STYLES[status] || ""}`}>
+    <span className={`inline-flex rounded-full border-2 border-ink px-2.5 py-0.5 text-xs font-bold capitalize ${STATUS_STYLES[status] || ""}`}>
       {status}
     </span>
   );
 }
 
-/** One job in the list. */
+// Tag colour for each job type
+const TYPE_BG = { job: "bg-mint", internship: "bg-lime", referral: "bg-peach" };
+
+/** One job in the list. The whole card opens the job. */
 export default function JobCard({ job }) {
   return (
-    <Card className="flex h-full flex-col gap-2">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full bg-orange/15 px-2.5 py-0.5 text-xs font-semibold text-orange-dark">
+    <Card className={`relative flex h-full flex-col gap-2 press ${job.is_open ? "" : "opacity-70"}`}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className={`rounded-full border-2 border-ink px-2.5 py-0.5 text-xs font-bold text-ink ${TYPE_BG[job.type] || "bg-lavender"}`}>
           {jobTypeLabel(job.type)}
         </span>
         {!job.is_open && <Badge>Closed</Badge>}
+        <span className="font-display text-xl text-brand transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span>
       </div>
 
-      <Link to={`/jobs/${job.id}`} className="font-heading text-lg font-bold text-navy hover:text-orange-dark">
+      <Link
+        to={`/jobs/${job.id}`}
+        className="font-display text-xl font-bold leading-tight text-ink after:absolute after:inset-0 hover:text-brand-dark"
+      >
         {job.title}
       </Link>
-      <p className="text-sm font-semibold text-navy">
+      <p className="text-sm font-semibold text-ink">
         {job.company}
         {job.location && <span className="font-normal"> · {job.location}</span>}
       </p>

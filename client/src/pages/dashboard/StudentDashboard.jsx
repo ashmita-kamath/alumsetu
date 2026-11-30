@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import useApi from "../../hooks/useApi";
 import { Alert } from "../../components/ui";
-import DashboardTile from "./DashboardTile";
+import DashboardTile, { DashboardHero } from "./DashboardTile";
 import SuggestedMentors from "../../components/alumni/SuggestedMentors";
 import RequestMentorshipButton from "../../components/mentorship/RequestMentorshipButton";
 
@@ -21,8 +21,16 @@ export default function StudentDashboard() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="text-2xl font-bold sm:text-3xl">Hi, {user.full_name.split(" ")[0]}</h1>
-      <p className="mt-1 text-sm">Here&apos;s what you can do on AlumSetu today.</p>
+      <DashboardHero
+        eyebrow="Student dashboard"
+        title={<>Hi, {user.full_name.split(" ")[0]} <span aria-hidden="true">👋</span></>}
+        text="Your seniors are one message away. Find a mentor, ask the forum, or grab an opening."
+        bg="bg-peach"
+      >
+        <Link to="/alumni" className="inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-marigold px-5 py-2.5 font-bold text-ink shadow-brut-sm press">
+          Find a mentor <span aria-hidden="true">↗</span>
+        </Link>
+      </DashboardHero>
 
       {data && !hasProfile && (
         <Alert variant="info" className="mt-6">

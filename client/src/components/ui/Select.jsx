@@ -17,14 +17,14 @@ export default function Select({
   return (
     <div className={`flex flex-col gap-1 ${className}`}>
       {label && (
-        <label htmlFor={id} className="text-sm font-semibold text-navy">
+        <label htmlFor={id} className="text-sm font-bold text-ink">
           {label}
         </label>
       )}
       <select
         id={id}
-        className={`w-full rounded-lg border bg-white px-3 py-2 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-orange/50 ${
-          error ? "border-red-500" : "border-gray-300"
+        className={`w-full rounded-xl border-2 bg-card px-3.5 py-2.5 text-sm text-ink transition-shadow focus:shadow-brut-sm focus:outline-none ${
+          error ? "border-red-600" : "border-ink"
         }`}
         {...rest}
       >
@@ -39,7 +39,7 @@ export default function Select({
           </option>
         ))}
       </select>
-      {error && <p className="text-xs text-red-500">{error}</p>}
+      {error && <p className="text-xs font-semibold text-red-700">{error}</p>}
     </div>
   );
 }

@@ -33,7 +33,7 @@ export default function EventDetail() {
     return (
       <div className="mx-auto max-w-3xl px-4 py-12">
         <Alert>{error.status === 404 ? "This event does not exist or was removed." : error.message}</Alert>
-        <Link to="/events" className="mt-4 inline-block text-sm font-semibold text-orange-dark hover:underline">
+        <Link to="/events" className="mt-4 inline-block text-sm font-semibold text-brand-dark hover:underline">
           ← Back to events
         </Link>
       </div>
@@ -74,7 +74,7 @@ export default function EventDetail() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      <Link to="/events" className="text-sm font-semibold text-orange-dark hover:underline">
+      <Link to="/events" className="text-sm font-semibold text-brand-dark hover:underline">
         ← Back to events
       </Link>
 
@@ -82,28 +82,28 @@ export default function EventDetail() {
 
       <Card className="mt-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-orange/15 px-2.5 py-0.5 text-xs font-semibold text-orange-dark">
+          <span className="rounded-full border-2 border-ink bg-lime px-2.5 py-0.5 text-xs font-bold text-ink">
             {eventTypeLabel(event.type)}
           </span>
           <Badge>{event.mode === "online" ? "Online" : "In person"}</Badge>
           {isPast && <Badge>Ended</Badge>}
         </div>
 
-        <h1 className="mt-3 text-2xl font-bold sm:text-3xl">{event.title}</h1>
+        <h1 className="mt-3 font-display text-4xl font-extrabold leading-tight sm:text-5xl">{event.title}</h1>
         <p className="mt-1 text-sm">Hosted by {event.organizer?.full_name}</p>
 
-        <dl className="mt-6 grid gap-4 border-t border-gray-100 pt-6 sm:grid-cols-2">
+        <dl className="mt-6 grid gap-4 border-t-2 border-dashed border-ink/25 pt-6 sm:grid-cols-2">
           <div>
             <dt className="text-xs font-semibold uppercase tracking-wide text-body/70">When</dt>
-            <dd className="text-sm text-navy">{formatDateTime(event.start_time)}</dd>
+            <dd className="text-sm text-ink">{formatDateTime(event.start_time)}</dd>
           </div>
           <div>
             <dt className="text-xs font-semibold uppercase tracking-wide text-body/70">
               {event.mode === "online" ? "Link" : "Venue"}
             </dt>
-            <dd className="break-words text-sm text-navy">
+            <dd className="break-words text-sm text-ink">
               {isLink ? (
-                <a href={event.venue_or_link} target="_blank" rel="noopener noreferrer" className="font-semibold text-orange-dark hover:underline">
+                <a href={event.venue_or_link} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-dark hover:underline">
                   Join meeting ↗
                 </a>
               ) : (
@@ -113,15 +113,15 @@ export default function EventDetail() {
           </div>
           <div>
             <dt className="text-xs font-semibold uppercase tracking-wide text-body/70">Seats</dt>
-            <dd className="text-sm text-navy">{seatsText(registered_count, event.capacity)}</dd>
+            <dd className="text-sm text-ink">{seatsText(registered_count, event.capacity)}</dd>
           </div>
         </dl>
 
         {event.description && (
-          <p className="mt-6 whitespace-pre-line border-t border-gray-100 pt-6 text-navy/90">{event.description}</p>
+          <p className="mt-6 whitespace-pre-line border-t-2 border-dashed border-ink/25 pt-6 text-ink/90">{event.description}</p>
         )}
 
-        <div className="mt-6 flex flex-col gap-3 border-t border-gray-100 pt-6 sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col gap-3 border-t-2 border-dashed border-ink/25 pt-6 sm:flex-row sm:items-center">
           {canRegister && !isPast && (
             is_registered ? (
               <>
@@ -167,14 +167,14 @@ function Attendees({ eventId }) {
       {data.length === 0 ? (
         <p className="mt-2 text-sm">No one has registered yet.</p>
       ) : (
-        <ul className="mt-3 divide-y divide-gray-100">
+        <ul className="mt-3 divide-y divide-ink/15">
           {data.map((r) => (
             <li key={r.user.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
               <div>
-                <p className="font-semibold text-navy">
+                <p className="font-semibold text-ink">
                   {r.user.full_name} <span className="font-normal capitalize">· {r.user.role}</span>
                 </p>
-                <a href={`mailto:${r.user.email}`} className="text-orange-dark hover:underline">
+                <a href={`mailto:${r.user.email}`} className="text-brand-dark hover:underline">
                   {r.user.email}
                 </a>
               </div>
