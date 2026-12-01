@@ -61,24 +61,24 @@ export default function JobsList() {
     <div className="mx-auto max-w-6xl px-4 py-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Jobs and referrals</h1>
+          <h1 className="font-display text-4xl font-bold leading-tight sm:text-5xl">Jobs and referrals</h1>
           <p className="mt-1 text-sm">Openings shared by verified alumni.</p>
         </div>
         <div className="flex flex-wrap gap-3">
           {user.role === "student" && (
-            <Link to="/applications" className="inline-flex items-center rounded-xl border-2 border-ink bg-card px-5 py-2.5 text-sm font-bold text-ink shadow-brut-sm press">
+            <Link to="/applications" className="inline-flex items-center rounded-full border-[1.5px] border-ink bg-card px-5 py-2.5 text-sm font-semibold text-ink press hover:bg-sand">
               My applications
             </Link>
           )}
           {canPost && (
-            <Link to="/jobs/new" className="inline-flex items-center rounded-xl border-2 border-ink bg-marigold px-5 py-2.5 text-sm font-bold text-ink shadow-brut-sm press">
+            <Link to="/jobs/new" className="inline-flex items-center rounded-full border-2 border-brand bg-brand px-5 py-2.5 text-sm font-semibold text-white press hover:bg-brand-dark hover:border-brand-dark">
               + Post a job
             </Link>
           )}
         </div>
       </div>
 
-      <div className="mt-6 grid gap-3 sticker bg-card p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-6 grid gap-3 panel bg-card p-4 sm:grid-cols-2 lg:grid-cols-4">
         <Input id="job-search" type="search" label="Search" placeholder="Title or company" value={searchText} onChange={(e) => setSearchText(e.target.value)} />
         <Input id="job-location" label="Location" placeholder="e.g. Bengaluru" value={locationText} onChange={(e) => setLocationText(e.target.value)} />
         <Select

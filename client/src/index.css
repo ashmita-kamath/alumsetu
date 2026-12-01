@@ -1,57 +1,54 @@
 @import "tailwindcss";
 
 /*
- * AlumSetu theme: bold "sticker" style.
- * Thick dark outlines, solid offset shadows, pastel surfaces and chunky type.
- * Every colour and shadow lives here, so the whole site changes from one file.
+ * AlumSetu theme: "Rajasthan Heritage".
+ * Sandstone surfaces, terracotta and blue-pottery indigo, marigold highlights,
+ * jharokha (arch) shapes and block-print border strips.
+ * Every colour, shadow and font lives here, so the whole site changes from one file.
  */
 @theme {
-  /* Text and outlines */
-  --color-ink: #1d1a2f;
-  --color-body: #4a4560;
+  /* Text */
+  --color-ink: #2b1d14; /* headings, strong text */
+  --color-body: #5c4532; /* body text */
 
-  /* Surfaces */
-  --color-paper: #fff8ec;
-  --color-card: #fffdf8;
+  /* Surfaces and lines */
+  --color-paper: #f5eadb; /* sandstone page background */
+  --color-card: #fff9f0; /* cards, inputs */
+  --color-line: #e2cfb4; /* card borders and dividers */
+  --color-line-strong: #a88a64; /* form field borders (3:1 on cream) */
 
   /* Brand */
-  --color-brand: #6b47f5; /* violet: headline highlights, active states */
-  --color-brand-dark: #4a2bc8; /* violet text and links (readable on paper) */
-  --color-marigold: #ffc247; /* main buttons, with ink text */
+  --color-brand: #b4472a; /* terracotta: main buttons, highlights */
+  --color-brand-dark: #8e3720; /* terracotta text and links (readable on sandstone) */
+  --color-indigo: #1e3a66; /* blue pottery: second colour, active states */
+  --color-marigold: #e8a23a; /* small accents, block-print dots */
 
-  /* Pastel card colours */
-  --color-lime: #d9f76a;
-  --color-pink: #ffb8de;
-  --color-lavender: #e6deff;
-  --color-mint: #c9f0d8;
-  --color-peach: #ffd3b5;
-  --color-sky: #c4e4ff;
+  /* Soft tints for icons, chips and banners */
+  --color-sun: #f6e2b0;
+  --color-clay: #f2d3c4;
+  --color-dusk: #dce3ef;
+  --color-sage: #dfe8d2;
+  --color-sand: #efdfc8;
+  --color-sky: #d3e0ee;
 
-  /* Solid "sticker" shadows */
-  --shadow-brut-sm: 2px 2px 0 0 var(--color-ink);
-  --shadow-brut: 4px 4px 0 0 var(--color-ink);
-  --shadow-brut-lg: 6px 6px 0 0 var(--color-ink);
+  --shadow-soft-sm: 0 1px 2px rgb(43 29 20 / 0.06);
+  --shadow-soft: 0 6px 18px rgb(43 29 20 / 0.08);
+  --shadow-soft-lg: 0 14px 34px rgb(43 29 20 / 0.12);
 
-  --font-display: "Bricolage Grotesque", "DM Sans", sans-serif;
-  --font-heading: "Bricolage Grotesque", "DM Sans", sans-serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
-  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-heading: "Fraunces", Georgia, serif;
+  --font-body: "Mukta", system-ui, sans-serif;
 
-  --animate-marquee: marquee 28s linear infinite;
-  --animate-float: float 5s ease-in-out infinite;
-  --animate-pop-in: pop-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pop-in: pop-in 0.35s ease-out both;
 
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
   @keyframes float {
     0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
-    50% { transform: translateY(-8px) rotate(var(--tilt, 0deg)); }
+    50% { transform: translateY(-6px) rotate(var(--tilt, 0deg)); }
   }
   /* Movement only, no fade: content stays readable even if animations are paused */
   @keyframes pop-in {
-    from { transform: translateY(10px) scale(0.97); }
+    from { transform: translateY(8px); }
     to { transform: none; }
   }
 }
@@ -59,64 +56,82 @@
 @layer base {
   body {
     font-family: var(--font-body);
+    font-size: 1.0625rem;
     color: var(--color-body);
     background-color: var(--color-paper);
-    /* Faint dot grid, like graph paper */
-    background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 9%, transparent) 1px, transparent 1px);
-    background-size: 22px 22px;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     color: var(--color-ink);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
   }
 
   ::selection {
-    background: var(--color-lime);
+    background: var(--color-sun);
     color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-brand);
+    outline: 3px solid var(--color-indigo);
     outline-offset: 2px;
   }
 }
 
 @layer components {
-  /* An outlined card with a solid shadow */
-  .sticker {
-    border: 2px solid var(--color-ink);
+  /* A card: cream surface, soft sandstone border */
+  .panel {
+    background-color: var(--color-card);
+    border: 1.5px solid var(--color-line);
     border-radius: 1.25rem;
-    box-shadow: var(--shadow-brut);
   }
 
-  /* Cards and buttons that lift on hover and press in on click */
+  /* A jharokha arch: rounded top, square-ish bottom */
+  .arch {
+    border-radius: 999px 999px 1.25rem 1.25rem;
+  }
+
+  /* Clickable cards lift a little on hover */
   .press {
-    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
   }
   .press:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: var(--shadow-brut-lg);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft-lg);
   }
   .press:active {
-    transform: translate(3px, 3px);
-    box-shadow: var(--shadow-brut-sm);
+    transform: translateY(0);
+    box-shadow: var(--shadow-soft-sm);
   }
 
-  /* Small all-caps label above headings */
+  /* Small label above headings */
   .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-ink);
+    color: var(--color-indigo);
   }
 
-  /* Hand-drawn style underline under a word */
+  /* Block-print border strip: indigo with marigold dots */
+  .print-strip {
+    height: 10px;
+    background-color: var(--color-indigo);
+    background-image: radial-gradient(var(--color-marigold) 2px, transparent 2.5px);
+    background-size: 14px 10px;
+  }
+  /* The same strip in terracotta with sandstone dots */
+  .print-strip-clay {
+    height: 10px;
+    background-color: var(--color-brand);
+    background-image: radial-gradient(var(--color-paper) 2px, transparent 2.5px);
+    background-size: 14px 10px;
+  }
+
+  /* Soft underline under a word */
   .scribble {
-    background-image: linear-gradient(transparent 78%, var(--color-pink) 78%, var(--color-pink) 92%, transparent 92%);
+    background-image: linear-gradient(transparent 80%, var(--color-clay) 80%, var(--color-clay) 94%, transparent 94%);
   }
 }
 

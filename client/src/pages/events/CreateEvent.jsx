@@ -79,7 +79,7 @@ export default function CreateEvent() {
       <Link to="/events" className="text-sm font-semibold text-brand-dark hover:underline">
         ← Back to events
       </Link>
-      <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight sm:text-5xl">Create an event</h1>
+      <h1 className="mt-4 font-display text-4xl font-bold leading-tight sm:text-5xl">Create an event</h1>
 
       {isUnverifiedAlumnus || !canPost ? (
         <Alert variant="info" className="mt-6">

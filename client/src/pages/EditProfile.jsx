@@ -170,7 +170,7 @@ export default function EditProfile() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Your profile</h1>
+      <h1 className="font-display text-4xl font-bold leading-tight sm:text-5xl">Your profile</h1>
       <p className="mt-1 text-sm">
         {isStudent
           ? "Your skills and career goal are used to suggest mentors."

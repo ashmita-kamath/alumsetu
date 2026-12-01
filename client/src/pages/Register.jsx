@@ -87,7 +87,7 @@ export default function Register() {
   return (
     <div className="mx-auto max-w-lg px-4 py-12 sm:py-16">
       <p className="eyebrow text-center">Free for students and alumni</p>
-      <h1 className="mt-3 text-center font-display text-4xl font-extrabold sm:text-5xl">
+      <h1 className="mt-3 text-center font-display text-4xl font-bold sm:text-5xl">
         Create your <span className="text-brand">account</span>
       </h1>
       <p className="mt-3 text-center">Join the alumni network of Rajasthan&apos;s technical colleges.</p>
@@ -103,10 +103,10 @@ export default function Register() {
               {ROLES.map((r) => (
                 <label
                   key={r.value}
-                  className={`cursor-pointer rounded-2xl border-2 border-ink p-4 transition-all has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-brand ${
+                  className={`cursor-pointer rounded-2xl border-[1.5px] border-line p-4 transition-all has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-brand ${
                     form.role === r.value
-                      ? "translate-x-[-2px] translate-y-[-2px] bg-lime shadow-brut"
-                      : "bg-card hover:bg-lavender"
+                      ? "translate-x-[-2px] translate-y-[-2px] bg-sun shadow-soft"
+                      : "bg-card hover:bg-dusk"
                   }`}
                 >
                   <input

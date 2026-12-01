@@ -25,9 +25,9 @@ export default function StudentDashboard() {
         eyebrow="Student dashboard"
         title={<>Hi, {user.full_name.split(" ")[0]} <span aria-hidden="true">👋</span></>}
         text="Your seniors are one message away. Find a mentor, ask the forum, or grab an opening."
-        bg="bg-peach"
+        bg="bg-sand"
       >
-        <Link to="/alumni" className="inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-marigold px-5 py-2.5 font-bold text-ink shadow-brut-sm press">
+        <Link to="/alumni" className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-semibold text-white transition-colors hover:bg-brand-dark">
           Find a mentor <span aria-hidden="true">↗</span>
         </Link>
       </DashboardHero>

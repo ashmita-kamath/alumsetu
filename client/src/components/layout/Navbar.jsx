@@ -100,17 +100,18 @@ export default function Navbar() {
   const tabs = items.filter((l) => l.tab);
 
   const pillClass = ({ isActive }) =>
-    `rounded-full border-2 px-3.5 py-1.5 text-sm font-bold transition-colors ${
-      isActive ? "border-ink bg-ink text-white" : "border-transparent text-ink hover:border-ink hover:bg-lime"
+    `rounded-full px-3.5 py-1.5 font-semibold transition-colors ${
+      isActive ? "bg-indigo text-white" : "text-body hover:bg-sand hover:text-ink"
     }`;
   const menuClass = ({ isActive }) =>
-    `flex items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-base font-bold ${
-      isActive ? "border-ink bg-lavender text-ink shadow-brut-sm" : "border-transparent text-ink hover:border-ink"
+    `flex items-center gap-3 rounded-xl px-3 py-2.5 text-lg font-semibold ${
+      isActive ? "bg-indigo text-white" : "text-ink hover:bg-sand"
     }`;
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b-2 border-ink bg-paper/90 backdrop-blur">
+      <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur">
+        <div className="print-strip" aria-hidden="true" />
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
           <Link to={user ? "/dashboard" : "/"} className="group shrink-0" aria-label="AlumSetu home">
             <Logo />
@@ -129,7 +130,7 @@ export default function Navbar() {
             {!user && (
               <Link
                 to="/register"
-                className="hidden rounded-xl border-2 border-ink bg-marigold px-4 py-2 text-sm font-bold text-ink shadow-brut-sm press sm:inline-flex"
+                className="hidden rounded-full bg-brand px-5 py-2 font-semibold text-white transition-colors hover:bg-brand-dark sm:inline-flex"
               >
                 Join free
               </Link>
@@ -140,12 +141,12 @@ export default function Navbar() {
                   <Link
                     to="/profile/edit"
                     title={`${user.full_name}: edit profile`}
-                    className="hidden h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-pink text-sm font-extrabold text-ink shadow-brut-sm press lg:flex"
+                    className="hidden h-10 w-10 items-center justify-center rounded-full bg-marigold text-sm font-bold text-ink press lg:flex"
                   >
                     {initials(user.full_name)}
                   </Link>
                 ) : (
-                  <span className="hidden rounded-full border-2 border-ink bg-sky px-3 py-1 text-xs font-bold text-ink lg:inline">
+                  <span className="hidden rounded-full bg-dusk px-3 py-1 text-sm font-semibold text-indigo lg:inline">
                     Admin
                   </span>
                 )}
@@ -154,7 +155,7 @@ export default function Navbar() {
                   onClick={handleLogout}
                   aria-label="Log out"
                   title="Log out"
-                  className="hidden h-10 w-10 items-center justify-center rounded-xl border-2 border-ink bg-card text-ink shadow-brut-sm press lg:flex"
+                  className="hidden h-10 w-10 items-center justify-center rounded-full border-[1.5px] border-ink text-ink transition-colors hover:bg-sand lg:flex"
                 >
                   <Icon name="logout" />
                 </button>
@@ -164,7 +165,7 @@ export default function Navbar() {
             {/* Phone menu button */}
             <button
               type="button"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-ink bg-card text-ink shadow-brut-sm press lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full border-[1.5px] border-ink text-ink transition-colors hover:bg-sand lg:hidden"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
@@ -182,7 +183,7 @@ export default function Navbar() {
 
         {/* Phone menu */}
         {menuOpen && (
-          <nav className="animate-pop-in border-t-2 border-ink px-4 pb-5 pt-3 lg:hidden" aria-label="Menu">
+          <nav className="animate-pop-in border-t border-line px-4 pb-5 pt-3 lg:hidden" aria-label="Menu">
             <div className="grid gap-1">
               {items.map((l) => (
                 <NavLink key={l.to} to={l.to} end={l.end} className={menuClass}>
@@ -191,7 +192,7 @@ export default function Navbar() {
                 </NavLink>
               ))}
               {!user && (
-                <Link to="/register" className="mt-2 rounded-xl border-2 border-ink bg-marigold px-3 py-2.5 text-center font-bold text-ink shadow-brut-sm">
+                <Link to="/register" className="mt-2 rounded-full bg-brand px-3 py-2.5 text-center font-semibold text-white hover:bg-brand-dark">
                   Join free
                 </Link>
               )}
@@ -199,13 +200,13 @@ export default function Navbar() {
                 <>
                   {user.role !== "admin" && (
                     <NavLink to="/profile/edit" className={menuClass}>
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-ink bg-pink text-[10px] font-extrabold">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-marigold text-xs font-bold text-ink">
                         {initials(user.full_name)}
                       </span>
                       {user.full_name}
                     </NavLink>
                   )}
-                  <button type="button" onClick={handleLogout} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-base font-bold text-brand-dark">
+                  <button type="button" onClick={handleLogout} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-lg font-semibold text-brand-dark">
                     <Icon name="logout" />
                     Log out
                   </button>
@@ -219,7 +220,7 @@ export default function Navbar() {
       {/* Phone tab bar for logged-in users */}
       {user && tabs.length > 0 && (
         <nav
-          className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-paper/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur lg:hidden"
           aria-label="Quick links"
         >
           <div className="mx-auto grid max-w-md" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
@@ -228,8 +229,8 @@ export default function Navbar() {
                 key={t.to}
                 to={t.to}
                 className={({ isActive }) =>
-                  `mx-0.5 flex flex-col items-center gap-0.5 rounded-xl border-2 py-1.5 text-[11px] font-bold transition-colors ${
-                    isActive ? "border-ink bg-lime text-ink shadow-brut-sm" : "border-transparent text-body hover:text-ink"
+                  `mx-0.5 flex flex-col items-center gap-0.5 rounded-2xl py-1.5 text-xs font-semibold transition-colors ${
+                    isActive ? "bg-brand text-white" : "text-body hover:text-ink"
                   }`
                 }
               >

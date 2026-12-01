@@ -58,7 +58,7 @@ export default function Modal({ open, onClose, title, children }) {
         aria-modal="true"
         aria-labelledby="modal-title"
         tabIndex={-1}
-        className="sticker w-full max-w-lg animate-pop-in bg-card p-6 shadow-brut-lg focus:outline-none"
+        className="panel w-full max-w-lg animate-pop-in bg-card p-6 shadow-soft-lg focus:outline-none"
         // Clicks inside the box must not reach the backdrop's onClick
         onClick={(e) => e.stopPropagation()}
       >
@@ -69,7 +69,7 @@ export default function Modal({ open, onClose, title, children }) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border-2 border-transparent p-1 text-ink hover:border-ink hover:bg-pink"
+            className="rounded-lg border-2 border-transparent p-1 text-ink hover:border-line hover:bg-clay"
             aria-label="Close"
           >
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

@@ -1,5 +1,5 @@
 /**
- * A card with a thick ink outline and a solid offset shadow ("sticker" style).
+ * A cream card with a soft sandstone border (the "panel" class in index.css).
  * Add className="press" when the whole card is clickable, so it lifts on hover.
  *
  * Used everywhere: feature blocks on the landing page,
@@ -10,7 +10,7 @@
 export default function Card({ children, className = "", ...rest }) {
   return (
     <div
-      className={`sticker bg-card p-6 ${className}`}
+      className={`panel bg-card p-6 ${className}`}
       {...rest}
     >
       {children}

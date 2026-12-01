@@ -82,17 +82,17 @@ export default function EventDetail() {
 
       <Card className="mt-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full border-2 border-ink bg-lime px-2.5 py-0.5 text-xs font-bold text-ink">
+          <span className="rounded-full border-[1.5px] border-line bg-sun px-2.5 py-0.5 text-xs font-bold text-ink">
             {eventTypeLabel(event.type)}
           </span>
           <Badge>{event.mode === "online" ? "Online" : "In person"}</Badge>
           {isPast && <Badge>Ended</Badge>}
         </div>
 
-        <h1 className="mt-3 font-display text-4xl font-extrabold leading-tight sm:text-5xl">{event.title}</h1>
+        <h1 className="mt-3 font-display text-4xl font-bold leading-tight sm:text-5xl">{event.title}</h1>
         <p className="mt-1 text-sm">Hosted by {event.organizer?.full_name}</p>
 
-        <dl className="mt-6 grid gap-4 border-t-2 border-dashed border-ink/25 pt-6 sm:grid-cols-2">
+        <dl className="mt-6 grid gap-4 border-t border-dashed border-line pt-6 sm:grid-cols-2">
           <div>
             <dt className="text-xs font-semibold uppercase tracking-wide text-body/70">When</dt>
             <dd className="text-sm text-ink">{formatDateTime(event.start_time)}</dd>
@@ -118,10 +118,10 @@ export default function EventDetail() {
         </dl>
 
         {event.description && (
-          <p className="mt-6 whitespace-pre-line border-t-2 border-dashed border-ink/25 pt-6 text-ink/90">{event.description}</p>
+          <p className="mt-6 whitespace-pre-line border-t border-dashed border-line pt-6 text-ink/90">{event.description}</p>
         )}
 
-        <div className="mt-6 flex flex-col gap-3 border-t-2 border-dashed border-ink/25 pt-6 sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col gap-3 border-t border-dashed border-line pt-6 sm:flex-row sm:items-center">
           {canRegister && !isPast && (
             is_registered ? (
               <>

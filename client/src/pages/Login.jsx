@@ -58,7 +58,7 @@ export default function Login() {
   return (
     <div className="mx-auto max-w-md px-4 py-12 sm:py-16">
       <p className="eyebrow text-center">Good to see you</p>
-      <h1 className="mt-3 text-center font-display text-4xl font-extrabold sm:text-5xl">
+      <h1 className="mt-3 text-center font-display text-4xl font-bold sm:text-5xl">
         Welcome <span className="text-brand">back.</span>
       </h1>
       <p className="mt-3 text-center">Log in to your AlumSetu account.</p>

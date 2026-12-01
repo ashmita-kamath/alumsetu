@@ -64,8 +64,8 @@ export default function RequestList({ actionsFor, emptyTitle, emptyMessage, pers
               role="tab"
               aria-selected={tab === t}
               onClick={() => setTab(t)}
-              className={`whitespace-nowrap rounded-full border-2 border-ink px-4 py-1.5 text-sm font-bold capitalize transition-all ${
-                tab === t ? "bg-ink text-white" : "bg-card text-ink shadow-brut-sm hover:-translate-y-0.5 hover:bg-lime"
+              className={`whitespace-nowrap rounded-full border-[1.5px] border-line px-4 py-1.5 text-sm font-bold capitalize transition-all ${
+                tab === t ? "bg-indigo text-white" : "bg-card text-ink hover:-translate-y-0.5 hover:bg-sun"
               }`}
             >
               {t}
@@ -111,7 +111,7 @@ export default function RequestList({ actionsFor, emptyTitle, emptyMessage, pers
                     </div>
 
                     {r.message && (
-                      <p className="mt-3 whitespace-pre-line rounded-xl border-2 border-ink/20 bg-paper p-3 text-sm">{r.message}</p>
+                      <p className="mt-3 whitespace-pre-line rounded-xl border-[1.5px] border-line/20 bg-paper p-3 text-sm">{r.message}</p>
                     )}
 
                     <div className="mt-3 flex flex-wrap items-center justify-between gap-3">

@@ -49,7 +49,7 @@ export default function AlumniProfile() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">{alumnus.full_name}</h1>
+              <h1 className="font-display text-4xl font-bold leading-tight sm:text-5xl">{alumnus.full_name}</h1>
               {alumnus.is_verified && <Badge variant="verified">Verified Alumni</Badge>}
             </div>
             {(alumnus.job_title || alumnus.current_company) && (
@@ -66,7 +66,7 @@ export default function AlumniProfile() {
           <RequestMentorshipButton alumnus={alumnus} className="sm:shrink-0" />
         </div>
 
-        <dl className="mt-6 grid gap-x-6 gap-y-3 border-t-2 border-dashed border-ink/25 pt-6 sm:grid-cols-2">
+        <dl className="mt-6 grid gap-x-6 gap-y-3 border-t border-dashed border-line pt-6 sm:grid-cols-2">
           {details.map((d) => (
             <div key={d.label}>
               <dt className="text-xs font-semibold uppercase tracking-wide text-body/70">{d.label}</dt>
@@ -76,21 +76,21 @@ export default function AlumniProfile() {
         </dl>
 
         {alumnus.bio && (
-          <div className="mt-6 border-t-2 border-dashed border-ink/25 pt-6">
+          <div className="mt-6 border-t border-dashed border-line pt-6">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-body/70">About</h2>
             <p className="mt-2 whitespace-pre-line text-sm text-ink">{alumnus.bio}</p>
           </div>
         )}
 
         {alumnus.achievements && (
-          <div className="mt-6 border-t-2 border-dashed border-ink/25 pt-6">
+          <div className="mt-6 border-t border-dashed border-line pt-6">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-body/70">Achievements</h2>
             <p className="mt-2 whitespace-pre-line text-sm text-ink">{alumnus.achievements}</p>
           </div>
         )}
 
         {alumnus.skills?.length > 0 && (
-          <div className="mt-6 border-t-2 border-dashed border-ink/25 pt-6">
+          <div className="mt-6 border-t border-dashed border-line pt-6">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-body/70">Skills and expertise</h2>
             <ul className="mt-2 flex flex-wrap gap-2">
               {alumnus.skills.map((s) => (

@@ -60,7 +60,7 @@ export default function AlumniDatabase() {
       </Link>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Alumni database</h1>
+          <h1 className="font-display text-4xl font-bold leading-tight sm:text-5xl">Alumni database</h1>
           <p className="mt-1 text-sm">Contact details, batch, employment and skills of every registered alumnus.</p>
         </div>
         <Button onClick={download} disabled={downloading || !data?.total}>
@@ -70,7 +70,7 @@ export default function AlumniDatabase() {
       <Alert className="mt-4">{downloadError}</Alert>
 
       {/* Filters */}
-      <div className="mt-6 grid gap-3 sticker bg-card p-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 grid gap-3 panel bg-card p-4 sm:grid-cols-2 lg:grid-cols-3">
         <Input id="alumni-search" type="search" label="Search" placeholder="Name, email or company" value={text.search} onChange={typeText("search")} />
         <Select id="alumni-college" label="College" options={collegeOptions} value={filters.institution_id} onChange={(e) => setFilter("institution_id", e.target.value)} />
         <Input id="alumni-branch" label="Branch" placeholder="e.g. CSE" value={text.branch} onChange={typeText("branch")} />
@@ -114,8 +114,8 @@ export default function AlumniDatabase() {
                   type="button"
                   onClick={() => setFilter("employment_status", active ? "" : s.value)}
                   aria-pressed={active}
-                  className={`rounded-full border-2 border-ink px-3 py-1 text-xs font-bold transition-all ${
-                    active ? "bg-ink text-white" : "bg-card text-ink shadow-brut-sm hover:-translate-y-0.5 hover:bg-lime"
+                  className={`rounded-full border-[1.5px] border-line px-3 py-1 text-xs font-bold transition-all ${
+                    active ? "bg-indigo text-white" : "bg-card text-ink hover:-translate-y-0.5 hover:bg-sun"
                   }`}
                 >
                   {s.label}: {data.by_employment[s.value]}
@@ -139,9 +139,9 @@ export default function AlumniDatabase() {
               {data.total} {data.total === 1 ? "alumnus" : "alumni"}
             </p>
             {/* Wide table scrolls inside its box on small screens, never the whole page */}
-            <div className="overflow-x-auto sticker bg-card">
+            <div className="overflow-x-auto panel bg-card">
               <table className="w-full min-w-[56rem] text-left text-sm">
-                <thead className="border-b-2 border-ink text-xs uppercase tracking-wide text-body/70">
+                <thead className="border-b border-line text-xs uppercase tracking-wide text-body/70">
                   <tr>
                     <th scope="col" className="px-4 py-3">Name and contact</th>
                     <th scope="col" className="px-4 py-3">College and batch</th>

@@ -18,7 +18,7 @@ export default function MyApplications() {
       <Link to="/jobs" className="text-sm font-semibold text-brand-dark hover:underline">
         ← All jobs
       </Link>
-      <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight sm:text-5xl">My applications</h1>
+      <h1 className="mt-4 font-display text-4xl font-bold leading-tight sm:text-5xl">My applications</h1>
 
       {error ? (
         <Alert className="mt-6">{error.message}</Alert>

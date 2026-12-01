@@ -44,12 +44,12 @@ export default function ForumList() {
     <div className="mx-auto max-w-4xl px-4 py-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">Forum</h1>
+          <h1 className="font-display text-4xl font-bold leading-tight sm:text-5xl">Forum</h1>
           <p className="mt-1 text-sm">Ask questions and share advice with students and alumni.</p>
         </div>
         <Link
           to="/forum/new"
-          className="inline-flex items-center rounded-xl border-2 border-ink bg-marigold px-5 py-2.5 text-sm font-bold text-ink shadow-brut-sm press"
+          className="inline-flex items-center rounded-full border-2 border-brand bg-brand px-5 py-2.5 text-sm font-semibold text-white press hover:bg-brand-dark hover:border-brand-dark"
         >
           + New post
         </Link>
@@ -73,8 +73,8 @@ export default function ForumList() {
               role="tab"
               aria-selected={category === t.value}
               onClick={() => setParam("category", t.value)}
-              className={`whitespace-nowrap rounded-full border-2 border-ink px-4 py-1.5 text-sm font-bold transition-all ${
-                category === t.value ? "bg-ink text-white" : "bg-card text-ink shadow-brut-sm hover:-translate-y-0.5 hover:bg-lime"
+              className={`whitespace-nowrap rounded-full border-[1.5px] border-line px-4 py-1.5 text-sm font-bold transition-all ${
+                category === t.value ? "bg-indigo text-white" : "bg-card text-ink hover:-translate-y-0.5 hover:bg-sun"
               }`}
             >
               {t.label}
@@ -100,10 +100,10 @@ export default function ForumList() {
                 <li key={post.id}>
                   <Link
                     to={`/forum/${post.id}`}
-                    className="sticker block bg-card p-5 press"
+                    className="panel block bg-card p-5 press"
                   >
                     <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="rounded-full border-2 border-ink bg-lime px-2.5 py-0.5 font-bold text-ink">
+                      <span className="rounded-full border-[1.5px] border-line bg-sun px-2.5 py-0.5 font-bold text-ink">
                         {categoryLabel(post.category)}
                       </span>
                       <span>

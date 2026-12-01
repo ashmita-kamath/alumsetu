@@ -102,7 +102,7 @@ export default function VerificationCard() {
           type="file"
           accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
           onChange={chooseFile}
-          className="min-w-0 flex-1 text-sm text-ink file:mr-3 file:rounded-xl file:border-2 file:border-ink file:bg-lime file:px-4 file:py-2 file:text-sm file:font-semibold file:text-ink hover:file:bg-marigold"
+          className="min-w-0 flex-1 text-sm text-white file:mr-3 file:rounded-full file:border-2 file:border-line file:bg-sun file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-brand hover:bg-brand-dark hover:border-brand-dark"
         />
         <Button type="submit" disabled={Boolean(step)}>
           {step === "uploading" ? "Uploading…" : step === "submitting" ? "Submitting…" : "Submit proof"}

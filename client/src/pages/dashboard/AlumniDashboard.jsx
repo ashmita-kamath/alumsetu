@@ -23,10 +23,10 @@ export default function AlumniDashboard() {
         eyebrow="Alumni dashboard"
         title={<>Hi, {user.full_name.split(" ")[0]} <span aria-hidden="true">👋</span></>}
         text="Thank you for giving back to your college community."
-        bg="bg-mint"
+        bg="bg-sage"
       >
-        {profile?.is_verified && <Badge variant="verified" className="border-2 !border-ink bg-card px-3 py-1 text-sm">Verified Alumni</Badge>}
-        <Link to="/jobs/new" className="inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-marigold px-5 py-2.5 font-bold text-ink shadow-brut-sm press">
+        {profile?.is_verified && <Badge variant="verified" className="bg-card px-3 py-1 text-sm">Verified Alumni</Badge>}
+        <Link to="/jobs/new" className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-semibold text-white transition-colors hover:bg-brand-dark">
           Share a job <span aria-hidden="true">↗</span>
         </Link>
       </DashboardHero>

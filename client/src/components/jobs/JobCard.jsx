@@ -15,29 +15,29 @@ export const jobTypeLabel = (value) => JOB_TYPES.find((t) => t.value === value)?
 
 /** Colours for an application's status (always shown with the word too). */
 export const STATUS_STYLES = {
-  applied: "bg-lavender text-ink",
-  shortlisted: "bg-marigold text-ink",
-  selected: "bg-mint text-green-900",
+  applied: "bg-dusk text-ink",
+  shortlisted: "bg-brand text-white hover:bg-brand-dark hover:border-brand-dark",
+  selected: "bg-sage text-green-900",
   rejected: "bg-red-100 text-red-900",
 };
 
 export function StatusPill({ status }) {
   return (
-    <span className={`inline-flex rounded-full border-2 border-ink px-2.5 py-0.5 text-xs font-bold capitalize ${STATUS_STYLES[status] || ""}`}>
+    <span className={`inline-flex rounded-full border-[1.5px] border-line px-2.5 py-0.5 text-xs font-bold capitalize ${STATUS_STYLES[status] || ""}`}>
       {status}
     </span>
   );
 }
 
 // Tag colour for each job type
-const TYPE_BG = { job: "bg-mint", internship: "bg-lime", referral: "bg-peach" };
+const TYPE_BG = { job: "bg-sage", internship: "bg-sun", referral: "bg-sand" };
 
 /** One job in the list. The whole card opens the job. */
 export default function JobCard({ job }) {
   return (
     <Card className={`relative flex h-full flex-col gap-2 press ${job.is_open ? "" : "opacity-70"}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className={`rounded-full border-2 border-ink px-2.5 py-0.5 text-xs font-bold text-ink ${TYPE_BG[job.type] || "bg-lavender"}`}>
+        <span className={`rounded-full border-[1.5px] border-line px-2.5 py-0.5 text-xs font-bold text-ink ${TYPE_BG[job.type] || "bg-dusk"}`}>
           {jobTypeLabel(job.type)}
         </span>
         {!job.is_open && <Badge>Closed</Badge>}

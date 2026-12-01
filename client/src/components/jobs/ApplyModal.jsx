@@ -82,7 +82,7 @@ export default function ApplyModal({ job, open, onClose, onApplied }) {
             type="file"
             accept={ACCEPT}
             onChange={chooseFile}
-            className="text-sm text-ink file:mr-3 file:rounded-xl file:border-2 file:border-ink file:bg-lime file:px-4 file:py-2 file:text-sm file:font-semibold file:text-ink hover:file:bg-marigold"
+            className="text-sm text-white file:mr-3 file:rounded-full file:border-2 file:border-line file:bg-sun file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-brand hover:bg-brand-dark hover:border-brand-dark"
           />
           {file && (
             <button type="button" onClick={removeFile} className="self-start text-xs font-semibold text-brand-dark hover:underline">

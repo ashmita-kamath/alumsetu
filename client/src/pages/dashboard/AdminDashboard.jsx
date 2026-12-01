@@ -12,12 +12,12 @@ import DashboardTile, { DashboardHero } from "./DashboardTile";
  * and are highlighted when something is waiting.
  */
 const STAT_CARDS = [
-  { key: "students", label: "Students", bg: "bg-peach" },
+  { key: "students", label: "Students", bg: "bg-sand" },
   { key: "alumni", label: "Alumni", bg: "bg-sky" },
-  { key: "verified_alumni", label: "Verified alumni", bg: "bg-mint" },
-  { key: "mentorships", label: "Mentorship requests", bg: "bg-lavender" },
-  { key: "events", label: "Events", bg: "bg-pink" },
-  { key: "jobs", label: "Jobs posted", bg: "bg-lime" },
+  { key: "verified_alumni", label: "Verified alumni", bg: "bg-sage" },
+  { key: "mentorships", label: "Mentorship requests", bg: "bg-dusk" },
+  { key: "events", label: "Events", bg: "bg-clay" },
+  { key: "jobs", label: "Jobs posted", bg: "bg-sun" },
 ];
 
 export default function AdminDashboard() {
@@ -37,19 +37,19 @@ export default function AdminDashboard() {
       </div>
 
       {/* Platform numbers */}
-      <h2 className="mt-12 font-display text-2xl font-extrabold">Platform at a glance</h2>
+      <h2 className="mt-12 font-display text-2xl font-bold">Platform at a glance</h2>
       <dl className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         {STAT_CARDS.map((s) => (
           <Card key={s.key} className={`p-4 ${s.bg}`}>
             <dt className="eyebrow !text-[0.65rem] !tracking-[0.12em]">{s.label}</dt>
-            <dd className="mt-2 font-display text-4xl font-extrabold text-ink">
+            <dd className="mt-2 font-display text-4xl font-bold text-ink">
               {loading ? <Spinner size="sm" /> : stats?.[s.key] ?? "–"}
             </dd>
           </Card>
         ))}
       </dl>
 
-      <h2 className="mt-12 font-display text-2xl font-extrabold">Manage</h2>
+      <h2 className="mt-12 font-display text-2xl font-bold">Manage</h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <DashboardTile to="/admin/alumni" title="Alumni database" text="Contact details, batch and employment of every alumnus. Download as CSV." />
         <DashboardTile to="/admin/users" title="Users" text="Search accounts and suspend or re-activate them." />
@@ -67,12 +67,12 @@ function ActionCard({ to, label, value, loading }) {
   const waiting = value > 0;
   return (
     <Link to={to} className="group block">
-      <div className={`sticker p-6 press ${waiting ? "bg-marigold" : "bg-card"}`}>
+      <div className={`panel p-6 press ${waiting ? "bg-sun" : "bg-card"}`}>
         <p className="flex items-center gap-2 text-sm font-bold text-ink">
-          {waiting && <span className="h-2.5 w-2.5 animate-pulse rounded-full border border-ink bg-pink" aria-hidden="true" />}
+          {waiting && <span className="h-2.5 w-2.5 animate-pulse rounded-full border border-line bg-clay" aria-hidden="true" />}
           {label}
         </p>
-        <p className="mt-1 font-display text-5xl font-extrabold text-ink">{loading ? <Spinner /> : value ?? "–"}</p>
+        <p className="mt-1 font-display text-5xl font-bold text-ink">{loading ? <Spinner /> : value ?? "–"}</p>
         <p className="mt-2 text-sm font-bold text-ink underline-offset-4 group-hover:underline">
           {waiting ? "Review now →" : "Open queue →"}
         </p>

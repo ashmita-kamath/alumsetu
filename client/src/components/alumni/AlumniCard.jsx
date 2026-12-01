@@ -9,7 +9,7 @@ import { Badge, Card } from "../ui";
  * not rely on colour alone.
  */
 // Each person gets the same pastel every time, picked from their name
-const AVATAR_COLOURS = ["bg-pink", "bg-lime", "bg-sky", "bg-peach", "bg-lavender", "bg-mint", "bg-marigold"];
+const AVATAR_COLOURS = ["bg-clay", "bg-sun", "bg-sky", "bg-sand", "bg-dusk", "bg-sage", "bg-marigold"];
 function avatarColour(name = "") {
   let hash = 0;
   for (const ch of name) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
@@ -20,10 +20,10 @@ export default function AlumniCard({ alumnus, children }) {
   const role = [alumnus.job_title, alumnus.current_company].filter(Boolean).join(" at ");
 
   return (
-    <Card className="group flex h-full flex-col gap-3 transition-transform duration-200 hover:-translate-y-1 hover:shadow-brut-lg">
+    <Card className="group flex h-full flex-col gap-3 transition-transform duration-200 hover:-translate-y-1 hover:shadow-soft-lg">
       <div className="flex items-start justify-between gap-2">
         <span
-          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-ink font-display text-lg font-extrabold text-ink transition-transform group-hover:-rotate-6 ${avatarColour(alumnus.full_name)}`}
+          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-[1.5px] border-line font-display text-lg font-bold text-ink transition-transform group-hover:-rotate-6 ${avatarColour(alumnus.full_name)}`}
           aria-hidden="true"
         >
           {alumnus.full_name.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}
