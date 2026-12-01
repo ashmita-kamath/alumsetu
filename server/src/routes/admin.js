@@ -9,7 +9,6 @@ import {
   listUsersQuery,
   userStatusSchema,
   listAlumniQuery,
-  exportAlumniQuery,
 } from "../validators/adminSchemas.js";
 import * as admin from "../controllers/adminController.js";
 
@@ -24,7 +23,6 @@ router.get("/verifications", validate({ query: listVerificationsQuery }), asyncH
 router.patch("/verifications/:id", validate({ params: idParam, body: reviewVerificationSchema }), asyncHandler(admin.reviewVerification));
 router.get("/users", validate({ query: listUsersQuery }), asyncHandler(admin.listUsers));
 router.get("/alumni", validate({ query: listAlumniQuery }), asyncHandler(admin.listAlumni));
-router.get("/alumni/export", validate({ query: exportAlumniQuery }), asyncHandler(admin.exportAlumni));
 router.patch("/users/:userId", validate({ params: userIdParam, body: userStatusSchema }), asyncHandler(admin.setUserStatus));
 
 export default router;

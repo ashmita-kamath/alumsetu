@@ -21,12 +21,12 @@ const STEPS = [
 ];
 
 const FEATURES = [
-  { icon: "people", title: "Alumni directory", text: "Search by college, branch, company or skill.", bg: "bg-dusk" },
-  { icon: "inbox", title: "Mentorship", text: "Ask a senior for guidance and track every request.", bg: "bg-clay" },
-  { icon: "chat", title: "Forum", text: "Careers, academics, placements. No question is too small.", bg: "bg-sage" },
-  { icon: "calendar", title: "Events", text: "Webinars, meetups and career sessions hosted by alumni.", bg: "bg-sun" },
-  { icon: "briefcase", title: "Jobs and referrals", text: "Openings posted by verified alumni. Apply in a click.", bg: "bg-sand" },
-  { icon: "shield", title: "Verified and safe", text: "Every alumnus is checked by the college. Abusive posts are blocked.", bg: "bg-sky" },
+  { icon: "chat", title: "Discussion forums", text: "Students and alumni talk about careers, academics and placements.", bg: "bg-sage" },
+  { icon: "inbox", title: "Mentorship programs", text: "AI suggests alumni who match your skills and goals. Request a mentor.", bg: "bg-clay" },
+  { icon: "compass", title: "Career guidance sessions", text: "Alumni share real-world insight and career advice.", bg: "bg-sky" },
+  { icon: "briefcase", title: "Placement assistance", text: "Jobs, internships and referrals from verified alumni.", bg: "bg-sand" },
+  { icon: "book", title: "Academic support", text: "Help with subjects, labs and projects from seniors.", bg: "bg-sun" },
+  { icon: "calendar", title: "Interaction events", text: "Alumni meetups, online webinars and panel discussions.", bg: "bg-dusk" },
 ];
 
 function MatchArch() {
@@ -118,7 +118,7 @@ export default function Home() {
       {/* ── Features ── */}
       <section className="mx-auto max-w-6xl px-4 py-16">
         <Reveal>
-          <p className="eyebrow">Everything in one place</p>
+          <p className="eyebrow">The engagement platform</p>
           <h2 className="mt-2 font-display text-4xl font-bold">What you can do</h2>
         </Reveal>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

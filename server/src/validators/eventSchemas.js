@@ -19,7 +19,6 @@ export const createEventSchema = z.object({
   mode: z.enum(EVENT_MODES),
   venue_or_link: z.string().trim().min(3).max(500),
   start_time: futureDate,
-  capacity: z.coerce.number().int().positive().max(100000).nullish().transform((v) => v ?? null),
 });
 
 export const updateEventSchema = createEventSchema

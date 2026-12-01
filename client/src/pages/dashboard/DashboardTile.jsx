@@ -10,9 +10,10 @@ const LOOK = {
   "/events": ["calendar", "bg-dusk"],
   "/jobs": ["briefcase", "bg-sun"],
   "/forum": ["chat", "bg-sage"],
+  "/career-guidance": ["compass", "bg-sky"],
+  "/academic-support": ["book", "bg-sun"],
   "/profile/edit": ["user", "bg-clay"],
   "/admin/users": ["user", "bg-clay"],
-  "/admin/institutions": ["home", "bg-sand"],
 };
 
 /** A clickable card on a dashboard that links to another page. */

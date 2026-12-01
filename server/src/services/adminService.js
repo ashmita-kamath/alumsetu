@@ -193,39 +193,3 @@ export async function listAlumni(filters) {
 
   return { items: rows, page, limit, total, by_employment };
 }
-
-export const EXPORT_LIMIT = 10000;
-
-const CSV_COLUMNS = [
-  ["full_name", "Name"], ["email", "Email"], ["phone", "Phone"], ["institution", "College"],
-  ["city", "City"], ["district", "District"], ["branch", "Branch"], ["graduation_year", "Graduation year"],
-  ["employment_status", "Employment status"], ["current_company", "Company"], ["job_title", "Job title"],
-  ["industry", "Industry"], ["location", "Location"], ["skills", "Skills"], ["achievements", "Achievements"],
-  ["linkedin_url", "LinkedIn"], ["is_verified", "Verified"], ["available_for_mentoring", "Mentoring"],
-  ["status", "Account status"], ["created_at", "Joined"],
-];
-
-// Quotes every cell, and stops spreadsheet formulas: a cell starting with
-// = + - @ would otherwise run as a formula when the file is opened in Excel.
-export function csvCell(value) {
-  if (value === null || value === undefined) return '""';
-  let text;
-  if (value instanceof Date) text = value.toISOString().slice(0, 10);
-  else if (typeof value === "boolean") text = value ? "Yes" : "No";
-  else text = String(value);
-  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
-  return `"${text.replaceAll('"', '""')}"`;
-}
-
-// Every alumnus matching the filters (up to EXPORT_LIMIT) as CSV text.
-export async function exportAlumniCsv(filters) {
-  const { where, params } = alumniFilters(filters);
-  const { rows } = await query(
-    `SELECT ${ALUMNI_COLUMNS} ${ALUMNI_FROM} ${where} ORDER BY u.full_name LIMIT ${EXPORT_LIMIT}`,
-    params
-  );
-  const lines = [CSV_COLUMNS.map(([, label]) => csvCell(label)).join(",")];
-  for (const row of rows) lines.push(CSV_COLUMNS.map(([key]) => csvCell(row[key])).join(","));
-  // The BOM makes Excel open the file as UTF-8
-  return "﻿" + lines.join("\r\n") + "\r\n";
-}

@@ -11,7 +11,6 @@ import { formatDateTime } from "../../utils/format";
  * One event → GET /events/:id → { event, registered_count, is_registered }
  *
  * – Students and alumni can Register (POST /events/:id/register) or
- *   Cancel (DELETE /events/:id/register) while the event is upcoming.
  * – The organizer or an admin sees who registered
  *   (GET /events/:id/registrations) and can delete the event.
  *
@@ -42,21 +41,19 @@ export default function EventDetail() {
 
   const { event, registered_count, is_registered } = data;
   const isPast = new Date(event.start_time) <= new Date();
-  const isFull = event.capacity != null && registered_count >= event.capacity;
   const canManage = event.organizer?.id === user.id || user.role === "admin";
   const canRegister = user.role === "student" || user.role === "alumni";
   const isLink = /^https?:\/\//i.test(event.venue_or_link);
 
-  // Register or cancel, then reload so the seat count is fresh
-  const toggleRegistration = async () => {
+  // Register, then reload so the count is fresh
+  const register = async () => {
     setBusy(true);
     setActionError("");
     try {
-      if (is_registered) await api.delete(`/events/${event.id}/register`);
-      else await api.post(`/events/${event.id}/register`);
+      await api.post(`/events/${event.id}/register`);
       reload();
     } catch (err) {
-      setActionError(err.message); // e.g. 409 "This event is full"
+      setActionError(err.message);
     } finally {
       setBusy(false);
     }
@@ -112,8 +109,8 @@ export default function EventDetail() {
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-wide text-body/70">Seats</dt>
-            <dd className="text-sm text-ink">{seatsText(registered_count, event.capacity)}</dd>
+            <dt className="text-xs font-semibold uppercase tracking-wide text-body/70">Registered</dt>
+            <dd className="text-sm text-ink">{seatsText(registered_count)}</dd>
           </div>
         </dl>
 
@@ -124,15 +121,10 @@ export default function EventDetail() {
         <div className="mt-6 flex flex-col gap-3 border-t border-dashed border-line pt-6 sm:flex-row sm:items-center">
           {canRegister && !isPast && (
             is_registered ? (
-              <>
-                <p className="text-sm font-semibold text-green-800">✓ You&apos;re registered</p>
-                <Button variant="secondary" disabled={busy} onClick={toggleRegistration} className="sm:ml-auto">
-                  {busy ? "Cancelling…" : "Cancel registration"}
-                </Button>
-              </>
+              <p className="text-sm font-semibold text-green-800">✓ You&apos;re registered</p>
             ) : (
-              <Button disabled={busy || isFull} onClick={toggleRegistration}>
-                {isFull ? "Event is full" : busy ? "Registering…" : "Register"}
+              <Button disabled={busy} onClick={register}>
+                {busy ? "Registering…" : "Register"}
               </Button>
             )
           )}

@@ -25,7 +25,7 @@ Technical colleges under the Government of Rajasthan have no central system for 
 |---|---|
 | **Student** | Build profile, search alumni, get mentor suggestions, send mentorship requests, post in forum, register for events, apply to jobs |
 | **Alumni** | Build profile, get verified, accept or decline mentorship, post jobs and referrals, host events, post in forum |
-| **Admin** (department/college) | Verify alumni, manage institutions, moderate reported content, view platform statistics |
+| **Admin** (department/college) | Verify alumni, keep the alumni database, moderate reported content, view platform statistics |
 
 ## 4. Feature Breakdown
 
@@ -36,7 +36,7 @@ Technical colleges under the Government of Rajasthan have no central system for 
 4. **AI mentor matching:** suggests the best alumni for each student, using skill overlap and career-goal similarity.
 5. **Mentorship programme:** student sends a request, alumnus accepts or declines, and the status is tracked.
 6. **Discussion forum:** posts and comments by category (careers, academics, placements).
-7. **Events:** alumni meetups, online webinars, panel discussions and career sessions, with registration and capacity limits.
+7. **Interaction events:** alumni meetups, online webinars, panel discussions and career guidance sessions, with registration.
 8. **Jobs and referrals board:** alumni post openings, students apply, and the poster tracks applicants.
 9. **Fake-profile prevention:** alumni upload proof (degree or ID) and an admin approves them before a verified badge appears.
 10. **Content moderation:** automatic profanity and toxicity filter on posts and comments, plus a "Report" button and an admin review queue.
@@ -48,7 +48,7 @@ Technical colleges under the Government of Rajasthan have no central system for 
 - Analytics dashboard for the department (alumni by company, branch and location)
 
 ### Out of scope (and why)
-- **Blockchain identity:** the brief allows "blockchain *or any authenticated technique*". Admin document verification plus email verification solves fake profiles with much lower cost and complexity.
+- **Blockchain identity:** the brief allows "blockchain *or any authenticated technique*". Admin verification of uploaded proof documents solves fake profiles with much lower cost and complexity.
 
 ## 5. End Goal
 

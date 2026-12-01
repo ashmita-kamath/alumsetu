@@ -24,8 +24,9 @@ import MyApplications from "../pages/jobs/MyApplications";
 import Verifications from "../pages/admin/Verifications";
 import Reports from "../pages/admin/Reports";
 import Users from "../pages/admin/Users";
-import Institutions from "../pages/admin/Institutions";
 import AlumniDatabase from "../pages/admin/AlumniDatabase";
+import CareerGuidance from "../pages/guidance/CareerGuidance";
+import AcademicSupport from "../pages/guidance/AcademicSupport";
 import NotFound from "../pages/NotFound";
 
 /**
@@ -44,7 +45,7 @@ import NotFound from "../pages/NotFound";
  * - Students and alumni: /profile/edit (admins have no profile)
  * - Students only: /mentorship/requests, /applications
  * - Alumni only:   /mentorship/incoming, /jobs/new (the page also checks verification)
- * - Admins only: /admin/verifications, /admin/reports, /admin/users, /admin/institutions, /admin/alumni
+ * - Admins only: /admin/verifications, /admin/reports, /admin/users, /admin/alumni
  * - *  → 404 fallback page
  */
 export default function AppRoutes() {
@@ -65,6 +66,8 @@ export default function AppRoutes() {
           <Route path="forum" element={<ForumList />} />
           <Route path="forum/new" element={<NewPost />} />
           <Route path="forum/:id" element={<PostDetail />} />
+          <Route path="career-guidance" element={<CareerGuidance />} />
+          <Route path="academic-support" element={<AcademicSupport />} />
           <Route path="events" element={<EventsList />} />
           <Route path="events/:id" element={<EventDetail />} />
           <Route path="jobs" element={<JobsList />} />
@@ -97,7 +100,6 @@ export default function AppRoutes() {
           <Route path="admin/verifications" element={<Verifications />} />
           <Route path="admin/reports" element={<Reports />} />
           <Route path="admin/users" element={<Users />} />
-          <Route path="admin/institutions" element={<Institutions />} />
           <Route path="admin/alumni" element={<AlumniDatabase />} />
         </Route>
 

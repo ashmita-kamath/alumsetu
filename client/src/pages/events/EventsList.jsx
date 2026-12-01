@@ -36,8 +36,8 @@ export default function EventsList() {
     <div className="mx-auto max-w-6xl px-4 py-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-4xl font-bold leading-tight sm:text-5xl">Events</h1>
-          <p className="mt-1 text-sm">Meetups, webinars and career sessions hosted by alumni.</p>
+          <h1 className="font-display text-4xl font-bold leading-tight sm:text-5xl">Interaction events</h1>
+          <p className="mt-1 text-sm">Alumni meetups, online webinars, panel discussions and career guidance sessions.</p>
         </div>
         <div className="flex flex-wrap gap-3">
           {user.role !== "admin" && (

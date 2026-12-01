@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import request from "supertest";
 import app from "../src/app.js";
 import { query } from "../src/config/db.js";
-import { csvCell } from "../src/services/adminService.js";
 import { createUser, as, cleanup } from "./helpers/testData.js";
 
 // A graduation year no sample alumnus has, so the filters only see our test users.
@@ -17,7 +16,7 @@ before(async () => {
   employed = await createUser({ role: "alumni", name: "Aaa Employed Alumnus" });
   studying = await createUser({ role: "alumni", name: "Bbb Studying Alumnus", verified: false });
   await query(
-    "UPDATE alumni_profiles SET graduation_year = $1, employment_status = 'employed', phone = '+91 98290 00001', current_company = '=HYPERLINK(\"x\")' WHERE user_id = $2",
+    "UPDATE alumni_profiles SET graduation_year = $1, employment_status = 'employed', phone = '+91 98290 00001' WHERE user_id = $2",
     [YEAR, employed.id]
   );
   await query("UPDATE alumni_profiles SET graduation_year = $1, employment_status = 'higher_studies' WHERE user_id = $2", [YEAR, studying.id]);
@@ -25,11 +24,10 @@ before(async () => {
 after(cleanup);
 
 test("the alumni database is for admins only", async () => {
-  for (const path of ["/api/admin/alumni", "/api/admin/alumni/export"]) {
-    assert.equal((await request(app).get(path)).status, 401);
-    assert.equal((await request(app).get(path).set(as(student))).status, 403);
-    assert.equal((await request(app).get(path).set(as(employed))).status, 403);
-  }
+  const path = "/api/admin/alumni";
+  assert.equal((await request(app).get(path)).status, 401);
+  assert.equal((await request(app).get(path).set(as(student))).status, 403);
+  assert.equal((await request(app).get(path).set(as(employed))).status, 403);
 });
 
 test("admins see every alumnus with contact details, and can filter", async () => {
@@ -54,26 +52,7 @@ test("admins see every alumnus with contact details, and can filter", async () =
   assert.equal(res.status, 400);
 });
 
-test("CSV export downloads the filtered alumni safely", async () => {
-  const res = await request(app).get(`/api/admin/alumni/export?graduation_year=${YEAR}`).set(as(admin));
-  assert.equal(res.status, 200);
-  assert.match(res.headers["content-type"], /text\/csv/);
-  assert.match(res.headers["content-disposition"], /attachment; filename="alumsetu-alumni-\d{4}-\d{2}-\d{2}\.csv"/);
-  assert.equal(res.headers["cache-control"], "no-store");
-
-  const lines = res.text.replace(/^﻿/, "").trim().split("\r\n");
-  assert.equal(lines.length, 3); // header + 2 alumni
-  assert.match(lines[0], /^"Name","Email","Phone","College"/);
-  assert.ok(lines[1].includes(`"${employed.email}"`));
-  // A value that looks like a formula is neutralised
-  assert.ok(lines[1].includes(`"'=HYPERLINK(""x"")"`));
-});
-
-test("csvCell quotes text, escapes quotes and blocks formulas", () => {
-  assert.equal(csvCell('say "hi"'), '"say ""hi"""');
-  assert.equal(csvCell("=1+1"), "\"'=1+1\"");
-  assert.equal(csvCell("-2"), "\"'-2\"");
-  assert.equal(csvCell(null), '""');
-  assert.equal(csvCell(true), '"Yes"');
-  assert.equal(csvCell(new Date("2026-11-20T10:00:00Z")), '"2026-11-20"');
+test("there is no CSV export", async () => {
+  const res = await request(app).get("/api/admin/alumni/export").set(as(admin));
+  assert.equal(res.status, 404);
 });

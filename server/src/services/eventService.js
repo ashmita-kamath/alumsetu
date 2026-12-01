@@ -2,7 +2,7 @@ import { query, withTransaction } from "../config/db.js";
 import { AppError } from "../utils/AppError.js";
 
 const EVENT_COLUMNS = `
-  e.id, e.title, e.description, e.type, e.mode, e.venue_or_link, e.start_time, e.capacity, e.created_at,
+  e.id, e.title, e.description, e.type, e.mode, e.venue_or_link, e.start_time, e.created_at,
   json_build_object('id', o.id, 'full_name', o.full_name, 'role', o.role) AS organizer,
   (SELECT count(*)::int FROM event_registrations r WHERE r.event_id = e.id) AS registered_count`;
 
@@ -50,9 +50,9 @@ export async function getEvent(id, viewer) {
 
 export async function createEvent(organizer, data) {
   const { rows } = await query(
-    `INSERT INTO events (organizer_id, title, description, type, mode, venue_or_link, start_time, capacity)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
-    [organizer.id, data.title, data.description, data.type, data.mode, data.venue_or_link, data.start_time, data.capacity]
+    `INSERT INTO events (organizer_id, title, description, type, mode, venue_or_link, start_time)
+     VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id`,
+    [organizer.id, data.title, data.description, data.type, data.mode, data.venue_or_link, data.start_time]
   );
   return publicEvent(await findEvent(rows[0].id));
 }
@@ -60,9 +60,6 @@ export async function createEvent(organizer, data) {
 export async function updateEvent(user, id, changes) {
   const event = await findEvent(id);
   assertCanManage(user, event);
-  if (changes.capacity != null && changes.capacity < event.registered_count) {
-    throw new AppError(409, "CONFLICT", `Capacity cannot be below the ${event.registered_count} people already registered`);
-  }
   const fields = Object.keys(changes);
   const sets = fields.map((f, i) => `${f} = $${i + 1}`).join(", "); // field names come from the Zod schema, never from the user
   await query(`UPDATE events SET ${sets} WHERE id = $${fields.length + 1}`, [...fields.map((f) => changes[f]), id]);
@@ -74,11 +71,10 @@ export async function deleteEvent(user, id) {
   await query("DELETE FROM events WHERE id = $1", [id]); // registrations are deleted by ON DELETE CASCADE
 }
 
-// Registration runs in a transaction and locks the event row, so two people cannot
-// both take the last seat at the same moment.
+// Registers a student or alumnus for an upcoming event (once per person).
 export async function register(user, eventId) {
   await withTransaction(async (client) => {
-    const { rows } = await client.query("SELECT start_time, capacity FROM events WHERE id = $1 FOR UPDATE", [eventId]);
+    const { rows } = await client.query("SELECT start_time FROM events WHERE id = $1 FOR UPDATE", [eventId]);
     const event = rows[0];
     if (!event) throw new AppError(404, "NOT_FOUND", "Event not found");
     if (new Date(event.start_time) < new Date()) throw new AppError(400, "VALIDATION_ERROR", "This event has already started");
@@ -86,17 +82,8 @@ export async function register(user, eventId) {
     const already = await client.query("SELECT 1 FROM event_registrations WHERE event_id = $1 AND user_id = $2", [eventId, user.id]);
     if (already.rows.length) throw new AppError(409, "CONFLICT", "You are already registered for this event");
 
-    if (event.capacity != null) {
-      const count = (await client.query("SELECT count(*)::int AS n FROM event_registrations WHERE event_id = $1", [eventId])).rows[0].n;
-      if (count >= event.capacity) throw new AppError(409, "CONFLICT", "This event is full");
-    }
     await client.query("INSERT INTO event_registrations (event_id, user_id) VALUES ($1, $2)", [eventId, user.id]);
   });
-}
-
-export async function unregister(user, eventId) {
-  const { rowCount } = await query("DELETE FROM event_registrations WHERE event_id = $1 AND user_id = $2", [eventId, user.id]);
-  if (rowCount === 0) throw new AppError(404, "NOT_FOUND", "You are not registered for this event");
 }
 
 export async function listRegistrations(user, eventId) {

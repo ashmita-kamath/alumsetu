@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import useApi from "../../hooks/useApi";
 import useAdminList from "../../hooks/useAdminList";
-import { downloadFile, toQuery } from "../../services/api";
 import { Alert, Badge, Button, EmptyState, Input, PageLoader, Pagination, Select } from "../../components/ui";
 import { EMPLOYMENT_STATUSES, employmentLabel } from "../../utils/employment";
 
@@ -11,8 +10,8 @@ import { EMPLOYMENT_STATUSES, employmentLabel } from "../../utils/employment";
  *
  * The problem statement's "centralized system for tracking alumni":
  * every alumnus with contact details, college, batch, employment and
- * skills. Admins filter it and download the same rows as a CSV
- * (GET /admin/alumni/export) for the department's records.
+ * skills, the problem statement's centralized alumni database. Admins search
+ * and filter it for the department's records.
  */
 const FILTER_DEFAULTS = { search: "", institution_id: "", branch: "", graduation_year: "", employment_status: "", verified: "" };
 
@@ -24,8 +23,6 @@ export default function AlumniDatabase() {
   const { data: institutions } = useApi("/institutions");
   // Text boxes keep their own value while typing; the URL filter follows 400 ms later
   const [text, setText] = useState({ search: filters.search, branch: filters.branch, graduation_year: filters.graduation_year });
-  const [downloading, setDownloading] = useState(false);
-  const [downloadError, setDownloadError] = useState("");
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -39,17 +36,6 @@ export default function AlumniDatabase() {
 
   const typeText = (key) => (e) => setText({ ...text, [key]: e.target.value });
 
-  const download = async () => {
-    setDownloading(true);
-    setDownloadError("");
-    try {
-      await downloadFile(`/admin/alumni/export${toQuery(filters)}`, "alumsetu-alumni.csv");
-    } catch (err) {
-      setDownloadError(err.message);
-    } finally {
-      setDownloading(false);
-    }
-  };
 
   const collegeOptions = [{ value: "", label: "All colleges" }, ...(institutions || []).map((i) => ({ value: String(i.id), label: i.name }))];
 
@@ -63,11 +49,7 @@ export default function AlumniDatabase() {
           <h1 className="font-display text-4xl font-bold leading-tight sm:text-5xl">Alumni database</h1>
           <p className="mt-1 text-sm">Contact details, batch, employment and skills of every registered alumnus.</p>
         </div>
-        <Button onClick={download} disabled={downloading || !data?.total}>
-          {downloading ? "Preparing…" : "Download CSV"}
-        </Button>
       </div>
-      <Alert className="mt-4">{downloadError}</Alert>
 
       {/* Filters */}
       <div className="mt-6 grid gap-3 panel bg-card p-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -26,11 +26,6 @@ export async function register(req, res) {
   res.status(201).json({ registered: true });
 }
 
-export async function unregister(req, res) {
-  await eventService.unregister(req.user, req.params.id);
-  res.status(204).end();
-}
-
 export async function listRegistrations(req, res) {
   res.json(await eventService.listRegistrations(req.user, req.params.id));
 }

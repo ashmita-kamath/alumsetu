@@ -4,9 +4,9 @@
  */
 export const CATEGORIES = [
   { value: "general", label: "General" },
-  { value: "careers", label: "Careers" },
-  { value: "academics", label: "Academics" },
-  { value: "placements", label: "Placements" },
+  { value: "careers", label: "Career guidance" },
+  { value: "academics", label: "Academic support" },
+  { value: "placements", label: "Placement assistance" },
 ];
 
 export const categoryLabel = (value) =>

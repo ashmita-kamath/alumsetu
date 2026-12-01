@@ -45,11 +45,13 @@ export default function AlumniDashboard() {
       {profile && !profile.is_verified && <VerificationCard />}
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <DashboardTile to="/mentorship/incoming" title="Mentorship requests" text="Accept or decline students who asked for your help." />
+        <DashboardTile to="/mentorship/incoming" title="Mentorship program" text="Accept or decline students who asked for your help." />
         <DashboardTile to="/alumni" title="Alumni directory" text="Reconnect with fellow alumni." />
-        <DashboardTile to="/events" title="Events" text="Host or join meetups and webinars." />
-        <DashboardTile to="/jobs" title="Jobs" text="Share openings and review applicants." />
-        <DashboardTile to="/forum" title="Forum" text="Answer student questions and share advice." />
+        <DashboardTile to="/events" title="Interaction events" text="Host alumni meetups, online webinars and panel discussions." />
+        <DashboardTile to="/jobs" title="Placement assistance" text="Share openings and review applicants." />
+        <DashboardTile to="/forum" title="Discussion forum" text="Answer student questions and share advice." />
+        <DashboardTile to="/career-guidance" title="Career guidance sessions" text="Host a session and answer career questions." />
+        <DashboardTile to="/academic-support" title="Academic support" text="Help juniors with subjects, labs and projects." />
         <DashboardTile to="/profile/edit" title="Edit profile" text="Update your company, role and mentoring status." />
       </div>
     </div>

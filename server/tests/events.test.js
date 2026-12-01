@@ -20,7 +20,7 @@ after(cleanup);
 
 const newEvent = (extra = {}) => ({
   title: "Resume Review Webinar", type: "webinar", mode: "online",
-  venue_or_link: "https://meet.example.com/abc", start_time: inDays(7), capacity: 2, ...extra,
+  venue_or_link: "https://meet.example.com/abc", start_time: inDays(7), ...extra,
 });
 
 test("only verified alumni and admins can create events", async () => {
@@ -48,16 +48,13 @@ test("upcoming list includes the event with its registration count", async () =>
   assert.equal(found.registered_count, 0);
 });
 
-test("registration: once only, and capacity is enforced", async () => {
+test("registration: once per person", async () => {
   let res = await request(app).post(`/api/events/${eventId}/register`).set(as(student));
   assert.equal(res.status, 201);
   res = await request(app).post(`/api/events/${eventId}/register`).set(as(student));
   assert.equal(res.status, 409);
   res = await request(app).post(`/api/events/${eventId}/register`).set(as(student2));
   assert.equal(res.status, 201);
-  res = await request(app).post(`/api/events/${eventId}/register`).set(as(student3));
-  assert.equal(res.status, 409);
-  assert.match(res.body.error.message, /full/);
 });
 
 test("event details show is_registered for the viewer", async () => {
@@ -77,20 +74,14 @@ test("my registrations and the organizer's list", async () => {
   assert.equal(res.body.length, 2);
 });
 
-test("cancelling frees the seat", async () => {
-  let res = await request(app).delete(`/api/events/${eventId}/register`).set(as(student2));
-  assert.equal(res.status, 204);
-  res = await request(app).delete(`/api/events/${eventId}/register`).set(as(student2));
+test("registrations cannot be cancelled through the API", async () => {
+  const res = await request(app).delete(`/api/events/${eventId}/register`).set(as(student2));
   assert.equal(res.status, 404);
-  res = await request(app).post(`/api/events/${eventId}/register`).set(as(student3));
-  assert.equal(res.status, 201);
 });
 
-test("only the organizer or admin can edit; capacity cannot drop below sign-ups", async () => {
+test("only the organizer or admin can edit", async () => {
   let res = await request(app).patch(`/api/events/${eventId}`).set(as(student)).send({ title: "Hacked" });
   assert.equal(res.status, 403);
-  res = await request(app).patch(`/api/events/${eventId}`).set(as(organizer)).send({ capacity: 1 });
-  assert.equal(res.status, 409);
   res = await request(app).patch(`/api/events/${eventId}`).set(as(admin)).send({ title: "Resume Review Live" });
   assert.equal(res.status, 200);
   assert.equal(res.body.event.title, "Resume Review Live");

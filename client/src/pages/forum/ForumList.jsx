@@ -44,7 +44,7 @@ export default function ForumList() {
     <div className="mx-auto max-w-4xl px-4 py-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-4xl font-bold leading-tight sm:text-5xl">Forum</h1>
+          <h1 className="font-display text-4xl font-bold leading-tight sm:text-5xl">Discussion forum</h1>
           <p className="mt-1 text-sm">Ask questions and share advice with students and alumni.</p>
         </div>
         <Link
