@@ -177,6 +177,7 @@ Each item returned by `GET /mentorship` (and the `request` in POST/PATCH respons
 
 Rules:
 - Target must be a verified alumnus available for mentoring, otherwise `403`.
+- Target must be from the **student's own college**, otherwise `403`. A student without a profile gets `400`.
 - `409` if a `pending` or `accepted` request already exists between the same pair.
 - `match_score` is calculated by the server, not sent by the client.
 - Only the receiving alumnus can set `accepted` / `declined` (from `pending`).

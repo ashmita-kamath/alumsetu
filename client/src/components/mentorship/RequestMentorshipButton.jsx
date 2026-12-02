@@ -9,15 +9,27 @@ import RequestMentorshipModal from "./RequestMentorshipModal";
  * sense: the viewer is a student, and the alumnus is verified and
  * open to mentoring (same rule the backend enforces with 403).
  *
+ * Students can only request alumni of their own college. Pass the
+ * student's college id as `myCollegeId` and, for an alumnus of another
+ * college, a short note is shown instead of the button.
+ *
  * After sending, the button turns into a link to "My requests".
  */
-export default function RequestMentorshipButton({ alumnus, className = "" }) {
+export default function RequestMentorshipButton({ alumnus, myCollegeId, className = "" }) {
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
   const [sent, setSent] = useState(false);
 
   if (user?.role !== "student" || !alumnus.is_verified || !alumnus.available_for_mentoring) {
     return null;
+  }
+
+  if (myCollegeId && alumnus.institution?.id !== myCollegeId) {
+    return (
+      <p className={`max-w-xs text-sm ${className}`}>
+        Mentorship requests are open to students of {alumnus.institution?.name || "this alumnus's college"}.
+      </p>
+    );
   }
 
   if (sent) {

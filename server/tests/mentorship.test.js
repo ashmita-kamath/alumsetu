@@ -2,9 +2,9 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import request from "supertest";
 import app from "../src/app.js";
-import { createUser, as, cleanup } from "./helpers/testData.js";
+import { createUser, as, cleanup, institutionId } from "./helpers/testData.js";
 
-let student, mentor, unverified, busy, otherAlumnus, outsider;
+let student, mentor, unverified, busy, otherAlumnus, outsider, otherCollegeMentor, noProfileStudent;
 
 before(async () => {
   student = await createUser({ role: "student", skills: ["Python", "SQL"], careerGoal: "data engineer" });
@@ -13,6 +13,8 @@ before(async () => {
   busy = await createUser({ role: "alumni", mentoring: false });
   otherAlumnus = await createUser({ role: "alumni" });
   outsider = await createUser({ role: "student" });
+  otherCollegeMentor = await createUser({ role: "alumni", skills: ["Python", "SQL"], institution: await institutionId(1) });
+  noProfileStudent = await createUser({ role: "student", profile: false });
 });
 after(cleanup);
 
@@ -82,4 +84,15 @@ test("an accepted request cannot be declined, but can be completed", async () =>
 test("after completing, the student can request the same mentor again", async () => {
   const res = await request(app).post("/api/mentorship").set(as(student)).send({ alumni_id: mentor.id });
   assert.equal(res.status, 201);
+});
+
+test("students can only request alumni of their own college", async () => {
+  const res = await request(app).post("/api/mentorship").set(as(student)).send({ alumni_id: otherCollegeMentor.id });
+  assert.equal(res.status, 403);
+  assert.match(res.body.error.message, /own college/);
+});
+
+test("a student without a profile is asked to complete it first", async () => {
+  const res = await request(app).post("/api/mentorship").set(as(noProfileStudent)).send({ alumni_id: mentor.id });
+  assert.equal(res.status, 400);
 });

@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import useApi from "../hooks/useApi";
 import { Alert, Badge, Card, PageLoader } from "../components/ui";
 import RequestMentorshipButton from "../components/mentorship/RequestMentorshipButton";
@@ -14,6 +15,10 @@ import { employmentLabel } from "../utils/employment";
 export default function AlumniProfile() {
   const { userId } = useParams();
   const { data: alumnus, loading, error } = useApi(`/alumni/${userId}`);
+  // A student can only request mentors from their own college
+  const { user } = useAuth();
+  const { data: me } = useApi(user.role === "student" ? "/profiles/me" : null);
+  const myCollegeId = me?.profile?.institution?.id;
 
   if (loading) return <PageLoader />;
 
@@ -63,7 +68,9 @@ export default function AlumniProfile() {
                 : "Not taking mentees right now"}
             </p>
           </div>
-          <RequestMentorshipButton alumnus={alumnus} className="sm:shrink-0" />
+          {(user.role !== "student" || me) && (
+            <RequestMentorshipButton alumnus={alumnus} myCollegeId={myCollegeId} className="sm:shrink-0" />
+          )}
         </div>
 
         <dl className="mt-6 grid gap-x-6 gap-y-3 border-t border-dashed border-line pt-6 sm:grid-cols-2">
