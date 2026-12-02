@@ -8,6 +8,8 @@ export async function getStudentForMatching(userId) {
             sp.institution_id,
             sp.branch,
             sp.career_goal,
+            sp.target_industry,
+            sp.interests,
             COALESCE(
               (SELECT json_agg(json_build_object('id', s.id, 'name', s.name) ORDER BY s.name)
                  FROM user_skills us JOIN skills s ON s.id = us.skill_id

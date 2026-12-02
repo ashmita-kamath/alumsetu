@@ -47,3 +47,18 @@ test("students are only matched with alumni of their own college", async () => {
   const ownCollege = await institutionId();
   for (const m of res.body) assert.equal(m.alumni.institution.id, ownCollege);
 });
+
+test("shared interests and the target industry show up as reasons", async () => {
+  const { query } = await import("../src/config/db.js");
+  const fan = await createUser({ role: "student", careerGoal: null });
+  const founder = await createUser({ role: "alumni", name: "Startup Founder" });
+  await query("UPDATE student_profiles SET interests = $2, target_industry = 'Fintech' WHERE user_id = $1", [fan.id, ["Startups & entrepreneurship"]]);
+  await query("UPDATE alumni_profiles SET interests = $2, industry = 'Fintech' WHERE user_id = $1", [founder.id, ["Startups & entrepreneurship"]]);
+
+  const res = await request(app).get("/api/matches?limit=10").set(as(fan));
+  assert.equal(res.status, 200);
+  const match = res.body.find((m) => m.alumni.user_id === founder.id);
+  assert.ok(match, "the alumnus with the same interest and industry is suggested");
+  assert.deepEqual(match.shared_interests, ["Startups & entrepreneurship"]);
+  assert.ok(match.reasons.includes("Works in your target industry (Fintech)"));
+});

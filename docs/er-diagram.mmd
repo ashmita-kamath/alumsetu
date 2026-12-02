@@ -43,6 +43,8 @@ erDiagram
         smallint enrollment_year
         smallint expected_grad_year
         varchar career_goal
+        varchar target_industry
+        text_array interests
         text bio
     }
     ALUMNI_PROFILES {
@@ -55,6 +57,7 @@ erDiagram
         varchar industry
         varchar location
         text linkedin_url
+        text_array interests
         bool is_verified
         bool available_for_mentoring
     }

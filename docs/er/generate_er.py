@@ -8,8 +8,8 @@ C = {"core": "#1F2A44", "people": "#2E6F95", "mentor": "#A84F14", "events": "#3B
 T = {
  "users": ("core", [("id","uuid","PK"),("email","varchar","UK"),("password_hash","text",""),("full_name","varchar",""),("role","enum",""),("status","enum",""),("created_at","timestamptz","")]),
  "institutions": ("people", [("id","int","PK"),("name","varchar","UK"),("city","varchar",""),("district","varchar","")]),
- "student_profiles": ("people", [("user_id","uuid","PK, FK"),("institution_id","int","FK"),("branch","varchar",""),("enrollment_year","smallint",""),("expected_grad_year","smallint",""),("career_goal","varchar",""),("bio","text","")]),
- "alumni_profiles": ("people", [("user_id","uuid","PK, FK"),("institution_id","int","FK"),("branch","varchar",""),("graduation_year","smallint",""),("current_company","varchar",""),("job_title","varchar",""),("industry","varchar",""),("location","varchar",""),("linkedin_url","text",""),("is_verified","bool",""),("available_for_mentoring","bool","")]),
+ "student_profiles": ("people", [("user_id","uuid","PK, FK"),("institution_id","int","FK"),("branch","varchar",""),("enrollment_year","smallint",""),("expected_grad_year","smallint",""),("career_goal","varchar",""),("target_industry","varchar",""),("interests","text[]",""),("bio","text","")]),
+ "alumni_profiles": ("people", [("user_id","uuid","PK, FK"),("institution_id","int","FK"),("branch","varchar",""),("graduation_year","smallint",""),("current_company","varchar",""),("job_title","varchar",""),("industry","varchar",""),("location","varchar",""),("linkedin_url","text",""),("interests","text[]",""),("is_verified","bool",""),("available_for_mentoring","bool","")]),
  "skills": ("people", [("id","int","PK"),("name","varchar","UK")]),
  "user_skills": ("people", [("user_id","uuid","PK, FK"),("skill_id","int","PK, FK")]),
  "verification_requests": ("people", [("id","int","PK"),("user_id","uuid","FK"),("document_url","text",""),("status","enum",""),("reviewed_by","uuid","FK"),("remarks","text",""),("submitted_at","timestamptz",""),("reviewed_at","timestamptz","")]),

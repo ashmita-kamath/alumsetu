@@ -7,12 +7,13 @@ import AlumniCard from "./AlumniCard";
  * "Suggested mentors" on the student dashboard → GET /matches?limit=5.
  *
  * The backend ranks verified alumni who are open to mentoring:
- *   score = 0.6 × skill overlap + 0.3 × career-goal similarity + 0.1 × same branch
+ *   score = 0.4 × skill overlap + 0.2 × shared interests + 0.2 × career path
+ *         + 0.1 × same industry + 0.1 × same branch
  * and sends back human-readable `reasons`, which we show so the
  * student understands WHY each person was suggested.
  *
- * An empty list means the student has no skills and no career goal
- * yet, so we ask them to complete their profile.
+ * An empty list means the student has no skills, interests, career goal
+ * or target industry yet, so we ask them to complete their profile.
  *
  * `renderAction(match)` lets the parent add a button to each card
  * (the dashboard uses it for "Request mentorship").
@@ -29,7 +30,7 @@ export default function SuggestedMentors({ renderAction }) {
       <h2 id="suggested-mentors" className="mt-2 font-display text-3xl font-bold">
         Suggested mentors
       </h2>
-      <p className="mt-1">Matched on your skills, career goal and branch.</p>
+      <p className="mt-1">Matched on your skills, interests, career path, industry and branch.</p>
 
       <div className="mt-4">
         {loading ? (
@@ -44,7 +45,7 @@ export default function SuggestedMentors({ renderAction }) {
             <Link to="/profile/edit" className="font-semibold underline">
               Complete your profile
             </Link>{" "}
-            with your skills and career goal to get mentor suggestions.
+            with your skills, interests and career goal to get mentor suggestions.
           </Alert>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

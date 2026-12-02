@@ -13,6 +13,7 @@ const CARD_COLUMNS = `
   ap.location,
   ap.is_verified,
   ap.available_for_mentoring,
+  ap.interests,
   COALESCE(
     (SELECT json_agg(json_build_object('id', s.id, 'name', s.name) ORDER BY s.name)
        FROM user_skills us JOIN skills s ON s.id = us.skill_id
