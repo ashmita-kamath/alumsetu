@@ -5,8 +5,9 @@ import pool, { query } from "../../src/config/db.js";
 
 const created = [];
 
-export async function institutionId() {
-  const { rows } = await query("SELECT id FROM institutions ORDER BY id LIMIT 1");
+// The first college by id, or the nth one (used to put test users in different colleges).
+export async function institutionId(n = 0) {
+  const { rows } = await query("SELECT id FROM institutions ORDER BY id LIMIT 1 OFFSET $1", [n]);
   return rows[0].id;
 }
 
@@ -16,7 +17,7 @@ export async function skillIds(...names) {
 }
 
 // role: "student" | "alumni" | "admin". For alumni, a profile is created unless profile: false.
-export async function createUser({ role = "student", name, status = "active", verified = true, mentoring = true, profile = true, skills = [], careerGoal = null, branch = "CSE" } = {}) {
+export async function createUser({ role = "student", name, status = "active", verified = true, mentoring = true, profile = true, skills = [], careerGoal = null, branch = "CSE", institution } = {}) {
   const email = `${role}-${randomUUID().slice(0, 8)}@test.alumsetu.dev`;
   const { rows } = await query(
     "INSERT INTO users (email, password_hash, full_name, role, status) VALUES ($1, '!test', $2, $3, $4) RETURNING id, email, full_name, role",
@@ -24,7 +25,7 @@ export async function createUser({ role = "student", name, status = "active", ve
   );
   const user = rows[0];
   created.push(user.id);
-  const inst = await institutionId();
+  const inst = institution ?? (await institutionId());
 
   if (profile && role === "alumni") {
     await query(

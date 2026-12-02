@@ -71,12 +71,15 @@ export async function searchAlumni(filters, { limit, offset }) {
   return { items: rows, total: countResult.rows[0].total };
 }
 
-// Every alumnus who can be suggested as a mentor: verified and open to mentoring.
-export async function listMentorCandidates() {
+// Every alumnus of one college who can be suggested as a mentor:
+// verified and open to mentoring. Students are matched with their own college's alumni.
+export async function listMentorCandidates(institutionId) {
   const { rows } = await query(
     `SELECT ${CARD_COLUMNS} ${FROM_ALUMNI}
+       AND ap.institution_id = $1
        AND ap.is_verified = TRUE
-       AND ap.available_for_mentoring = TRUE`
+       AND ap.available_for_mentoring = TRUE`,
+    [institutionId]
   );
   return rows;
 }

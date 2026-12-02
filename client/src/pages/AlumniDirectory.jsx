@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import useApi from "../hooks/useApi";
 import { toQuery } from "../services/api";
 import { Alert, Button, EmptyState, Input, PageLoader, Pagination, Select } from "../components/ui";
@@ -17,6 +18,12 @@ import AlumniCard from "../components/alumni/AlumniCard";
  *   – a refresh keeps the filters.
  * We read them with useSearchParams and send the same values to
  * the API, so the URL and the request always match.
+ *
+ * YOUR COLLEGE FIRST
+ * Students and alumni see their own college's alumni by default (no
+ * institution_id in the URL means "my college"). They can pick another
+ * college, or "All colleges" (institution_id=all), to search the whole
+ * department. Admins see every college by default.
  */
 const PAGE_SIZE = 12;
 
@@ -29,11 +36,22 @@ const SORT_OPTIONS = [
 export default function AlumniDirectory() {
   const [params, setParams] = useSearchParams();
   const [showFilters, setShowFilters] = useState(false);
+  const { user } = useAuth();
+
+  // The logged-in student's or alumnus's own college
+  const hasProfile = user.role === "student" || user.role === "alumni";
+  const { data: me, loading: meLoading } = useApi(hasProfile ? "/profiles/me" : null);
+  const myCollege = me?.profile?.institution || null;
+  const ready = !hasProfile || !meLoading;
+
+  // College in the URL: missing → my college, "all" → every college
+  const collegeParam = params.get("institution_id");
+  const collegeChoice = collegeParam ?? (myCollege ? String(myCollege.id) : "all");
 
   // Read the current filters from the URL
   const filters = {
     search: params.get("search") || "",
-    institution_id: params.get("institution_id") || "",
+    institution_id: collegeChoice === "all" ? "" : collegeChoice,
     branch: params.get("branch") || "",
     graduation_year: params.get("graduation_year") || "",
     skill_id: params.get("skill_id") || "",
@@ -51,8 +69,9 @@ export default function AlumniDirectory() {
   const { data: institutions } = useApi("/institutions");
   const { data: skills } = useApi("/skills");
 
+  // Wait for the user's college before the first search, so the list doesn't load twice
   const { data, loading, error } = useApi(
-    `/alumni${toQuery({ ...filters, page, limit: PAGE_SIZE })}`
+    ready ? `/alumni${toQuery({ ...filters, page, limit: PAGE_SIZE })}` : null
   );
 
   // Changing any filter goes back to page 1
@@ -84,7 +103,8 @@ export default function AlumniDirectory() {
     setParams({});
   };
 
-  const activeCount = ["institution_id", "branch", "graduation_year", "skill_id", "verified", "mentoring"].filter(
+  // The default college doesn't count as a filter the user added
+  const activeCount = (collegeParam !== null ? 1 : 0) + ["branch", "graduation_year", "skill_id", "verified", "mentoring"].filter(
     (k) => filters[k]
   ).length;
 
@@ -92,6 +112,18 @@ export default function AlumniDirectory() {
     <div className="mx-auto max-w-6xl px-4 py-10">
       <h1 className="font-display text-4xl font-bold leading-tight sm:text-5xl">Alumni directory</h1>
       <p className="mt-1 text-sm">Find alumni by name, company, college, branch or skill.</p>
+      {myCollege && collegeParam === null && (
+        <p className="mt-3 text-sm">
+          Showing alumni of <span className="font-semibold text-ink">{myCollege.name}</span>, your college.{" "}
+          <button
+            type="button"
+            className="font-semibold text-brand-dark underline underline-offset-4"
+            onClick={() => setFilter("institution_id", "all")}
+          >
+            See all colleges
+          </button>
+        </p>
+      )}
 
       {/* Search + sort row */}
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end">
@@ -133,10 +165,13 @@ export default function AlumniDirectory() {
           id="institution_id"
           label="College"
           options={[
-            { value: "", label: "All colleges" },
-            ...(institutions || []).map((i) => ({ value: String(i.id), label: i.name })),
+            { value: "all", label: "All colleges" },
+            ...(institutions || []).map((i) => ({
+              value: String(i.id),
+              label: myCollege?.id === i.id ? `${i.name} (your college)` : i.name,
+            })),
           ]}
-          value={filters.institution_id}
+          value={collegeChoice}
           onChange={(e) => setFilter("institution_id", e.target.value)}
         />
         <Select
@@ -196,7 +231,7 @@ export default function AlumniDirectory() {
       <div className="mt-6">
         {error ? (
           <Alert>{error.message}</Alert>
-        ) : loading && !data ? (
+        ) : (loading || !ready) && !data ? (
           <PageLoader />
         ) : data?.items.length === 0 ? (
           <EmptyState title="No alumni found" message="Try removing a filter or searching for something else." />
