@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { optionalText, positiveInt, year } from "./common.js";
+import { INTERESTS } from "../data/profileOptions.js";
 
 export const EMPLOYMENT_STATUSES = ["employed", "self_employed", "higher_studies", "seeking", "other"];
 
@@ -8,6 +9,12 @@ const common = {
   institution_id: positiveInt,
   branch: z.string().trim().min(1).max(100),
   skill_ids: z.array(positiveInt).max(30).optional(),
+  // Picked from the fixed list; repeats are removed
+  interests: z
+    .array(z.enum(INTERESTS))
+    .max(8)
+    .default([])
+    .transform((list) => [...new Set(list)]),
 };
 
 export const studentProfileSchema = z
@@ -16,6 +23,7 @@ export const studentProfileSchema = z
     enrollment_year: year,
     expected_grad_year: year,
     career_goal: optionalText(200),
+    target_industry: optionalText(100),
     bio: optionalText(2000),
   })
   .refine((d) => d.expected_grad_year >= d.enrollment_year, {

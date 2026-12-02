@@ -16,7 +16,7 @@ Login and authorisation stay in one place. Role-specific data lives in `student_
 3NF. Skills are in their own table with a junction table, institutions are separate, and no column depends on a non-key column.
 
 **Q6. How does the AI matching work?**
-It gives each student–alumni pair a weighted score: 60% skill overlap (Jaccard), 30% similarity between the student's career goal and the alumnus's job title and industry (TF-IDF cosine), and 10% for the same branch. The top 5 matches are shown with the reason.
+It follows the brief's wording, "similar interests or career paths, industry, and skills". Each student–alumnus pair from the same college gets a weighted score: 40% skill overlap (Jaccard), 20% shared interests (Jaccard over a fixed list), 20% career path (TF-IDF cosine similarity between the student's career goal and the alumnus's job title and industry, which is the NLP part), 10% when the alumnus works in the industry the student wants, and 10% for the same branch. The top 5 are shown with the reasons, for example "2 shared skills: Python, SQL" or "Works in your target industry (Fintech)".
 
 **Q7. How do you stop fake profiles? The brief mentions blockchain.**
 The brief allows "blockchain *or any authenticated technique*". We use admin approval of uploaded proof (degree or ID): an authenticated technique. Unverified alumni cannot mentor or post jobs. This is simpler and more practical than blockchain for this scale.

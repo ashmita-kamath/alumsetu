@@ -31,7 +31,7 @@ API_URL=https://alumsetu-api.onrender.com/api SITE_URL=https://alumsetu.vercel.a
 | Role-based login | Student, Alumni and Admin accounts (JWT) |
 | Profiles | Education, batch, company, skills |
 | Alumni directory | Search by institution, branch, batch, company, skill |
-| AI mentor matching | Suggests best-fit alumni based on skills and career goals |
+| AI mentor matching | Suggests alumni from your college with similar skills, interests, career path and industry, with the reasons |
 | Mentorship programs | Request, accept or decline, and track status |
 | Discussion forums | Posts and comments with auto-moderation and reporting |
 | Career guidance sessions | Sessions hosted by alumni, plus career questions answered in the forum |
@@ -138,7 +138,7 @@ npm run dev
 ```
 Then open http://localhost:5173
 
-Database: open the Neon SQL editor and run, in order: `database/schema.sql`, `database/seed.sql`, and (for development only) `database/sample-data.sql`, `database/sample-students.sql` and `database/sample-content.sql`.
+Database: open the Neon SQL editor and run, in order: `database/schema.sql`, `database/seed.sql`, and (for development only) `database/sample-data.sql`, `database/sample-students.sql`, `database/sample-content.sql` and `database/sample-interests.sql`.
 
 Check the connection with `npm run db:check` inside `server/`.
 

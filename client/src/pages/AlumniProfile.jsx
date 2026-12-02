@@ -96,6 +96,19 @@ export default function AlumniProfile() {
           </div>
         )}
 
+        {alumnus.interests?.length > 0 && (
+          <div className="mt-6 border-t border-dashed border-line pt-6">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-body/70">Interests</h2>
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {alumnus.interests.map((i) => (
+                <li key={i}>
+                  <Badge>{i}</Badge>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         {alumnus.skills?.length > 0 && (
           <div className="mt-6 border-t border-dashed border-line pt-6">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-body/70">Skills and expertise</h2>

@@ -1,4 +1,5 @@
 import * as lookupService from "../services/lookupService.js";
+import { INTERESTS, INDUSTRIES } from "../data/profileOptions.js";
 
 export async function getInstitutions(req, res) {
   res.json(await lookupService.listInstitutions());
@@ -13,4 +14,9 @@ export async function getSkills(req, res) {
 export async function addSkill(req, res) {
   const { skill, created } = await lookupService.findOrCreateSkill(req.body.name);
   res.status(created ? 201 : 200).json({ skill });
+}
+
+// GET /api/profile-options: the fixed interests list and industry suggestions for the profile form.
+export function getProfileOptions(req, res) {
+  res.json({ interests: INTERESTS, industries: INDUSTRIES });
 }

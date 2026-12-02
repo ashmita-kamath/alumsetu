@@ -4,13 +4,15 @@ import { useAuth } from "../context/AuthContext";
 import api, { fieldErrors } from "../services/api";
 import { Alert, Button, Card, Input, PageLoader, Select, Textarea } from "../components/ui";
 import SkillPicker from "../components/profile/SkillPicker";
+import InterestPicker from "../components/profile/InterestPicker";
 import { EMPLOYMENT_STATUSES } from "../utils/employment";
 
 /**
  * Profile edit page for students and alumni.
  *
- * 1. Loads the current profile (GET /profiles/me) and the list of
- *    institutions (GET /institutions) at the same time.
+ * 1. Loads the current profile (GET /profiles/me), the list of
+ *    institutions (GET /institutions) and the interests and industry
+ *    lists (GET /profile-options) at the same time.
  * 2. Shows the student fields or the alumni fields depending on role.
  * 3. Saves with PUT /profiles/me. The backend creates the profile if
  *    it does not exist yet, so the same form works for "create" and
@@ -32,6 +34,7 @@ function toForm(user, profile) {
     enrollment_year: str(p.enrollment_year),
     expected_grad_year: str(p.expected_grad_year),
     career_goal: str(p.career_goal),
+    target_industry: str(p.target_industry),
     bio: str(p.bio),
     // alumni
     graduation_year: str(p.graduation_year),
@@ -58,17 +61,21 @@ export default function EditProfile() {
   const [institutions, setInstitutions] = useState([]);
   const [form, setForm] = useState(null);
   const [skills, setSkills] = useState([]);
+  const [interests, setInterests] = useState([]);
+  const [options, setOptions] = useState({ interests: [], industries: [] });
   const [loadError, setLoadError] = useState("");
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState({ type: "", text: "" });
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    Promise.all([api.get("/profiles/me"), api.get("/institutions")])
-      .then(([me, insts]) => {
+    Promise.all([api.get("/profiles/me"), api.get("/institutions"), api.get("/profile-options")])
+      .then(([me, insts, opts]) => {
         setForm(toForm(me.user || user, me.profile));
         setSkills(me.skills || []);
+        setInterests(me.profile?.interests || []);
         setInstitutions(insts);
+        setOptions(opts);
       })
       .catch((err) => setLoadError(err.message));
     // We only want this to run once, when the page opens.
@@ -108,6 +115,7 @@ export default function EditProfile() {
       institution_id: Number(form.institution_id),
       branch: form.branch.trim(),
       skill_ids: skills.map((s) => s.id),
+      interests,
     };
     if (isStudent) {
       return {
@@ -115,6 +123,7 @@ export default function EditProfile() {
         enrollment_year: Number(form.enrollment_year),
         expected_grad_year: Number(form.expected_grad_year),
         career_goal: optional(form.career_goal),
+        target_industry: optional(form.target_industry),
         bio: optional(form.bio),
       };
     }
@@ -173,7 +182,7 @@ export default function EditProfile() {
       <h1 className="font-display text-4xl font-bold leading-tight sm:text-5xl">Your profile</h1>
       <p className="mt-1 text-sm">
         {isStudent
-          ? "Your skills and career goal are used to suggest mentors."
+          ? "Your skills, interests, career goal and target industry are used to suggest mentors."
           : "Students search alumni by college, company and skills."}
       </p>
 
@@ -226,6 +235,7 @@ export default function EditProfile() {
                 <Input id="expected_grad_year" name="expected_grad_year" type="number" inputMode="numeric" label="Expected graduation year" value={form.expected_grad_year} onChange={handleChange} error={errors.expected_grad_year} />
               </div>
               <Input id="career_goal" name="career_goal" label="Career goal" placeholder="e.g. Data engineer at a product company" maxLength={200} value={form.career_goal} onChange={handleChange} error={errors.career_goal} />
+              <Input id="target_industry" name="target_industry" label="Industry you want to work in" list="industry-options" placeholder="e.g. Fintech" maxLength={100} value={form.target_industry} onChange={handleChange} error={errors.target_industry} />
               <Textarea id="bio" name="bio" label="About you" value={form.bio} onChange={handleChange} error={errors.bio} />
             </>
           ) : (
@@ -246,7 +256,7 @@ export default function EditProfile() {
               <div className="grid gap-5 sm:grid-cols-2">
                 <Input id="current_company" name="current_company" label="Current company" value={form.current_company} onChange={handleChange} error={errors.current_company} />
                 <Input id="job_title" name="job_title" label="Job title" value={form.job_title} onChange={handleChange} error={errors.job_title} />
-                <Input id="industry" name="industry" label="Industry" placeholder="e.g. IT Services" value={form.industry} onChange={handleChange} error={errors.industry} />
+                <Input id="industry" name="industry" label="Industry" list="industry-options" placeholder="e.g. IT Services" value={form.industry} onChange={handleChange} error={errors.industry} />
                 <Input id="location" name="location" label="Location" placeholder="e.g. Jaipur" value={form.location} onChange={handleChange} error={errors.location} />
               </div>
               <Textarea id="bio" name="bio" label="About you" placeholder="Your career so far and what you can help students with" maxLength={2000} value={form.bio} onChange={handleChange} error={errors.bio} />
@@ -271,7 +281,15 @@ export default function EditProfile() {
             </>
           )}
 
+          <datalist id="industry-options">
+            {options.industries.map((i) => (
+              <option key={i} value={i} />
+            ))}
+          </datalist>
+
           <SkillPicker value={skills} onChange={setSkills} />
+
+          <InterestPicker options={options.interests} value={interests} onChange={setInterests} />
 
           <Button type="submit" disabled={saving} className="w-full sm:w-auto sm:self-end">
             {saving ? "Saving…" : "Save profile"}

@@ -9,7 +9,11 @@ export async function getMentorMatches(studentId, limit) {
   const student = await getStudentForMatching(studentId);
   if (!student) return [];
 
-  const hasSomethingToMatch = student.skills.length > 0 || (student.career_goal || "").trim() !== "";
+  const hasSomethingToMatch =
+    student.skills.length > 0 ||
+    student.interests.length > 0 ||
+    (student.career_goal || "").trim() !== "" ||
+    (student.target_industry || "").trim() !== "";
   if (!hasSomethingToMatch) return [];
 
   const candidates = await listMentorCandidates(student.institution_id);

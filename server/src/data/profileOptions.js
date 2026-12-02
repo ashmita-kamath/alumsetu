@@ -1,0 +1,51 @@
+// Fixed lists used by profiles and AI matching.
+// A fixed list (instead of free text) means "Startups" always matches "Startups",
+// so shared interests can be counted exactly. GET /api/profile-options sends these to the website.
+
+export const INTERESTS = [
+  "Artificial intelligence & ML",
+  "Data science & analytics",
+  "Web development",
+  "Mobile apps",
+  "Cloud & DevOps",
+  "Cybersecurity",
+  "Competitive programming",
+  "Open source",
+  "Electronics & embedded systems",
+  "Robotics & automation",
+  "Core engineering & design",
+  "Renewable energy",
+  "Startups & entrepreneurship",
+  "Product management",
+  "Research & higher studies",
+  "Studying abroad",
+  "Government jobs & PSUs",
+  "Teaching",
+  "Finance & fintech",
+  "UI/UX design",
+];
+
+// Suggestions for the industry fields (people can still type their own).
+export const INDUSTRIES = [
+  "IT Services",
+  "Software products",
+  "E-commerce",
+  "Fintech",
+  "Banking & finance",
+  "Semiconductors",
+  "Electronics",
+  "Telecom",
+  "Automotive",
+  "Manufacturing",
+  "Infrastructure",
+  "Construction",
+  "Energy & power",
+  "Mining",
+  "Chemicals",
+  "Food Tech",
+  "Healthcare",
+  "Consulting",
+  "Government & PSU",
+  "Higher Education",
+  "Research",
+];

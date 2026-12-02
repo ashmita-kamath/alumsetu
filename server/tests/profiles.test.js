@@ -165,3 +165,24 @@ test("colleges can be listed but not added through the API", async () => {
   const add = await request(app).post("/api/institutions").set(as(admin)).send({ name: "Test College", city: "Jaipur" });
   assert.equal(add.status, 404);
 });
+
+test("profiles save interests from the fixed list and a target industry", async () => {
+  const body = {
+    institution_id: inst, branch: "CSE", enrollment_year: 2024, expected_grad_year: 2028,
+    interests: ["Open source", "Startups & entrepreneurship", "Open source"], target_industry: "Fintech",
+  };
+  let res = await request(app).put("/api/profiles/me").set(as(student)).send(body);
+  assert.equal(res.status, 200);
+  assert.deepEqual(res.body.profile.interests, ["Open source", "Startups & entrepreneurship"]);
+  assert.equal(res.body.profile.target_industry, "Fintech");
+
+  res = await request(app).put("/api/profiles/me").set(as(student)).send({ ...body, interests: ["Not on the list"] });
+  assert.equal(res.status, 400);
+});
+
+test("the profile options list interests and industries", async () => {
+  const res = await request(app).get("/api/profile-options");
+  assert.equal(res.status, 200);
+  assert.ok(res.body.interests.includes("Open source"));
+  assert.ok(res.body.industries.includes("Fintech"));
+});

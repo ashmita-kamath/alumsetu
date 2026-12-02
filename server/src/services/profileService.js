@@ -58,7 +58,7 @@ async function replaceSkills(client, userId, skillIds) {
 
 // The problem statement asks to filter harmful content in user profiles too,
 // so every free-text field goes through the same filter as forum posts.
-const TEXT_FIELDS = ["full_name", "branch", "career_goal", "bio", "current_company", "job_title", "industry", "location", "achievements"];
+const TEXT_FIELDS = ["full_name", "branch", "career_goal", "target_industry", "bio", "current_company", "job_title", "industry", "location", "achievements"];
 
 function assertProfileAllowed(data) {
   const result = checkText(...TEXT_FIELDS.map((f) => data[f]));
@@ -79,14 +79,16 @@ export async function saveMyProfile(user, data) {
       if (user.role === "student") {
         await client.query(
           `INSERT INTO student_profiles
-             (user_id, institution_id, branch, enrollment_year, expected_grad_year, career_goal, bio)
-           VALUES ($1, $2, $3, $4, $5, $6, $7)
+             (user_id, institution_id, branch, enrollment_year, expected_grad_year, career_goal,
+              target_industry, interests, bio)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
            ON CONFLICT (user_id) DO UPDATE SET
              institution_id = EXCLUDED.institution_id, branch = EXCLUDED.branch,
              enrollment_year = EXCLUDED.enrollment_year, expected_grad_year = EXCLUDED.expected_grad_year,
-             career_goal = EXCLUDED.career_goal, bio = EXCLUDED.bio`,
+             career_goal = EXCLUDED.career_goal, target_industry = EXCLUDED.target_industry,
+             interests = EXCLUDED.interests, bio = EXCLUDED.bio`,
           [user.id, data.institution_id, data.branch, data.enrollment_year, data.expected_grad_year,
-            data.career_goal, data.bio]
+            data.career_goal, data.target_industry, data.interests, data.bio]
         );
       } else {
         // is_verified is never set here: only an admin can verify an alumnus.
@@ -94,18 +96,18 @@ export async function saveMyProfile(user, data) {
           `INSERT INTO alumni_profiles
              (user_id, institution_id, branch, graduation_year, current_company, job_title,
               industry, location, linkedin_url, available_for_mentoring,
-              employment_status, bio, achievements, phone)
-           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+              employment_status, bio, achievements, phone, interests)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
            ON CONFLICT (user_id) DO UPDATE SET
              institution_id = EXCLUDED.institution_id, branch = EXCLUDED.branch,
              graduation_year = EXCLUDED.graduation_year, current_company = EXCLUDED.current_company,
              job_title = EXCLUDED.job_title, industry = EXCLUDED.industry, location = EXCLUDED.location,
              linkedin_url = EXCLUDED.linkedin_url, available_for_mentoring = EXCLUDED.available_for_mentoring,
              employment_status = EXCLUDED.employment_status, bio = EXCLUDED.bio,
-             achievements = EXCLUDED.achievements, phone = EXCLUDED.phone`,
+             achievements = EXCLUDED.achievements, phone = EXCLUDED.phone, interests = EXCLUDED.interests`,
           [user.id, data.institution_id, data.branch, data.graduation_year, data.current_company,
             data.job_title, data.industry, data.location, data.linkedin_url, data.available_for_mentoring,
-            data.employment_status, data.bio, data.achievements, data.phone]
+            data.employment_status, data.bio, data.achievements, data.phone, data.interests]
         );
       }
 

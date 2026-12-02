@@ -10,7 +10,7 @@ import RequestMentorshipButton from "../../components/mentorship/RequestMentorsh
  * Student home page.
  *
  * – If the student has no profile yet, nudge them to create one,
- *   because mentor suggestions need their skills and career goal.
+ *   because mentor suggestions need their skills, interests and career goal.
  * – Quick links to the main student features.
  * – AI mentor suggestions with score and reasons.
  */
@@ -36,7 +36,7 @@ export default function StudentDashboard() {
         <Alert variant="info" className="mt-6">
           Your profile is empty.{" "}
           <Link to="/profile/edit" className="font-semibold underline">
-            Add your skills and career goal
+            Add your skills, interests and career goal
           </Link>{" "}
           to get mentor suggestions.
         </Alert>
@@ -50,7 +50,7 @@ export default function StudentDashboard() {
         <DashboardTile to="/events" title="Interaction events" text="Alumni meetups, online webinars and panel discussions." />
         <DashboardTile to="/jobs" title="Placement assistance" text="Apply for jobs, internships and referrals." />
         <DashboardTile to="/forum" title="Discussion forum" text="Talk with students and alumni." />
-        <DashboardTile to="/profile/edit" title="Edit profile" text="Keep your skills and goals up to date." />
+        <DashboardTile to="/profile/edit" title="Edit profile" text="Keep your skills, interests and goals up to date." />
       </div>
 
       <SuggestedMentors

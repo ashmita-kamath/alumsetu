@@ -41,6 +41,8 @@ CREATE TABLE student_profiles (
     enrollment_year     SMALLINT NOT NULL,
     expected_grad_year  SMALLINT NOT NULL,
     career_goal         VARCHAR(200),
+    target_industry     VARCHAR(100),               -- the industry the student wants to work in
+    interests           TEXT[] NOT NULL DEFAULT '{}', -- picked from a fixed list (server/src/data/profileOptions.js)
     bio                 TEXT
 );
 
@@ -59,6 +61,7 @@ CREATE TABLE alumni_profiles (
     bio                     TEXT,
     achievements            TEXT,          -- awards, projects, certifications, higher studies
     phone                   VARCHAR(20),   -- contact number; only the alumnus and admins see it
+    interests               TEXT[] NOT NULL DEFAULT '{}', -- picked from a fixed list, used for matching
     is_verified             BOOLEAN NOT NULL DEFAULT FALSE,
     available_for_mentoring BOOLEAN NOT NULL DEFAULT TRUE
 );

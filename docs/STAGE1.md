@@ -114,13 +114,16 @@ Technical colleges under the Government of Rajasthan have no central system for 
 ## 8. AI Matching Logic (simple, explainable)
 
 ```
-score(student, alumni) = 0.6 × skill_overlap + 0.3 × goal_similarity + 0.1 × same_branch
+score(student, alumni) = 0.4 × skill_overlap + 0.2 × interest_overlap + 0.2 × goal_similarity
+                       + 0.1 × same_industry + 0.1 × same_branch
 
-skill_overlap   = |common skills| / |all skills of both|        (Jaccard)
-goal_similarity = TF-IDF cosine(student.career_goal, alumni.job_title + industry)
-same_branch     = 1 if same branch else 0
+skill_overlap    = |common skills| / |all skills of both|          (Jaccard)
+interest_overlap = |common interests| / |all interests of both|    (Jaccard)
+goal_similarity  = TF-IDF cosine(student.career_goal, alumni.job_title + industry)   (career path, NLP)
+same_industry    = 1 if student.target_industry = alumni.industry else 0
+same_branch      = 1 if same branch else 0
 ```
-The top 5 verified, available alumni are shown as "Suggested mentors", with the reason ("3 shared skills: React, SQL, Python").
+Only verified, available alumni of the student's own college are scored. The top 5 are shown as "Suggested mentors", with the reason ("3 shared skills: React, SQL, Python").
 
 ## 9. Team Roles
 

@@ -108,24 +108,29 @@ List endpoints accept `?page=1&limit=20` (max `limit` 50) and return:
 PUT body for a **student**:
 ```json
 { "full_name": "...", "institution_id": 3, "branch": "CSE", "enrollment_year": 2024,
-  "expected_grad_year": 2028, "career_goal": "data engineer", "bio": "...", "skill_ids": [1, 4, 9] }
+  "expected_grad_year": 2028, "career_goal": "data engineer", "target_industry": "Fintech",
+  "interests": ["Open source", "Startups & entrepreneurship"], "bio": "...", "skill_ids": [1, 4, 9] }
 ```
 PUT body for an **alumnus**:
 ```json
 { "full_name": "...", "institution_id": 3, "branch": "CSE", "graduation_year": 2021,
   "current_company": "Infosys", "job_title": "Data Engineer", "industry": "IT Services",
   "location": "Jaipur", "linkedin_url": "https://...", "available_for_mentoring": true, "skill_ids": [4, 9],
-  "employment_status": "employed", "bio": "...", "achievements": "...", "phone": "+91 98290 12345" }
+  "employment_status": "employed", "bio": "...", "achievements": "...", "phone": "+91 98290 12345",
+  "interests": ["Data science & analytics", "Cloud & DevOps"] }
 ```
 `PUT` creates the profile if it does not exist yet (upsert). `is_verified` can never be set here.
 - `employment_status` (optional): `employed`, `self_employed`, `higher_studies`, `seeking` or `other`.
 - `phone` (optional) is a private contact detail: only the alumnus and admins ever get it back.
-- Every text field (name, branch, career goal, bio, company, job title, industry, location, achievements) goes through the moderation filter. Blocked text returns `422 CONTENT_BLOCKED` and nothing is saved. Names are also checked at sign-up.
+- `interests` (optional, up to 8): names from the fixed list in `GET /profile-options`. Anything else is `400`. Leaving it out saves an empty list.
+- `target_industry` (students, optional): the industry they want to work in. Used for matching.
+- Every text field (name, branch, career goal, target industry, bio, company, job title, industry, location, achievements) goes through the moderation filter. Blocked text returns `422 CONTENT_BLOCKED` and nothing is saved. Names are also checked at sign-up.
 
 ### Lookups: owner Ashmita
 | Method | Path | Auth | Body | Returns |
 |---|---|---|---|---|
 | GET | `/institutions` | none | | `[ { id, name, city, district } ]` |
+| GET | `/profile-options` | none | | `{ interests: [...], industries: [...] }`: the fixed interests list and industry suggestions |
 | GET | `/skills?search=py` | none | | `[ { id, name } ]` |
 | POST | `/skills` | any | `{ name }` | `201 { skill }` (returns the existing one if the name already exists) |
 
@@ -148,14 +153,17 @@ Query filters for `GET /alumni` (all optional, combine freely):
   {
     "alumni": { "...AlumniCard": "..." },
     "score": 0.58,
-    "breakdown": { "skill_overlap": 0.4, "goal_similarity": 0.8, "same_branch": 1 },
+    "breakdown": { "skill_overlap": 0.4, "interest_overlap": 0.5, "goal_similarity": 0.8, "same_industry": 1, "same_branch": 1 },
     "shared_skills": ["SQL", "Python"],
-    "reasons": ["2 shared skills: SQL, Python", "Similar career goal", "Same branch (CSE)"]
+    "shared_interests": ["Open source"],
+    "reasons": ["2 shared skills: SQL, Python", "1 shared interest: Open source", "Similar career path",
+                "Works in your target industry (IT Services)", "Same branch (CSE)"]
   }
 ]
 ```
-- `score = 0.6 × skill_overlap + 0.3 × goal_similarity + 0.1 × same_branch`, between 0 and 1.
-- Students with no skills and no career goal get `[]` with `200`. The UI shows "complete your profile".
+- `score = 0.4 × skill_overlap + 0.2 × interest_overlap + 0.2 × goal_similarity + 0.1 × same_industry + 0.1 × same_branch`, between 0 and 1.
+- `skill_overlap` and `interest_overlap` are Jaccard similarities. `same_industry` is 1 when the student's `target_industry` equals the alumnus's `industry` (ignoring case).
+- Students with no skills, interests, career goal or target industry get `[]` with `200`. The UI shows "complete your profile".
 - Only verified alumni of the **student's own college** who are open to mentoring are considered.
 - Only matches with at least one reason are returned. `limit` defaults to 5 (max 10).
 - Goal similarity compares the student's `career_goal` with the alumnus's `job_title` and `industry`.
