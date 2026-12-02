@@ -2,10 +2,10 @@
 
 **A bridge between students and alumni of technical institutions in Rajasthan.**
 
-AlumSetu is a web platform where current students connect with verified alumni for mentorship, career guidance, events and job referrals, backed by a central alumni database and AI-suggested mentor matches.
+AlumSetu is a web platform where current students connect with verified alumni of their own college for mentorship, career guidance, academic support, events and placement help, backed by a central alumni database and AI-suggested mentor matches.
 
 > Capstone project for **Advanced Programming (AP)** and **Data Engineering (DE)**, Newton School of Technology.
-> Problem statement: SIH 2024, *Intelligent platform to interconnect Alumni and Students*, Technical Education Department, Govt. of Rajasthan.
+> Problem statement: SIH 2024, **SIH1633**, *Intelligent platform to Interconnect Alumni and Student for Technical Education Department, Govt. of Rajasthan* (Center for Electronic Governance).
 
 ## Live
 
@@ -29,16 +29,19 @@ API_URL=https://alumsetu-api.onrender.com/api SITE_URL=https://alumsetu.vercel.a
 | Feature | Description |
 |---|---|
 | Role-based login | Student, Alumni and Admin accounts (JWT) |
-| Profiles | Education, batch, company, skills |
-| Alumni directory | Search by institution, branch, batch, company, skill |
+| Central alumni database | Employment status, contact details, achievements, areas of expertise; admins search and filter it |
+| Profiles | Education, batch, company, skills, interests, career goal, target industry |
+| Alumni directory | Opens on your own college; search by college, branch, batch, company, skill |
 | AI mentor matching | Suggests alumni from your college with similar skills, interests, career path and industry, with the reasons |
-| Mentorship programs | Request, accept or decline, and track status |
+| Mentorship programs | Request, accept or decline, and track status; only with verified alumni of your own college |
 | Discussion forums | Posts and comments with auto-moderation and reporting |
 | Career guidance sessions | Sessions hosted by alumni, plus career questions answered in the forum |
 | Placement assistance | Alumni post jobs and referrals, students apply |
 | Academic support | Subject, lab and project questions answered by seniors |
 | Interaction events | Alumni meetups, online webinars, panel discussions, with registration |
-| Verified alumni | Admin approves proof documents to stop fake profiles |
+| Verified alumni | Alumni upload proof (degree or ID) and an admin approves it before they can mentor, post jobs or host events |
+| Content filtering | Blocks abusive text in forum posts, comments, profiles and names; users can report posts and comments to an admin review queue |
+| Admin panel | Alumni verification, user management, reports queue, alumni database and platform statistics |
 
 **End goal:** a responsive website, deployed live on the cloud.
 
@@ -52,7 +55,22 @@ API_URL=https://alumsetu-api.onrender.com/api SITE_URL=https://alumsetu.vercel.a
 Full justification: [`docs/STAGE1.md`](docs/STAGE1.md)
 
 - API contract: [`docs/API.md`](docs/API.md)
-- Build roadmap: [`docs/ROADMAP.md`](docs/ROADMAP.md)
+- Deployment: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) · [`docs/DEPLOY-SERVER.md`](docs/DEPLOY-SERVER.md)
+- Database tuning: [`docs/DB-TUNING.md`](docs/DB-TUNING.md)
+
+## AI Mentor Matching
+
+Each student is matched only with verified alumni of their own college who are open to mentoring. Every candidate gets a score from 0 to 1:
+
+```
+score = 0.4 × skill overlap + 0.2 × interest overlap + 0.2 × career-goal similarity + 0.1 × industry match + 0.1 × same branch
+```
+
+- Skill and interest overlap use Jaccard similarity (shared items ÷ all items).
+- Career-goal similarity uses TF-IDF and cosine similarity (NLP) between the student's career goal and the alumnus's job title and industry.
+- The top matches are shown with their reasons, for example "2 shared interests".
+
+Code: [`server/src/services/matching/`](server/src/services/matching/)
 
 ## Database
 
@@ -89,7 +107,7 @@ alumsetu/
 │       ├── context/        Auth and toast state
 │       ├── hooks/          useApi, useAdminList, useCanPost
 │       ├── layouts/        Page shell (navbar + footer)
-│       ├── pages/          One file per screen (admin/, events/, jobs/, forum/ ...)
+│       ├── pages/          One file per screen (admin/, events/, forum/, guidance/, jobs/ ...)
 │       ├── routes/         App routes and role-based ProtectedRoute
 │       ├── services/       api.js (fetch wrapper, uploads)
 │       └── utils/          Date formatting
@@ -100,19 +118,23 @@ alumsetu/
 │   │   ├── services/       Business rules and SQL
 │   │   ├── validators/     Zod schemas for body, query and params
 │   │   ├── middleware/     Auth, validation, file upload, errors
-│   │   ├── config/         Database connection
-│   │   ├── data/           Blocked-word list for moderation
-│   │   ├── scripts/        create-admin
+│   │   ├── config/         Database connection, CORS, env checks
+│   │   ├── data/           Blocked-word list, profile options (interests, industries)
+│   │   ├── scripts/        create-admin, create-demo-users, db-check, smoke-test
 │   │   └── utils/          Errors, JWT, logger
 │   └── tests/              node:test + Supertest
 ├── database/
 │   ├── schema.sql          PostgreSQL schema
 │   ├── seed.sql            Colleges and skills
+│   ├── migrations/         Changes for an existing database (002–006)
 │   └── sample-*.sql        Demo data (development only)
 └── docs/
     ├── STAGE1.md           Problem, features, architecture, stack
     ├── API.md              Every endpoint with examples
-    ├── ROADMAP.md          Stage 2 build plan
+    ├── DEPLOYMENT.md       Live links, demo accounts, smoke test
+    ├── DEPLOY-SERVER.md    Render setup
+    ├── DB-TUNING.md        Indexes and query benchmarks
+    ├── viva-qna.md         Likely review questions
     ├── er-diagram.*        Full ER diagram (png, svg, mermaid)
     └── er/                 Overview + module ER diagrams
 ```
@@ -140,9 +162,11 @@ Then open http://localhost:5173
 
 Database: open the Neon SQL editor and run, in order: `database/schema.sql`, `database/seed.sql`, and (for development only) `database/sample-data.sql`, `database/sample-students.sql`, `database/sample-content.sql` and `database/sample-interests.sql`.
 
+An existing database only needs the files in `database/migrations/`, in number order (all are safe to run more than once).
+
 Check the connection with `npm run db:check` inside `server/`.
 
-Run the automated tests with `npm test` inside `server/` (133 tests). The integration tests need `DATABASE_URL` in `server/.env`; they create temporary users with `@test.alumsetu.dev` emails and delete everything they create when they finish.
+Run the automated tests with `npm test` inside `server/` (142 tests). The integration tests need `DATABASE_URL` in `server/.env`; they create temporary users with `@test.alumsetu.dev` emails and delete everything they create when they finish.
 
 Protected endpoints need `Authorization: Bearer <token>` from `POST /api/auth/login`. For quick local testing you can instead send `X-Dev-User-Id: <user uuid>`; this is ignored when `NODE_ENV` is `production`. Create the first admin with `npm run create-admin` inside `server/`.
 
@@ -160,6 +184,7 @@ Protected endpoints need `Authorization: Bearer <token>` from `POST /api/auth/lo
 - [x] Auth and profiles
 - [x] Directory, mentorship, AI matching
 - [x] Forum, events, jobs, admin panel
+- [x] Problem statement alignment: alumni record, career guidance, academic support, own-college connections, interest and industry matching
 - [x] API deployed on Render, database on Neon, private uploads on Cloudinary (smoke test: 17/17)
 - [x] Website on Vercel: https://alumsetu.vercel.app
 - [ ] **Stage 2 (26 Nov – 4 Dec):** integration, presentation
