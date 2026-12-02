@@ -3,22 +3,22 @@
 -- (it only adds rows when a row with the same title does not exist yet).
 
 -- Events (dates are relative to today, so they always show as upcoming or past correctly)
-INSERT INTO events (organizer_id, title, description, type, mode, venue_or_link, start_time, capacity)
-SELECT u.id, v.title, v.description, v.type::event_type, v.mode::event_mode, v.venue_or_link, now() + v.starts_in, v.capacity
+INSERT INTO events (organizer_id, title, description, type, mode, venue_or_link, start_time)
+SELECT u.id, v.title, v.description, v.type::event_type, v.mode::event_mode, v.venue_or_link, now() + v.starts_in
 FROM (VALUES
   ('rahul.meena@sample.alumsetu.dev', 'Breaking into Data Engineering',
    'How I moved from campus to a data engineering role, and what to learn first.',
-   'webinar', 'online', 'https://meet.example.com/data-eng', interval '5 days', 100),
+   'webinar', 'online', 'https://meet.example.com/data-eng', interval '5 days'),
   ('priya.sharma@sample.alumsetu.dev', 'Product Company Interview Prep',
    'DSA, system design basics and mock interview tips from a Flipkart engineer.',
-   'career_session', 'online', 'https://meet.example.com/interview-prep', interval '9 days', 60),
+   'career_session', 'online', 'https://meet.example.com/interview-prep', interval '9 days'),
   ('vikram.singh@sample.alumsetu.dev', 'Jaipur Alumni Meetup',
    'An evening meetup for alumni and final-year students in Jaipur.',
-   'meetup', 'offline', 'Jawahar Kala Kendra, Jaipur', interval '14 days', 40),
+   'meetup', 'offline', 'Jawahar Kala Kendra, Jaipur', interval '14 days'),
   ('arjun.rathore@sample.alumsetu.dev', 'Careers in VLSI: Panel Discussion',
    'Three alumni from semiconductor companies on getting into chip design.',
-   'panel', 'online', 'https://meet.example.com/vlsi-panel', interval '-10 days', NULL)
-) AS v(email, title, description, type, mode, venue_or_link, starts_in, capacity)
+   'panel', 'online', 'https://meet.example.com/vlsi-panel', interval '-10 days')
+) AS v(email, title, description, type, mode, venue_or_link, starts_in)
 JOIN users u ON u.email = v.email
 WHERE NOT EXISTS (SELECT 1 FROM events e WHERE e.title = v.title);
 

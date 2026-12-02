@@ -32,10 +32,12 @@ API_URL=https://alumsetu-api.onrender.com/api SITE_URL=https://alumsetu.vercel.a
 | Profiles | Education, batch, company, skills |
 | Alumni directory | Search by institution, branch, batch, company, skill |
 | AI mentor matching | Suggests best-fit alumni based on skills and career goals |
-| Mentorship | Request, accept or decline, and track status |
-| Forum | Posts and comments with auto-moderation and reporting |
-| Events | Meetups, webinars, panels, with registration |
-| Jobs and referrals | Alumni post openings, students apply |
+| Mentorship programs | Request, accept or decline, and track status |
+| Discussion forums | Posts and comments with auto-moderation and reporting |
+| Career guidance sessions | Sessions hosted by alumni, plus career questions answered in the forum |
+| Placement assistance | Alumni post jobs and referrals, students apply |
+| Academic support | Subject, lab and project questions answered by seniors |
+| Interaction events | Alumni meetups, online webinars, panel discussions, with registration |
 | Verified alumni | Admin approves proof documents to stop fake profiles |
 
 **End goal:** a responsive website, deployed live on the cloud.
@@ -140,7 +142,7 @@ Database: open the Neon SQL editor and run, in order: `database/schema.sql`, `da
 
 Check the connection with `npm run db:check` inside `server/`.
 
-Run the automated tests with `npm test` inside `server/` (134 tests). The integration tests need `DATABASE_URL` in `server/.env`; they create temporary users with `@test.alumsetu.dev` emails and delete everything they create when they finish.
+Run the automated tests with `npm test` inside `server/` (133 tests). The integration tests need `DATABASE_URL` in `server/.env`; they create temporary users with `@test.alumsetu.dev` emails and delete everything they create when they finish.
 
 Protected endpoints need `Authorization: Bearer <token>` from `POST /api/auth/login`. For quick local testing you can instead send `X-Dev-User-Id: <user uuid>`; this is ignored when `NODE_ENV` is `production`. Create the first admin with `npm run create-admin` inside `server/`.
 

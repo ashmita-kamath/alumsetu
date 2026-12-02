@@ -54,7 +54,7 @@ deletes what it created (anything titled `[smoke]`):
 1. Server is up, database connected, all three demo accounts log in, CORS allows only our website.
 2. A verification document uploads as a private file (its plain link is blocked); a resume uploads.
 3. Directory search, AI mentor suggestions, mentorship request → accepted → completed.
-4. Event created, student registers and cancels.
+4. Event created, student registers.
 5. Job posted, student applies, alumnus shortlists.
 6. Forum post reported and hidden by an admin; hidden from users, visible to admins.
 

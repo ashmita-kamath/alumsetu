@@ -144,7 +144,6 @@ CREATE TABLE events (
     mode           event_mode NOT NULL,
     venue_or_link  TEXT NOT NULL,
     start_time     TIMESTAMPTZ NOT NULL,
-    capacity       INT CHECK (capacity > 0),
     created_at     TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 

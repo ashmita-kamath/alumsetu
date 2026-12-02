@@ -17,14 +17,6 @@ export async function listSkills(search) {
   return rows;
 }
 
-export async function createInstitution({ name, city, district }) {
-  const { rows } = await query(
-    "INSERT INTO institutions (name, city, district) VALUES ($1, $2, $3) RETURNING id, name, city, district",
-    [name, city, district]
-  );
-  return rows[0];
-}
-
 // Returns the skill with this name, creating it first if it does not exist yet.
 // Names are matched without caring about upper/lower case, so "python" finds "Python".
 export async function findOrCreateSkill(name) {

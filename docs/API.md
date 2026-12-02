@@ -126,7 +126,6 @@ PUT body for an **alumnus**:
 | Method | Path | Auth | Body | Returns |
 |---|---|---|---|---|
 | GET | `/institutions` | none | | `[ { id, name, city, district } ]` |
-| POST | `/institutions` | admin | `{ name, city, district }` | `201 { institution }` |
 | GET | `/skills?search=py` | none | | `[ { id, name } ]` |
 | POST | `/skills` | any | `{ name }` | `201 { skill }` (returns the existing one if the name already exists) |
 
@@ -156,8 +155,8 @@ Query filters for `GET /alumni` (all optional, combine freely):
 ]
 ```
 - `score = 0.6 × skill_overlap + 0.3 × goal_similarity + 0.1 × same_branch`, between 0 and 1.
-- Only alumni with `is_verified = true` and `available_for_mentoring = true`.
 - Students with no skills and no career goal get `[]` with `200`. The UI shows "complete your profile".
+- Only verified alumni of the **student's own college** who are open to mentoring are considered.
 - Only matches with at least one reason are returned. `limit` defaults to 5 (max 10).
 - Goal similarity compares the student's `career_goal` with the alumnus's `job_title` and `industry`.
 
@@ -178,6 +177,7 @@ Each item returned by `GET /mentorship` (and the `request` in POST/PATCH respons
 
 Rules:
 - Target must be a verified alumnus available for mentoring, otherwise `403`.
+- Target must be from the **student's own college**, otherwise `403`. A student without a profile gets `400`.
 - `409` if a `pending` or `accepted` request already exists between the same pair.
 - `match_score` is calculated by the server, not sent by the client.
 - Only the receiving alumnus can set `accepted` / `declined` (from `pending`).
@@ -221,19 +221,17 @@ Each comment in `GET /posts/:id` (and the `comment` in the POST response):
 | Method | Path | Auth | Body | Returns |
 |---|---|---|---|---|
 | GET | `/events?when=upcoming\|past&type=` | any | | paginated events with `registered_count` |
-| POST | `/events` | verified alumni, admin | `{ title, description, type, mode, venue_or_link, start_time, capacity? }` | `201 { event }` |
+| POST | `/events` | verified alumni, admin | `{ title, description, type, mode, venue_or_link, start_time }` | `201 { event }` |
 | GET | `/events/:id` | any | | `{ event, registered_count, is_registered }` |
 | PATCH | `/events/:id` | organizer, admin | any event field | `{ event }` |
 | DELETE | `/events/:id` | organizer, admin | | `204` |
 | POST | `/events/:id/register` | student, alumni | | `201 { registered: true }` |
-| DELETE | `/events/:id/register` | registered user | | `204` |
 | GET | `/events/:id/registrations` | organizer, admin | | `[ { user, registered_at, attended } ]` |
 | GET | `/me/registrations` | any | | events I registered for, each with `registered_at` |
 
 - `type`: `meetup`, `webinar`, `panel`, `career_session`. `mode`: `online`, `offline`.
 - `409` if already registered or the event is full; `400` if the event is in the past.
 - Every event includes `organizer: { id, full_name, role }`. Lists also include `registered_count`.
-- `PATCH` cannot set `capacity` below the number already registered (`409`).
 - Registration locks the event row in a transaction, so the last seat cannot be taken twice.
 - Each item from `GET /events/:id/registrations`: `{ user: { id, full_name, email, role }, registered_at, attended }`.
 
@@ -297,12 +295,10 @@ PDF, JPG or PNG only, max 5 MB. Stored on Cloudinary; verification files are upl
 | Method | Path | Auth | Returns |
 |---|---|---|---|
 | GET | `/admin/alumni?search=&institution_id=&branch=&graduation_year=&employment_status=&verified=` | admin | paginated alumni + `by_employment` |
-| GET | `/admin/alumni/export` (same filters, no paging) | admin | CSV file download (up to 10 000 rows) |
 
 - Each item: `{ user_id, full_name, email, phone, status, created_at, institution, city, district, branch, graduation_year, employment_status, current_company, job_title, industry, location, linkedin_url, achievements, is_verified, available_for_mentoring, skills }` (`skills` is a comma-separated string).
 - `employment_status` filter: one of the profile values, or `unknown` for alumni who haven't said. `verified`: `yes` or `no`.
 - `by_employment`: count per employment status for the same filters (the employment filter itself is ignored), e.g. `{ "employed": 41, "higher_studies": 6, "unknown": 3 }`.
-- The CSV has a header row and quotes every cell. Cells starting with `= + - @` get a leading `'` so spreadsheets don't run them as formulas. It is sent with `Cache-Control: no-store` because it holds contact details.
 
 ---
 
@@ -314,4 +310,4 @@ PDF, JPG or PNG only, max 5 MB. Stored on Cloudinary; verification files are upl
 | Get mentor matches, request mentorship, apply to jobs | yes | no | no | no |
 | Accept mentees, post jobs, create events | no | no | yes | events only |
 | Post and comment in forum, report content | yes | yes | yes | yes |
-| Verify alumni, review reports, manage users and institutions | no | no | no | yes |
+| Verify alumni, review reports, manage users | no | no | no | yes |

@@ -16,7 +16,6 @@ router.get("/events/:id", requireUser, id, asyncHandler(events.getEvent));
 router.patch("/events/:id", requireUser, validate({ params: idParam, body: updateEventSchema }), asyncHandler(events.updateEvent));
 router.delete("/events/:id", requireUser, id, asyncHandler(events.deleteEvent));
 router.post("/events/:id/register", requireUser, allowRoles("student", "alumni"), id, asyncHandler(events.register));
-router.delete("/events/:id/register", requireUser, id, asyncHandler(events.unregister));
 router.get("/events/:id/registrations", requireUser, id, asyncHandler(events.listRegistrations));
 router.get("/me/registrations", requireUser, asyncHandler(events.myRegistrations));
 

@@ -29,7 +29,7 @@ export const userStatusSchema = z.object({
   status: z.enum(["active", "suspended"]),
 });
 
-// Filters for the alumni database (list and CSV export)
+// Filters for the alumni database
 const alumniFilters = {
   search: z.string().trim().max(100).optional(),
   institution_id: positiveInt.optional(),
@@ -40,4 +40,3 @@ const alumniFilters = {
 };
 
 export const listAlumniQuery = z.object({ ...alumniFilters, ...pagination });
-export const exportAlumniQuery = z.object(alumniFilters);

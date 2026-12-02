@@ -2,14 +2,16 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import request from "supertest";
 import app from "../src/app.js";
-import { createUser, as, cleanup } from "./helpers/testData.js";
+import { createUser, as, cleanup, institutionId } from "./helpers/testData.js";
 
-let student, emptyStudent, alumnus;
+let student, emptyStudent, alumnus, otherCollegeAlumnus;
 
 before(async () => {
   student = await createUser({ role: "student", skills: ["Python", "SQL"], careerGoal: "data engineer" });
   emptyStudent = await createUser({ role: "student" });
   alumnus = await createUser({ role: "alumni", skills: ["Python", "SQL"] });
+  // A perfect match on skills, but from a different college
+  otherCollegeAlumnus = await createUser({ role: "alumni", skills: ["Python", "SQL"], institution: await institutionId(1) });
 });
 after(cleanup);
 
@@ -34,4 +36,14 @@ test("a student with no skills and no goal gets an empty list", async () => {
   const res = await request(app).get("/api/matches").set(as(emptyStudent));
   assert.equal(res.status, 200);
   assert.deepEqual(res.body, []);
+});
+
+test("students are only matched with alumni of their own college", async () => {
+  const res = await request(app).get("/api/matches?limit=10").set(as(student));
+  assert.equal(res.status, 200);
+  const ids = res.body.map((m) => m.alumni.user_id);
+  assert.ok(ids.includes(alumnus.id), "same-college alumnus is suggested");
+  assert.ok(!ids.includes(otherCollegeAlumnus.id), "other-college alumnus is not suggested");
+  const ownCollege = await institutionId();
+  for (const m of res.body) assert.equal(m.alumni.institution.id, ownCollege);
 });

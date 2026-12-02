@@ -158,14 +158,10 @@ test("POST /skills returns the existing skill or creates a new one", async () =>
   await query("DELETE FROM skills WHERE id = $1", [res.body.skill.id]);
 });
 
-test("only admins can add a college", async () => {
-  const body = { name: `Test College ${Date.now()}`, city: "Jaipur" };
-  let res = await request(app).post("/api/institutions").set(as(other)).send(body);
-  assert.equal(res.status, 403);
-  res = await request(app).post("/api/institutions").set(as(admin)).send(body);
-  assert.equal(res.status, 201);
-  const again = await request(app).post("/api/institutions").set(as(admin)).send(body);
-  assert.equal(again.status, 409);
-  const { query } = await import("../src/config/db.js");
-  await query("DELETE FROM institutions WHERE id = $1", [res.body.institution.id]);
+test("colleges can be listed but not added through the API", async () => {
+  const res = await request(app).get("/api/institutions");
+  assert.equal(res.status, 200);
+  assert.ok(res.body.length > 0);
+  const add = await request(app).post("/api/institutions").set(as(admin)).send({ name: "Test College", city: "Jaipur" });
+  assert.equal(add.status, 404);
 });

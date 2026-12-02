@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import api, { fieldErrors } from "../../services/api";
 import { Alert, Button, Card, Input, Select, Textarea } from "../../components/ui";
 import { CATEGORIES } from "../../components/forum/forumUtils";
@@ -13,7 +13,10 @@ import { CATEGORIES } from "../../components/forum/forumUtils";
  */
 export default function NewPost() {
   const navigate = useNavigate();
-  const [form, setForm] = useState({ title: "", category: "general", body: "" });
+  // /forum/new?category=academics (from Academic support) starts in that category
+  const [params] = useSearchParams();
+  const startCategory = CATEGORIES.some((c) => c.value === params.get("category")) ? params.get("category") : "general";
+  const [form, setForm] = useState({ title: "", category: startCategory, body: "" });
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);

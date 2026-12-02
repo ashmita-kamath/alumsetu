@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Badge, Card } from "../ui";
+import { Card } from "../ui";
 import { formatDateTime } from "../../utils/format";
 
 /**
@@ -7,17 +7,17 @@ import { formatDateTime } from "../../utils/format";
  * (see docs/API.md, Events).
  */
 export const EVENT_TYPES = [
-  { value: "meetup", label: "Meetup" },
-  { value: "webinar", label: "Webinar" },
+  { value: "meetup", label: "Alumni meetup" },
+  { value: "webinar", label: "Online webinar" },
   { value: "panel", label: "Panel discussion" },
-  { value: "career_session", label: "Career session" },
+  { value: "career_session", label: "Career guidance session" },
 ];
 
 export const eventTypeLabel = (value) => EVENT_TYPES.find((t) => t.value === value)?.label || value;
 
-/** "12 / 50 registered", or "12 registered" when there is no limit. */
-export function seatsText(count, capacity) {
-  return capacity ? `${count} / ${capacity} registered` : `${count} registered`;
+/** "12 registered" */
+export function seatsText(count) {
+  return `${count} registered`;
 }
 
 // Card colour for each event type
@@ -25,7 +25,6 @@ const TYPE_BG = { meetup: "bg-clay", webinar: "bg-dusk", panel: "bg-sky", career
 
 /** One event in a list. The whole card opens the event. */
 export default function EventCard({ event, extra }) {
-  const full = event.capacity != null && event.registered_count >= event.capacity;
 
   return (
     <Card className="relative flex h-full flex-col gap-2 overflow-hidden !p-0 press">
@@ -44,7 +43,6 @@ export default function EventCard({ event, extra }) {
           </span>
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-      {full && <Badge className="w-fit !border-red-800/30 !bg-red-100 !text-red-900">Full</Badge>}
       <Link
         to={`/events/${event.id}`}
         className="font-display text-lg font-bold leading-tight text-ink after:absolute after:inset-0 hover:text-brand-dark"
@@ -55,7 +53,7 @@ export default function EventCard({ event, extra }) {
       <p className="text-sm font-semibold text-ink">{formatDateTime(event.start_time)}</p>
       <p className="text-sm">
         By {event.organizer?.full_name}
-        {event.registered_count != null && <> · {seatsText(event.registered_count, event.capacity)}</>}
+        {event.registered_count != null && <> · {seatsText(event.registered_count)}</>}
       </p>
 
       {extra && <div className="relative z-10 mt-auto pt-2">{extra}</div>}

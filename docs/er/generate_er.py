@@ -17,7 +17,7 @@ T = {
  "forum_posts": ("mentor", [("id","int","PK"),("author_id","uuid","FK"),("title","varchar",""),("body","text",""),("category","varchar",""),("is_flagged","bool",""),("created_at","timestamptz","")]),
  "forum_comments": ("mentor", [("id","int","PK"),("post_id","int","FK"),("author_id","uuid","FK"),("body","text",""),("is_flagged","bool",""),("created_at","timestamptz","")]),
  "content_reports": ("mentor", [("id","int","PK"),("reporter_id","uuid","FK"),("post_id","int","FK"),("comment_id","int","FK"),("reason","varchar",""),("status","enum",""),("created_at","timestamptz","")]),
- "events": ("events", [("id","int","PK"),("organizer_id","uuid","FK"),("title","varchar",""),("description","text",""),("type","enum",""),("mode","enum",""),("venue_or_link","text",""),("start_time","timestamptz",""),("capacity","int","")]),
+ "events": ("events", [("id","int","PK"),("organizer_id","uuid","FK"),("title","varchar",""),("description","text",""),("type","enum",""),("mode","enum",""),("venue_or_link","text",""),("start_time","timestamptz","")]),
  "event_registrations": ("events", [("event_id","int","PK, FK"),("user_id","uuid","PK, FK"),("registered_at","timestamptz",""),("attended","bool","")]),
  "jobs": ("events", [("id","int","PK"),("posted_by","uuid","FK"),("title","varchar",""),("company","varchar",""),("type","enum",""),("location","varchar",""),("description","text",""),("deadline","date","")]),
  "job_applications": ("events", [("id","int","PK"),("job_id","int","FK"),("student_id","uuid","FK"),("resume_url","text",""),("status","enum",""),("applied_at","timestamptz","")]),

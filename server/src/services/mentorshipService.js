@@ -18,9 +18,7 @@ async function getRequest(id, viewer) {
 }
 
 // The match score this student would have with this alumnus, using the same AI scoring as /matches.
-async function scoreFor(studentId, alumnus) {
-  const student = await getStudentForMatching(studentId);
-  if (!student) return null;
+function scoreFor(student, alumnus) {
   const [match] = rankMentors(student, [alumnus], 1);
   return match ? match.score : 0;
 }
@@ -32,6 +30,15 @@ export async function createRequest(student, { alumni_id, message }) {
     throw new AppError(403, "FORBIDDEN", "This alumnus is not available for mentoring right now");
   }
 
+  // Students are connected with the alumni of their own college.
+  const studentProfile = await getStudentForMatching(student.id);
+  if (!studentProfile) {
+    throw new AppError(400, "VALIDATION_ERROR", "Complete your profile before requesting a mentor");
+  }
+  if (studentProfile.institution_id !== alumnus.institution.id) {
+    throw new AppError(403, "FORBIDDEN", "You can only request mentorship from alumni of your own college");
+  }
+
   const open = await query(
     `SELECT 1 FROM mentorship_requests
       WHERE student_id = $1 AND alumni_id = $2 AND status IN ('pending', 'accepted')`,
@@ -39,7 +46,7 @@ export async function createRequest(student, { alumni_id, message }) {
   );
   if (open.rows.length) throw new AppError(409, "CONFLICT", "You already have an open request with this alumnus");
 
-  const score = await scoreFor(student.id, alumnus);
+  const score = scoreFor(studentProfile, alumnus);
   const { rows } = await query(
     `INSERT INTO mentorship_requests (student_id, alumni_id, message, match_score)
      VALUES ($1, $2, $3, $4) RETURNING id`,

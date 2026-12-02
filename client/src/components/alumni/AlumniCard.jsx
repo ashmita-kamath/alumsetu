@@ -3,6 +3,7 @@ import { Badge, Card } from "../ui";
 
 /**
  * One alumnus in the directory grid or in mentor suggestions.
+ * The whole card opens their profile (the name link is stretched over it).
  * `alumnus` is the AlumniCard object from docs/API.md.
  *
  * The verified badge uses an icon + the word "Verified", so it does
@@ -20,7 +21,7 @@ export default function AlumniCard({ alumnus, children }) {
   const role = [alumnus.job_title, alumnus.current_company].filter(Boolean).join(" at ");
 
   return (
-    <Card className="group flex h-full flex-col gap-3 transition-transform duration-200 hover:-translate-y-1 hover:shadow-soft-lg">
+    <Card className="group relative flex h-full flex-col gap-3 transition-transform duration-200 hover:-translate-y-1 hover:shadow-soft-lg">
       <div className="flex items-start justify-between gap-2">
         <span
           className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-[1.5px] border-line font-display text-lg font-bold text-ink transition-transform group-hover:-rotate-6 ${avatarColour(alumnus.full_name)}`}
@@ -31,7 +32,7 @@ export default function AlumniCard({ alumnus, children }) {
         <div className="min-w-0 flex-1">
           <Link
             to={`/alumni/${alumnus.user_id}`}
-            className="font-display text-lg font-bold leading-tight text-ink underline-offset-4 hover:text-brand-dark hover:underline"
+            className="font-display text-lg font-bold leading-tight text-ink underline-offset-4 after:absolute after:inset-0 after:rounded-[1.25rem] group-hover:text-brand-dark group-hover:underline"
           >
             {alumnus.full_name}
           </Link>
@@ -62,8 +63,15 @@ export default function AlumniCard({ alumnus, children }) {
         </ul>
       )}
 
-      {/* Optional extra content, e.g. match reasons on the dashboard */}
-      {children && <div className="mt-auto">{children}</div>}
+      {/* Optional extra content, e.g. match reasons on the dashboard. It sits above
+          the card-wide profile link, so its buttons stay clickable. */}
+      {children ? (
+        <div className="relative z-10 mt-auto">{children}</div>
+      ) : (
+        <span className="mt-auto pt-1 text-sm font-semibold text-brand-dark" aria-hidden="true">
+          View profile <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+        </span>
+      )}
     </Card>
   );
 }

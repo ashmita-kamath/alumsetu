@@ -5,6 +5,7 @@ import { query } from "../config/db.js";
 export async function getStudentForMatching(userId) {
   const { rows } = await query(
     `SELECT u.id AS user_id,
+            sp.institution_id,
             sp.branch,
             sp.career_goal,
             COALESCE(

@@ -19,7 +19,7 @@ Login and authorisation stay in one place. Role-specific data lives in `student_
 It gives each student–alumni pair a weighted score: 60% skill overlap (Jaccard), 30% similarity between the student's career goal and the alumnus's job title and industry (TF-IDF cosine), and 10% for the same branch. The top 5 matches are shown with the reason.
 
 **Q7. How do you stop fake profiles? The brief mentions blockchain.**
-The brief allows "blockchain *or any authenticated technique*". We use email verification plus admin approval of uploaded proof (degree or ID). Unverified alumni cannot mentor or post jobs. This is simpler and more practical than blockchain for this scale.
+The brief allows "blockchain *or any authenticated technique*". We use admin approval of uploaded proof (degree or ID): an authenticated technique. Unverified alumni cannot mentor or post jobs. This is simpler and more practical than blockchain for this scale.
 
 **Q8. How do you handle inappropriate content?**
 An automatic word filter runs on every post and comment before it is saved, and users can report content. Reports go to an admin queue, and flagged items are hidden.

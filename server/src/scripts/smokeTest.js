@@ -213,12 +213,12 @@ await step("student requests the demo mentor, mentor accepts and completes", asy
 });
 
 console.log("\n4. Events");
-await step("alumni creates an event, student registers, then cancels", async () => {
+await step("alumni creates an event, student registers", async () => {
   let r = await call("POST", "/events", {
     as: users.alumni,
     body: {
       title: `${tag} event`, type: "webinar", mode: "online",
-      venue_or_link: "https://meet.example.com/smoke", start_time: futureDate(7).toISOString(), capacity: 5,
+      venue_or_link: "https://meet.example.com/smoke", start_time: futureDate(7).toISOString(),
     },
   });
   expect(r.status === 201 && r.data?.event?.id, `create failed (${r.status})`, r.data);
@@ -228,8 +228,6 @@ await step("alumni creates an event, student registers, then cancels", async () 
   expect(r.status === 201, `register failed (${r.status})`, r.data);
   r = await call("GET", `/events/${id}/registrations`, { as: users.alumni });
   expect(r.status === 200, `organiser list failed (${r.status})`, r.data);
-  r = await call("DELETE", `/events/${id}/register`, { as: users.student });
-  expect(r.status === 204, `cancel failed (${r.status})`, r.data);
 });
 
 console.log("\n5. Jobs");

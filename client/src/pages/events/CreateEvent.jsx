@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import useCanPost from "../../hooks/useCanPost";
 import api, { fieldErrors } from "../../services/api";
 import { Alert, Button, Card, Input, PageLoader, Select, Textarea } from "../../components/ui";
@@ -18,13 +18,14 @@ export default function CreateEvent() {
   const navigate = useNavigate();
   const { canPost, isUnverifiedAlumnus, loading } = useCanPost({ adminsToo: true });
 
+  // /events/new?type=career_session (from Career guidance) starts with that type
+  const [params] = useSearchParams();
   const [form, setForm] = useState({
     title: "",
-    type: "webinar",
+    type: EVENT_TYPES.some((t) => t.value === params.get("type")) ? params.get("type") : "webinar",
     mode: "online",
     venue_or_link: "",
     start_time: "",
-    capacity: "",
     description: "",
   });
   const [errors, setErrors] = useState({});
@@ -44,7 +45,6 @@ export default function CreateEvent() {
       next.venue_or_link = "Link must start with https://";
     if (!form.start_time) next.start_time = "Choose a date and time";
     else if (new Date(form.start_time) <= new Date()) next.start_time = "Must be in the future";
-    if (form.capacity && !(Number(form.capacity) > 0)) next.capacity = "Enter a positive number, or leave empty";
     setErrors(next);
     return Object.keys(next).length === 0;
   };
@@ -61,7 +61,6 @@ export default function CreateEvent() {
         mode: form.mode,
         venue_or_link: form.venue_or_link.trim(),
         start_time: new Date(form.start_time).toISOString(),
-        capacity: form.capacity ? Number(form.capacity) : null,
         description: form.description.trim() || null,
       });
       navigate(`/events/${event.id}`, { replace: true });
@@ -118,10 +117,7 @@ export default function CreateEvent() {
               error={errors.venue_or_link}
             />
 
-            <div className="grid gap-5 sm:grid-cols-2">
-              <Input id="start_time" name="start_time" type="datetime-local" label="Starts at" min={nextHourLocal()} value={form.start_time} onChange={handleChange} error={errors.start_time} />
-              <Input id="capacity" name="capacity" type="number" inputMode="numeric" min={1} label="Seats (optional)" placeholder="No limit" value={form.capacity} onChange={handleChange} error={errors.capacity} />
-            </div>
+            <Input id="start_time" name="start_time" type="datetime-local" label="Starts at" min={nextHourLocal()} value={form.start_time} onChange={handleChange} error={errors.start_time} />
 
             <Textarea id="description" name="description" label="Description (optional)" rows={5} maxLength={5000} value={form.description} onChange={handleChange} error={errors.description} />
 

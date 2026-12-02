@@ -44,10 +44,12 @@ export default function StudentDashboard() {
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <DashboardTile to="/alumni" title="Alumni directory" text="Search alumni by college, branch, company or skill." />
-        <DashboardTile to="/mentorship/requests" title="My requests" text="Track the mentorship requests you have sent." />
-        <DashboardTile to="/events" title="Events" text="Join webinars, meetups and career sessions." />
-        <DashboardTile to="/jobs" title="Jobs" text="Apply for jobs, internships and referrals." />
-        <DashboardTile to="/forum" title="Forum" text="Ask questions about careers, academics and placements." />
+        <DashboardTile to="/mentorship/requests" title="Mentorship program" text="Track the mentorship requests you have sent." />
+        <DashboardTile to="/career-guidance" title="Career guidance sessions" text="Sessions by alumni, and answers to your career questions." />
+        <DashboardTile to="/academic-support" title="Academic support" text="Help with subjects, labs and projects from seniors." />
+        <DashboardTile to="/events" title="Interaction events" text="Alumni meetups, online webinars and panel discussions." />
+        <DashboardTile to="/jobs" title="Placement assistance" text="Apply for jobs, internships and referrals." />
+        <DashboardTile to="/forum" title="Discussion forum" text="Talk with students and alumni." />
         <DashboardTile to="/profile/edit" title="Edit profile" text="Keep your skills and goals up to date." />
       </div>
 
