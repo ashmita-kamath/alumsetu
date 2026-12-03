@@ -166,7 +166,7 @@ An existing database only needs the files in `database/migrations/`, in number o
 
 Check the connection with `npm run db:check` inside `server/`.
 
-Run the automated tests with `npm test` inside `server/` (142 tests). The integration tests need `DATABASE_URL` in `server/.env`; they create temporary users with `@test.alumsetu.dev` emails and delete everything they create when they finish.
+Run the automated tests with `npm test` inside `server/` (148 tests). The integration tests need `DATABASE_URL` in `server/.env`; they create temporary users with `@test.alumsetu.dev` emails and delete everything they create when they finish.
 
 Protected endpoints need `Authorization: Bearer <token>` from `POST /api/auth/login`. For quick local testing you can instead send `X-Dev-User-Id: <user uuid>`; this is ignored when `NODE_ENV` is `production`. Create the first admin with `npm run create-admin` inside `server/`.
 
@@ -192,7 +192,7 @@ Protected endpoints need `Authorization: Bearer <token>` from `POST /api/auth/lo
 ## Credits and Attribution
 
 - Problem statement: Smart India Hackathon 2024 (Govt. of Rajasthan)
-- Libraries: React, Vite, Express, pg, jsonwebtoken, bcrypt, Zod, Winston, Morgan, Tailwind CSS, Cloudinary SDK
+- Libraries: React, Vite, Express, pg, jsonwebtoken, bcrypt, express-rate-limit, Zod, Winston, Morgan, Tailwind CSS, Cloudinary SDK
 - Diagrams: Graphviz, Mermaid
 - AI tools: Claude (Anthropic) was used as a coding and documentation assistant. All changes were reviewed by the team through pull requests.
 

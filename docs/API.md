@@ -34,7 +34,18 @@ The token is a JWT returned by register/login. Payload: `{ "id": "<uuid>", "role
 | 404 | `NOT_FOUND` | Record does not exist |
 | 409 | `CONFLICT` | Duplicate (email taken, already applied, already registered, active request exists) |
 | 422 | `CONTENT_BLOCKED` | Moderation filter rejected the text |
+| 429 | `TOO_MANY_REQUESTS` | Rate limit reached (see below) |
 | 500 | `INTERNAL_ERROR` | Anything unexpected (message is generic; details go to the logs only) |
+
+### Rate limits
+| Applies to | Limit | Counted per |
+|---|---|---|
+| Every endpoint except `/health` | 300 requests per minute | Logged-in user, or IP if not logged in |
+| `POST /auth/login` | 30 attempts per minute | IP |
+| `POST /auth/login`, failed only | 10 per 5 minutes | IP and email |
+| `POST /auth/register` | 20 sign-ups per 10 minutes | IP |
+
+Responses carry `RateLimit-*` headers, and a 429 also has `Retry-After` (seconds). Code: `server/src/middleware/rateLimit.js`.
 
 ### Pagination
 List endpoints accept `?page=1&limit=20` (max `limit` 50) and return:
