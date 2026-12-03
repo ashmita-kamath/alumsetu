@@ -24,6 +24,7 @@ Secrets are stored only in the hosting dashboards, never in the repo or in chat.
 Safety checks built into the server:
 - It will not start in production without `DATABASE_URL` or a strong `JWT_SECRET`.
 - The test-only `X-Dev-User-Id` header is ignored in production.
+- The API is rate limited (see `docs/API.md`). If the limits ever get in the way, set `RATE_LIMIT=off` on Render and restart.
 - Passwords are hashed with bcrypt; admin accounts can only be created from the command line.
 
 ## Private files
