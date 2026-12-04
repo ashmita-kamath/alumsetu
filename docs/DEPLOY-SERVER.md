@@ -37,4 +37,3 @@ Then put the Vercel address in Render's `CLIENT_URL` and save (Render redeploys 
 - In production the test-only `X-Dev-User-Id` header is ignored, so only real logins work.
 - The free plan sleeps after 15 minutes without traffic. The first request then takes about a minute,
   so open the site a few minutes before the demo.
-- Desktop and mobile apps (Phase 8) are allowed by CORS automatically.
