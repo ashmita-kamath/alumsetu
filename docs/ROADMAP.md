@@ -1,7 +1,7 @@
 # AlumSetu Build Roadmap (Stage 2)
 
 **Goal:** live website by **25 Nov**. The Stage 2 evaluation window is 26 Nov to 4 Dec and our slot could be on the first day.
-Desktop and mobile apps are a bonus, built only after the website is stable.
+Desktop and mobile apps were planned as a bonus; they were not built. AlumSetu ships as a responsive website that works on desktop and mobile browsers.
 
 Every endpoint referenced below is defined in [`API.md`](API.md). Database tables are in [`../database/schema.sql`](../database/schema.sql).
 
@@ -9,7 +9,7 @@ Every endpoint referenced below is defined in [`API.md`](API.md). Database table
 
 | Member | Owns (writes the code) | Also does |
 |---|---|---|
-| **Siddhanth S Shiraguppi** | All pages and UI components, API integration on the frontend, desktop and mobile packaging | Reviews frontend-facing PRs, UI testing |
+| **Siddhanth S Shiraguppi** | All pages and UI components, API integration on the frontend | Reviews frontend-facing PRs, UI testing |
 | **Ashmita Kamath** | Database, profiles, lookups, directory, AI matching, mentorship, forum, events, jobs APIs | Keeps `API.md` up to date, reviews backend PRs |
 | **Dhanishtha** | Auth (register, login, JWT, role middleware), uploads, alumni verification, moderation and reports, admin APIs, automated tests, deployment | Reviews security of every PR |
 
@@ -97,18 +97,11 @@ All three run these flows end to end and fix what breaks:
 | Ashmita | Deploy `server` to Render, set `DATABASE_URL`, check CORS, run seed on production DB, create demo accounts for all 3 roles. |
 | Dhanishtha | Production secrets, private Cloudinary uploads for verification documents, run the smoke-test checklist, write `docs/DEPLOYMENT.md`. |
 
-## Phase 8: Desktop and mobile apps (bonus) · 25 Nov onward
+## Phase 8: Desktop and mobile apps (bonus) · not implemented
 
-Same React app, packaged:
-- **Desktop (macOS, Windows):** Tauri 2. GitHub Actions builds both installers.
-- **Android:** Capacitor, debug APK.
-- **iOS:** Capacitor, runs in the Xcode simulator (real-device distribution needs a paid Apple developer account).
+We chose not to build native apps and spent this time on testing and polish of the website instead. The site is responsive, so it already works in mobile and desktop browsers.
 
-| Member | Tasks |
-|---|---|
-| Siddhanth | Add Tauri and Capacitor, icons, splash screen, fix layout issues. |
-| Ashmita | Make sure the API accepts requests from the app origins (CORS), test login from the apps. |
-| Dhanishtha | GitHub Actions workflow for desktop builds, attach builds to a GitHub Release, write install steps. |
+If built later, the plan stays the same: wrap the same React app with Tauri 2 (macOS, Windows) and Capacitor (Android, iOS), and add the app origins to the server's CORS list.
 
 ## Phase 9: Demo prep · before our slot
 
